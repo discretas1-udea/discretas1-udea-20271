@@ -166,3 +166,18 @@ kramdown only recognizes `$$...$$` as math; inline `$...$` is ordinary text to i
 - Always write `\lbrace ... \rbrace`: `$\lbrace x \mid P(x)\rbrace $`, `$\mathcal{P}(\lbrace a, b\rbrace )$`. Keep a space after `\lbrace` when a letter follows (`\lbrace x`, not `\lbracex`).
 - When migrating or generating new content, grep for a literal `\{` or `\}` (`grep -rlF -e '\{' -e '\}' --include=*.md lessons resources`) as a routine check, alongside the `|`, `\hline` and `{{` checks.
 - For bulk replacements, don't use `sed`/`perl` with `\lbrace`/`\rbrace` in the replacement string — the shell/regex engine turns `\l` and `\r` into escapes (lowercase-next, carriage return) and corrupts the file. Use a Python script with plain `str.replace` and `newline=''` (preserves line endings).
+
+### 14. Display math inside a callout or a list item needs blank lines around it
+kramdown only treats `$$...$$` as a display block when it stands in its own paragraph. Inside a blockquote callout, a `> $$...$$` line glued to the text line above or below it becomes inline math: the built HTML has `\(...\)` instead of `\[...\]`, and the formula renders inline, sometimes run together with the next sentence (confirmed in production, 2026-12, in five callouts of `lessons/mod3/clase11.md`). The HTML is valid, so no build error or HTML check catches it — only looking at the published page does.
+
+- In a callout, put a blank `>` line before and after the formula:
+  ```
+  > **Subconjunto.** $A$ es subconjunto de $B$ si todo elemento de $A$ está en $B$:
+  >
+  > $$A \subseteq B \iff \forall x\,(x \in A \rightarrow x \in B)$$
+  >
+  > Texto que sigue.
+  {: .important }
+  ```
+- In a numbered or bulleted list item, separate the `$$...$$` block from the item text with blank lines and indent it to the item's content column (3 spaces for `1.`).
+- Routine check after generating content: look for `> $$` lines whose previous or next line is not a bare `>`, and confirm visually on the published page that display formulas are centered on their own line.

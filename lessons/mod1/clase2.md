@@ -44,7 +44,7 @@ Este documento continúa lo trabajado en la clase anterior. Antes de avanzar, ve
 - Agrupar y evaluar una expresión con varios operadores respetando la jerarquía (prioridad y asociatividad).
 - Traducir un enunciado de lenguaje natural a una expresión lógica.
 
-Si alguno de estos puntos no le resulta claro, repáselo antes de continuar en: [Clase 2 — Axiomas de Verdad y Jerarquía de Operadores](https://discretas1-udea.github.io/discretas1-udea-20261/lessons/mod1/clase2/).
+Si alguno de estos puntos no le resulta claro, repáselo antes de continuar en: [Clase 01 — Fundamentos de Lógica Proposicional]({{ '/lessons/mod1/clase1/' | relative_url }}) (Partes II a IV: axiomas de verdad y jerarquía de operadores).
 
 ## Tabla de Contenidos
 {: .no_toc .text-delta }

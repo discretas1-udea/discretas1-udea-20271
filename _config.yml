@@ -15,6 +15,7 @@
 # in the templates via {{ site.myvariable }}.
 title: Matemáticas Discretas 1
 tagline: Universidad de Antioquia - 2027-1
+semester: '2027-1' # semestre vigente; en las páginas se usa como {{ site.semester }} (el tagline no admite Liquid)
 description: Sitio web del curso de Matemáticas Discretas 1.
 author: Matemáticas Discretas UdeA
 baseurl: '/discretas1-udea-20271' # the subpath of your site, e.g. /blog
