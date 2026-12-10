@@ -15,7 +15,7 @@ seo:
 
 # Bienvenidos al curso
 
-Este es el sitio oficial del curso **Matemáticas Discretas I** para Ingeniería de Sistemas de la Universidad de Antioquia (2026-1). Aquí encontrarán el material de clase, talleres, fechas de evaluación y lecturas recomendadas.
+Este es el sitio oficial del curso **Matemáticas Discretas I** para Ingeniería de Sistemas de la Universidad de Antioquia (2027-1). Aquí encontrarán el material de clase, talleres, fechas de evaluación y lecturas recomendadas.
 
 Las matemáticas discretas son la base de la computación: desde la lógica que ejecuta un procesador hasta los grafos que estructuran las redes sociales.
 

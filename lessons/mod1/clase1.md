@@ -771,7 +771,7 @@ Las siguientes fuentes son las que respaldan el contenido de este documento y de
 ### Notas del curso
 {: .no_toc }
 
-- **Sitio de notas de clase de Matemáticas Discretas 1**: [discretas1-udea.github.io/discretas1-udea-20261](https://discretas1-udea.github.io/discretas1-udea-20261/). Sitio oficial del curso, actualmente **en construcción**: no todas las sesiones están publicadas todavía, y el contenido disponible puede cambiar a medida que avanza el semestre.
+- **Sitio de notas de clase de Matemáticas Discretas 1**: [discretas1-udea.github.io/discretas1-udea-20271](https://discretas1-udea.github.io/discretas1-udea-20271/). Sitio oficial del curso, actualmente **en construcción**: no todas las sesiones están publicadas todavía, y el contenido disponible puede cambiar a medida que avanza el semestre.
 
 ### Libros de texto del curso
 {: .no_toc }

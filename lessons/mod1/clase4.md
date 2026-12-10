@@ -441,7 +441,7 @@ Conmutatividad · Asociatividad · Distributividad · Idempotencia · Doble nega
 ### Notas del curso
 {: .no_toc }
 
-- **Sitio de notas de clase de Matemáticas Discretas 1**: [discretas1-udea.github.io/discretas1-udea-20261](https://discretas1-udea.github.io/discretas1-udea-20261/). Sitio oficial del curso, actualmente **en construcción**. La página de esta sesión aún no ha sido actualizada allí.
+- **Sitio de notas de clase de Matemáticas Discretas 1**: [discretas1-udea.github.io/discretas1-udea-20271](https://discretas1-udea.github.io/discretas1-udea-20271/). Sitio oficial del curso, actualmente **en construcción**. La página de esta sesión aún no ha sido actualizada allí.
 
 ### Libros de texto del curso
 {: .no_toc }

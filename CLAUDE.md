@@ -12,7 +12,7 @@ The Just the Docs version pinned here (`v0.10.1`) is past `v0.9.0`, which shippe
 
 ```bash
 bundle install                  # install gems (github-pages, webrick)
-bundle exec jekyll serve        # local dev server at http://127.0.0.1:4000/discretas1-udea-20262/
+bundle exec jekyll serve        # local dev server at http://127.0.0.1:4000/discretas1-udea-20271/
                                  # (note: baseurl is set, so the site is NOT at plain localhost:4000/)
 bundle exec jekyll build        # static build into _site/
 ```
