@@ -55,6 +55,7 @@ Cada verificación es una afirmación sobre conjuntos: la primera dice que un co
 # Parte I — Igualdad y diferencia
 
 > **Igualdad.** Dos conjuntos son iguales si tienen **exactamente los mismos elementos**:
+>
 > $$A = B \iff \forall x\,(x \in A \leftrightarrow x \in B)$$
 {: .important }
 
@@ -83,7 +84,9 @@ La fórmula se lee mejor en palabras: $x \in A \leftrightarrow x \notin B$ es ve
 # Parte II — Subconjunto y superconjunto
 
 > **Subconjunto.** $A$ es subconjunto de $B$ si **todo** elemento de $A$ está también en $B$:
+>
 > $$A \subseteq B \iff \forall x\,(x \in A \rightarrow x \in B)$$
+>
 > Decir que $A \subseteq B$ es lo mismo que decir que $B$ es **superconjunto** de $A$: $B \supseteq A$.
 {: .important }
 
@@ -116,7 +119,9 @@ El último paso usa $\neg(p \rightarrow q) \equiv p \land \neg q$. En palabras: 
 # Parte III — Subconjunto propio
 
 > **Subconjunto propio.** $A$ es subconjunto propio de $B$ si $A \subseteq B$ y además $B$ tiene **al menos un elemento que no está en $A$**:
+>
 > $$A \subset B \iff \forall x\,(x \in A \rightarrow x \in B) \land \exists x\,(x \in B \land x \notin A)$$
+>
 > Equivalentemente: $A \subset B \iff (A \subseteq B) \land (A \neq B)$.
 {: .important }
 
@@ -226,6 +231,7 @@ También se habla, de manera informal, de conjuntos **homogéneos** (todos sus e
 # Parte VI — Conjuntos disyuntos
 
 > **Disyuntos.** $A$ y $B$ son disyuntos si **no tienen ningún elemento en común**: todo elemento de $A$ está fuera de $B$.
+>
 > $$\forall x\,(x \in A \rightarrow x \notin B)$$
 {: .important }
 
@@ -260,6 +266,7 @@ Para un conjunto escrito con repeticiones, **primero se quitan las repeticiones 
 # Parte VIII — Conjunto potencia
 
 > **Conjunto potencia** de $A$: el conjunto de **todos los subconjuntos** de $A$, incluidos $\varnothing$ y el propio $A$. Se escribe $\mathcal{P}(A)$. Si $A$ es finito:
+>
 > $$\lvert \mathcal{P}(A) \rvert = 2^{\lvert A \rvert}$$
 {: .important }
 
