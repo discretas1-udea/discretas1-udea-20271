@@ -124,7 +124,11 @@ En cada caso, lo primero es decir **qué significa cada posición**:
 
 <img src="{{ '/assets/images/lessons/mod3/clase14/imagen-binaria.svg' | relative_url }}" alt="Imagen binaria de 2 filas y 3 columnas, con las filas numeradas 0 y 1 a la izquierda y las columnas 0, 1 y 2 arriba. Fila 0: blanco, negro, blanco. Fila 1: negro, blanco, negro. El píxel de la fila 0, columna 0 está marcado con un borde grueso y el rótulo (0, 0, 1); el de la fila 1, columna 2, con el rótulo (1, 2, 0)." width="460" style="display: block; margin: 0 auto;">
 
-La imagen es la matriz de tonos $\begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}$. Con la convención:
+La imagen es la matriz de tonos
+
+$$\begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}$$
+
+Con la convención:
 
 1. El píxel de la fila 0, columna 0 es blanco: su terna es $(0, 0, 1)$.
 2. El píxel de la fila 1, columna 2 es negro: su terna es $(1, 2, 0)$.
