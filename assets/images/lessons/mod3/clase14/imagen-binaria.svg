@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" width="460" height="250" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Imagen binaria de 2 por 3 píxeles</title>
+  <desc id="d">Filas 0 y 1, columnas 0 a 2, origen arriba a la izquierda. Fila 0: blanco, negro, blanco. Fila 1: negro, blanco, negro. Marcados: el píxel (0, 0), con terna (0, 0, 1), y el píxel (1, 2), con terna (1, 2, 0).</desc>
+  <rect x="0" y="0" width="460" height="250" fill="#ffffff"/>
+  <text x="225.0" y="22" font-size="14" text-anchor="middle" fill="#333">columna →</text>
+  <text x="40" y="130" font-size="14" text-anchor="middle" fill="#333" transform="rotate(-90 40 130)">fila ↓</text>
+  <text x="155.0" y="50" font-size="16" text-anchor="middle" fill="#333">0</text>
+  <text x="225.0" y="50" font-size="16" text-anchor="middle" fill="#333">1</text>
+  <text x="295.0" y="50" font-size="16" text-anchor="middle" fill="#333">2</text>
+  <text x="106" y="101.0" font-size="16" text-anchor="middle" fill="#333">0</text>
+  <rect x="120" y="60" width="70" height="70" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
+  <rect x="190" y="60" width="70" height="70" fill="#111111" stroke="#555" stroke-width="1.5"/>
+  <rect x="260" y="60" width="70" height="70" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
+  <text x="106" y="171.0" font-size="16" text-anchor="middle" fill="#333">1</text>
+  <rect x="120" y="130" width="70" height="70" fill="#111111" stroke="#555" stroke-width="1.5"/>
+  <rect x="190" y="130" width="70" height="70" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
+  <rect x="260" y="130" width="70" height="70" fill="#111111" stroke="#555" stroke-width="1.5"/>
+  <rect x="123" y="63" width="64" height="64" fill="none" stroke="#d62728" stroke-width="5"/>
+  <rect x="263" y="133" width="64" height="64" fill="none" stroke="#d62728" stroke-width="5"/>
+  <line x1="92" y1="49" x2="121" y2="62" stroke="#d62728" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="12" y="48" font-size="18" fill="#d62728">(0, 0, 1)</text>
+  <text x="360" y="171.0" font-size="18" fill="#d62728">(1, 2, 0)</text>
+  <text x="120" y="230" font-size="13" fill="#333">Blanco = 1, negro = 0. Terna: (fila, columna, tono).</text>
+</svg>

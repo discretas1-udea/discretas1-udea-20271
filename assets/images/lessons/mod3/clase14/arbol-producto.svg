@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Árbol de decisiones del producto A × B × C</title>
+  <desc id="d">Primer nivel: 1 o 2 (de A). Segundo: a o b (de B). Tercero: punto o estrella (de C). Las 8 hojas son las ternas (1, a, punto), (1, a, estrella), (1, b, punto), (1, b, estrella), (2, a, punto), (2, a, estrella), (2, b, punto) y (2, b, estrella).</desc>
+  <rect x="0" y="0" width="640" height="300" fill="#ffffff"/>
+  <circle cx="320.0" cy="30" r="6" fill="#333"/>
+  <line x1="320.0" y1="30" x2="160.0" y2="66" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="160.0" y="80" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f5fa8">1</text>
+  <line x1="160.0" y1="86" x2="80.0" y2="136" stroke="#a86a00" stroke-width="2"/>
+  <text x="80.0" y="150" font-size="18" font-weight="bold" text-anchor="middle" fill="#a86a00">a</text>
+  <line x1="80.0" y1="156" x2="40.0" y2="204" stroke="#2e7d32" stroke-width="2"/>
+  <text x="40.0" y="220" font-size="20" text-anchor="middle" fill="#2e7d32">•</text>
+  <text x="40.0" y="254" font-size="13" text-anchor="middle" fill="#111">(1, a, •)</text>
+  <line x1="80.0" y1="156" x2="120.0" y2="204" stroke="#2e7d32" stroke-width="2"/>
+  <text x="120.0" y="220" font-size="20" text-anchor="middle" fill="#2e7d32">★</text>
+  <text x="120.0" y="254" font-size="13" text-anchor="middle" fill="#111">(1, a, ★)</text>
+  <line x1="160.0" y1="86" x2="240.0" y2="136" stroke="#a86a00" stroke-width="2"/>
+  <text x="240.0" y="150" font-size="18" font-weight="bold" text-anchor="middle" fill="#a86a00">b</text>
+  <line x1="240.0" y1="156" x2="200.0" y2="204" stroke="#2e7d32" stroke-width="2"/>
+  <text x="200.0" y="220" font-size="20" text-anchor="middle" fill="#2e7d32">•</text>
+  <text x="200.0" y="254" font-size="13" text-anchor="middle" fill="#111">(1, b, •)</text>
+  <line x1="240.0" y1="156" x2="280.0" y2="204" stroke="#2e7d32" stroke-width="2"/>
+  <text x="280.0" y="220" font-size="20" text-anchor="middle" fill="#2e7d32">★</text>
+  <text x="280.0" y="254" font-size="13" text-anchor="middle" fill="#111">(1, b, ★)</text>
+  <line x1="320.0" y1="30" x2="480.0" y2="66" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="480.0" y="80" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f5fa8">2</text>
+  <line x1="480.0" y1="86" x2="400.0" y2="136" stroke="#a86a00" stroke-width="2"/>
+  <text x="400.0" y="150" font-size="18" font-weight="bold" text-anchor="middle" fill="#a86a00">a</text>
+  <line x1="400.0" y1="156" x2="360.0" y2="204" stroke="#2e7d32" stroke-width="2"/>
+  <text x="360.0" y="220" font-size="20" text-anchor="middle" fill="#2e7d32">•</text>
+  <text x="360.0" y="254" font-size="13" text-anchor="middle" fill="#111">(2, a, •)</text>
+  <line x1="400.0" y1="156" x2="440.0" y2="204" stroke="#2e7d32" stroke-width="2"/>
+  <text x="440.0" y="220" font-size="20" text-anchor="middle" fill="#2e7d32">★</text>
+  <text x="440.0" y="254" font-size="13" text-anchor="middle" fill="#111">(2, a, ★)</text>
+  <line x1="480.0" y1="86" x2="560.0" y2="136" stroke="#a86a00" stroke-width="2"/>
+  <text x="560.0" y="150" font-size="18" font-weight="bold" text-anchor="middle" fill="#a86a00">b</text>
+  <line x1="560.0" y1="156" x2="520.0" y2="204" stroke="#2e7d32" stroke-width="2"/>
+  <text x="520.0" y="220" font-size="20" text-anchor="middle" fill="#2e7d32">•</text>
+  <text x="520.0" y="254" font-size="13" text-anchor="middle" fill="#111">(2, b, •)</text>
+  <line x1="560.0" y1="156" x2="600.0" y2="204" stroke="#2e7d32" stroke-width="2"/>
+  <text x="600.0" y="220" font-size="20" text-anchor="middle" fill="#2e7d32">★</text>
+  <text x="600.0" y="254" font-size="13" text-anchor="middle" fill="#111">(2, b, ★)</text>
+  <text x="10" y="80" font-size="12" fill="#1f5fa8">A</text>
+  <text x="10" y="150" font-size="12" fill="#a86a00">B</text>
+  <text x="10" y="220" font-size="12" fill="#2e7d32">C</text>
+  <text x="320.0" y="288" font-size="13" text-anchor="middle" fill="#333">2 · 2 · 2 = 8 ternas: un camino por cada hoja</text>
+</svg>
