@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" width="440" height="260" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t6 d6">
+  <title id="t6">Diagrama de Venn de cantidades para el ítem 6</title>
+  <desc id="d6">Rectángulo U con dos círculos P y Q que se cortan. Los números son cantidades de elementos por región: solo en P, 11; en P y en Q, 6; solo en Q, 9; fuera de los dos círculos, 4.</desc>
+  <rect x="10" y="30" width="420" height="222" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="20" y="22" font-size="16" font-style="italic" font-weight="bold" fill="#333333">U</text>
+  <text x="430" y="22" font-size="12" text-anchor="end" fill="#444">Números = cantidad de elementos por región</text>
+  <circle cx="165" cy="140" r="75" fill="#4a90d9" fill-opacity="0.22" stroke="#1f5fa8" stroke-width="2.5"/>
+  <circle cx="255" cy="140" r="75" fill="#e0a030" fill-opacity="0.22" stroke="#a86a00" stroke-width="2.5"/>
+  <text x="95" y="70" font-size="18" font-style="italic" fill="#1f5fa8">P</text>
+  <text x="318" y="70" font-size="18" font-style="italic" fill="#a86a00">Q</text>
+  <g font-size="22" font-weight="bold" fill="#111111" text-anchor="middle"><text x="125" y="147">11</text><text x="210" y="147">6</text><text x="295" y="147">9</text><text x="395" y="235">4</text></g>
+</svg>

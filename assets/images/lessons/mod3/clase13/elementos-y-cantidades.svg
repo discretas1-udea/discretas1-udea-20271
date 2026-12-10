@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 245" width="650" height="245" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t3 d3">
+  <title id="t3">Dos diagramas de Venn: uno con elementos y otro con cantidades</title>
+  <desc id="d3">Izquierda, con elementos: U es el conjunto de 0 a 9; solo en A están 1 y 9; en la zona común 3, 5 y 7; solo en B el 2; fuera de los dos círculos 0, 4, 6 y 8. Derecha, con cantidades: los números son cantidades; solo en A hay 7 elementos, en la zona común 5, solo en B 2 y fuera de los dos círculos 8.</desc>
+  <rect x="10" y="40" width="300" height="175" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="160" y="26" font-size="15" text-anchor="middle" fill="#111">Venn con elementos</text>
+  <text x="18" y="58" font-size="14" font-style="italic" fill="#333333">U</text>
+  <circle cx="125" cy="125" r="62" fill="#4a90d9" fill-opacity="0.22" stroke="#1f5fa8" stroke-width="2"/>
+  <circle cx="195" cy="125" r="62" fill="#e0a030" fill-opacity="0.22" stroke="#a86a00" stroke-width="2"/>
+  <text x="73" y="70" font-size="16" font-style="italic" fill="#1f5fa8">A</text>
+  <text x="239" y="70" font-size="16" font-style="italic" fill="#a86a00">B</text>
+  <text x="160" y="232" font-size="13" text-anchor="middle" fill="#444">cada número es un elemento</text>
+  <g font-size="17" fill="#111111" text-anchor="middle" font-weight="bold"><text x="95" y="110">1</text><text x="95" y="150">9</text><text x="160" y="105">3</text><text x="160" y="130">5</text><text x="160" y="155">7</text><text x="225" y="130">2</text><text x="40" y="200">0</text><text x="120" y="205">4</text><text x="210" y="205">6</text><text x="285" y="190">8</text></g>
+  <rect x="340" y="40" width="300" height="175" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="490" y="26" font-size="15" text-anchor="middle" fill="#111">Venn con cantidades</text>
+  <text x="348" y="58" font-size="14" font-style="italic" fill="#333333">U</text>
+  <circle cx="455" cy="125" r="62" fill="#4a90d9" fill-opacity="0.22" stroke="#1f5fa8" stroke-width="2"/>
+  <circle cx="525" cy="125" r="62" fill="#e0a030" fill-opacity="0.22" stroke="#a86a00" stroke-width="2"/>
+  <text x="403" y="70" font-size="16" font-style="italic" fill="#1f5fa8">A</text>
+  <text x="569" y="70" font-size="16" font-style="italic" fill="#a86a00">B</text>
+  <text x="490" y="232" font-size="13" text-anchor="middle" fill="#444">cada número es cuántos elementos hay en esa zona</text>
+  <g font-size="22" fill="#111111" text-anchor="middle" font-weight="bold"><text x="425" y="132">7</text><text x="490" y="132">5</text><text x="555" y="132">2</text><text x="610" y="195">8</text></g>
+</svg>

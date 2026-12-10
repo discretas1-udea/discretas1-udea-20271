@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 715 375" width="715" height="375" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Las cinco operaciones entre conjuntos en diagramas de Venn</title>
+  <desc id="d1">Cinco diagramas con dos círculos A y B dentro del rectángulo U. La parte rayada es: en la unión, los dos círculos completos; en la intersección, solo la zona común; en la diferencia A − B, la parte de A que queda fuera de B; en el complemento A′, todo el rectángulo menos el círculo A; en la diferencia simétrica, los dos círculos sin la zona común.</desc>
+  <defs><pattern id="ray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#cfe0f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#1f5fa8" stroke-width="3"/></pattern><clipPath id="cA1"><circle cx="95" cy="105" r="50"/></clipPath><mask id="m2"><rect x="10" y="35" width="220" height="140" fill="#fff"/><circle cx="155" cy="105" r="50" fill="#000"/></mask><mask id="m3"><rect x="10" y="35" width="220" height="140" fill="#fff"/><circle cx="95" cy="105" r="50" fill="#000"/></mask></defs>
+  <g transform="translate(0,0)">
+  <rect x="10" y="35" width="220" height="140" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <path d="M45,105 a50,50 0 1,0 100,0 a50,50 0 1,0 -100,0 M105,105 a50,50 0 1,0 100,0 a50,50 0 1,0 -100,0" fill="url(#ray)" fill-rule="nonzero"/>
+  <circle cx="95" cy="105" r="50" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+  <circle cx="155" cy="105" r="50" fill="none" stroke="#a86a00" stroke-width="2"/>
+  <text x="57" y="68" font-size="16" font-style="italic" fill="#1f5fa8">A</text>
+  <text x="183" y="68" font-size="16" font-style="italic" fill="#a86a00">B</text>
+  <text x="18" y="52" font-size="14" font-style="italic" fill="#333333">U</text>
+  <text x="120" y="24" font-size="15" text-anchor="middle" fill="#111">Unión: A ∪ B</text>
+  </g>
+  <g transform="translate(235,0)">
+  <rect x="10" y="35" width="220" height="140" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <circle cx="155" cy="105" r="50" fill="url(#ray)" clip-path="url(#cA1)"/>
+  <circle cx="95" cy="105" r="50" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+  <circle cx="155" cy="105" r="50" fill="none" stroke="#a86a00" stroke-width="2"/>
+  <text x="57" y="68" font-size="16" font-style="italic" fill="#1f5fa8">A</text>
+  <text x="183" y="68" font-size="16" font-style="italic" fill="#a86a00">B</text>
+  <text x="18" y="52" font-size="14" font-style="italic" fill="#333333">U</text>
+  <text x="120" y="24" font-size="15" text-anchor="middle" fill="#111">Intersección: A ∩ B</text>
+  </g>
+  <g transform="translate(470,0)">
+  <rect x="10" y="35" width="220" height="140" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <circle cx="95" cy="105" r="50" fill="url(#ray)" mask="url(#m2)"/>
+  <circle cx="95" cy="105" r="50" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+  <circle cx="155" cy="105" r="50" fill="none" stroke="#a86a00" stroke-width="2"/>
+  <text x="57" y="68" font-size="16" font-style="italic" fill="#1f5fa8">A</text>
+  <text x="183" y="68" font-size="16" font-style="italic" fill="#a86a00">B</text>
+  <text x="18" y="52" font-size="14" font-style="italic" fill="#333333">U</text>
+  <text x="120" y="24" font-size="15" text-anchor="middle" fill="#111">Diferencia: A − B</text>
+  </g>
+  <g transform="translate(117,190)">
+  <rect x="10" y="35" width="220" height="140" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <rect x="10" y="35" width="220" height="140" rx="6" fill="url(#ray)" mask="url(#m3)"/>
+  <circle cx="95" cy="105" r="50" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+  <circle cx="155" cy="105" r="50" fill="none" stroke="#a86a00" stroke-width="2"/>
+  <text x="57" y="68" font-size="16" font-style="italic" fill="#1f5fa8">A</text>
+  <text x="183" y="68" font-size="16" font-style="italic" fill="#a86a00">B</text>
+  <text x="18" y="52" font-size="14" font-style="italic" fill="#333333">U</text>
+  <text x="120" y="24" font-size="15" text-anchor="middle" fill="#111">Complemento: A′</text>
+  </g>
+  <g transform="translate(352,190)">
+  <rect x="10" y="35" width="220" height="140" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <path d="M45,105 a50,50 0 1,0 100,0 a50,50 0 1,0 -100,0 M105,105 a50,50 0 1,0 100,0 a50,50 0 1,0 -100,0" fill="url(#ray)" fill-rule="evenodd"/>
+  <circle cx="95" cy="105" r="50" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+  <circle cx="155" cy="105" r="50" fill="none" stroke="#a86a00" stroke-width="2"/>
+  <text x="57" y="68" font-size="16" font-style="italic" fill="#1f5fa8">A</text>
+  <text x="183" y="68" font-size="16" font-style="italic" fill="#a86a00">B</text>
+  <text x="18" y="52" font-size="14" font-style="italic" fill="#333333">U</text>
+  <text x="120" y="24" font-size="15" text-anchor="middle" fill="#111">Dif. simétrica: A ⊕ B</text>
+  </g>
+</svg>
