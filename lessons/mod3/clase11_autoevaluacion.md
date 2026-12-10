@@ -21,6 +21,9 @@ Este bloque es práctica nueva: los ítems no repiten los ejemplos resueltos ni 
 
 Cada ítem sigue el mismo formato: intente resolverlo a mano por completo, escriba aquí solo su resultado final, declare qué tan seguro está, y solo entonces revele la respuesta.
 
+> **Resuélvala con lápiz y papel, sin IA.** Esta autoevaluación mide lo que usted puede hacer por su cuenta. Si copia los ítems en un chat de IA quizá obtenga respuestas, correctas o no, pero las lagunas seguirán ahí. Si quiere usar la IA, úsela después: para que le explique por qué falló un ítem que ya intentó.
+{: .warning }
+
 ## Tabla de Contenidos
 {: .no_toc .text-delta }
 
@@ -188,6 +191,36 @@ Sean $X = \varnothing$, $Y = \lbrace \varnothing\rbrace $ y $Z = \lbrace \varnot
 
 </details>
 
+## Serie 3 — Modelar una situación nueva
+
+*Objetivo: traducir reglas de un contexto que no aparece en las clases a relaciones entre conjuntos, y verificarlas con los datos (Clases 10 y 11).*
+
+**Ítem 9**
+Una biblioteca digital guarda estos datos:
+- $L$ = libros del catálogo $= \lbrace \text{álgebra}, \text{cálculo}, \text{física}, \text{lógica}, \text{química}\rbrace $
+- $P$ = libros prestados hoy $= \lbrace \text{cálculo}, \text{lógica}, \text{redes}\rbrace $
+- $R$ = libros retirados por daño $= \lbrace \text{historia}, \text{redes}\rbrace $
+- $F$ = filtros de búsqueda $= \lbrace \text{autor}, \text{año}, \text{idioma}, \text{tema}\rbrace $
+
+Para cada regla: diga qué la traduce ($\subseteq$, $\subset$, disyuntos o conjunto potencia), escríbala en símbolos y decida con los datos si se cumple. Si no se cumple, dé un testigo.
+(a) *"Todo libro prestado debe estar en el catálogo."*
+(b) *"Ningún libro retirado puede estar en el catálogo."*
+(c) *"Después de anular el préstamo que viola la regla (a), el catálogo debe tener todos los libros prestados y al menos uno sin prestar."* Llame $P'$ al conjunto de prestados corregido.
+(d) *"Un usuario puede activar cualquier combinación de filtros, incluso ninguno."* ¿Cuántas combinaciones hay?
+
+> ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
+>
+> _______________________
+
+> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
+
+<details markdown="1">
+<summary>Ver respuesta final</summary>
+
+(a) $P \subseteq L$. **No se cumple**: testigo *redes*, que está prestado y no está en el catálogo. (b) $L$ y $R$ disyuntos: $\forall x\,(x \in R \rightarrow x \notin L)$. **Se cumple**: ni *historia* ni *redes* están en $L$. Note que *redes* es justo el libro de (a): se prestó un libro retirado. (c) $P' = \lbrace \text{cálculo}, \text{lógica}\rbrace $ y la regla es $P' \subset L$. **Se cumple**: los dos están en $L$, y *álgebra* (o *física*, o *química*) está en $L$ y no en $P'$. (d) Cada combinación es un subconjunto de $F$, y todas juntas forman $\mathcal{P}(F)$: son $\lvert \mathcal{P}(F) \rvert = 2^4 = 16$, incluidas la de ningún filtro ($\varnothing$) y la de todos ($F$). También valen escrituras equivalentes: en (b), $\forall x\,(x \in L \rightarrow x \notin R)$; en (c), $L \supset P'$. *Si falló (a): Clase 11, Parte II. (b): Parte VI. (c): Parte III. (d): Parte VIII.*
+
+</details>
+
 ---
 
 ## Cierre — Autodiagnóstico
@@ -199,6 +232,7 @@ Antes de continuar con el curso, complete esta tabla con honestidad: le sirve a 
 | Calentamiento | 2 | | | | |
 | Serie 1 | 4 | | | | |
 | Serie 2 | 2 | | | | |
+| Serie 3 | 1 | | | | |
 
 > Si en alguna fila 2 o más ítems quedaron en confianza **Baja**, vuelva a la parte indicada en la respuesta antes de seguir. Un acierto con confianza Baja también es una señal de alerta: llegó a la respuesta correcta sin estar seguro del procedimiento, y vale la pena repasar igual.
 {: .tip }

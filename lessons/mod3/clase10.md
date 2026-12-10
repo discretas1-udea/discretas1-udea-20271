@@ -40,7 +40,7 @@ Para responder bien hacen falta tres ideas de esta clase: qué es un conjunto (y
 |:---|:---|:---|
 | Dominio (universo de discurso) | El conjunto de objetos sobre el que se razona | [Clase 6]({{ '/lessons/mod2/clase6/' | relative_url }}) |
 | Predicado $P(x)$ | Una propiedad que se vuelve verdadera o falsa al aplicarla a un objeto del dominio | [Clase 6]({{ '/lessons/mod2/clase6/' | relative_url }}) |
-| Conectivos $\land$, $\lor$, $\neg$ | Para combinar condiciones: *"es par **y** es menor que 10"* | [Módulo 1]({{ '/lessons/mod1/' | relative_url }}) |
+| Conectivos $\land$, $\lor$, $\neg$ | $\land$ se lee *"y"*, $\lor$ se lee *"o"* y $\neg$ se lee *"no"*. Sirven para combinar condiciones: *"es par **y** es menor que 10"* | [Módulo 1]({{ '/lessons/mod1/' | relative_url }}) |
 
 Eso es todo lo que se necesita. Este documento no depende de conexión a internet para estudiarlo.
 
@@ -147,11 +147,14 @@ Escriba cada conjunto por extensión y por comprensión.
 
 **Paso a paso del inciso a.** El enunciado pide tres cosas: entero, positivo e impar, menor que 10.
 
-1. Dominio: $\mathbb{N} = \lbrace 0, 1, 2, \dots\rbrace $ ya garantiza *entero* y *no negativo*.
+1. Dominio: $\mathbb{N} = \lbrace 0, 1, 2, \dots\rbrace $ (los naturales; ver la Parte IV) ya garantiza *entero* y *no negativo*.
 2. ¿Falta decir *positivo*? El único natural que no es positivo es el 0, y el 0 no es impar: la condición *impar* ya lo deja fuera. Por eso basta con $x \text{ es impar} \land x < 10$.
 3. Comprobación con los valores "raros": $0$ (no es impar, queda fuera), $-1$ (no está en $\mathbb{N}$, queda fuera), $10$ y $11$ (no son menores que 10). El resultado es exactamente $\lbrace 1, 3, 5, 7, 9\rbrace $.
 
 En el inciso b, el orden no importa: $\lbrace 99, 98, \dots, 1\rbrace $ es el mismo conjunto que $\lbrace 1, 2, \dots, 99\rbrace $.
+
+> **Duda frecuente — ¿hay una sola comprensión correcta?** No. Dos comprensiones con distinto dominio o distinta condición son igualmente válidas si producen **exactamente los mismos elementos**. Por ejemplo, en $\mathbb{Z}$ la condición $1 \le x \le 99$ es lo mismo que $x > 0 \land x < 100$, así que $\lbrace x \in \mathbb{Z} \mid 1 \le x \le 99\rbrace  = \lbrace x \in \mathbb{Z} \mid x > 0 \land x < 100\rbrace $. Para revisar su respuesta, no compare la escritura con la del solucionario: compare los elementos, y pruebe los valores "raros".
+{: .note }
 
 ---
 
@@ -188,7 +191,7 @@ flowchart TB
 > **Duda frecuente — ¿el 0 es un entero positivo?** No: el 0 no es positivo ni negativo. Por eso $0 \in \mathbb{N}$ pero $0 \notin \mathbb{Z}^+$.
 {: .note }
 
-> **Duda frecuente — en la definición de $\mathbb{Q}$, ¿no hay que decir de dónde salen $p$ y $q$?** Sí. Una escritura como $\lbrace x \in \mathbb{R} \mid x = p/q\rbrace $ deja $p$ y $q$ sin cuantificar (son variables libres, como en la [Clase 8]({{ '/lessons/mod2/clase8/' | relative_url }})). La versión precisa, para quien quiera verla, está en el recuadro siguiente; para el curso basta la descripción en palabras de la tabla.
+> **Duda frecuente — en la definición de $\mathbb{Q}$, ¿no hay que decir de dónde salen $p$ y $q$?** Sí. Una escritura como $\lbrace x \in \mathbb{R} \mid x = p/q\rbrace $ deja $p$ y $q$ sin cuantificar (son *variables libres*: letras que aparecen sin decir de dónde salen, como en la [Clase 8]({{ '/lessons/mod2/clase8/' | relative_url }})). La versión precisa, para quien quiera verla, está en el recuadro siguiente; para el curso basta la descripción en palabras de la tabla.
 {: .note }
 
 <details markdown="1">
@@ -225,7 +228,7 @@ $U$ no es fijo: depende del problema.
 
 | Contexto | Conjunto universal |
 |:---|:---|
-| Letras del abecedario | $U = \lbrace a, b, c, \dots, z\rbrace $ |
+| Letras del abecedario | $U = \lbrace a, b, \dots, ñ, \dots, z\rbrace $ |
 | Naturales menores que 10 | $U = \lbrace 0, 1, 2, \dots, 9\rbrace $ |
 | Palos de una baraja de póker | $U = \lbrace ♠, ♥, ♦, ♣\rbrace $ |
 
@@ -239,11 +242,11 @@ En un **diagrama de Venn**:
 2. Los elementos que están en dos conjuntos a la vez van en la zona donde las figuras se **superponen**.
 3. Los elementos de $U$ que no están en ningún conjunto quedan dentro del rectángulo, fuera de las figuras.
 
-En el curso, la representación gráfica de conjuntos se limita a los diagramas de Venn. Para los conjuntos numéricos infinitos también se usa la recta numérica, como en la tabla de la Parte IV.
+En el curso, la representación gráfica de conjuntos se limita a los diagramas de Venn. Para los conjuntos numéricos infinitos también se usa la recta numérica (por ejemplo, $\mathbb{R}$ es toda la recta).
 
 **Ejemplo resuelto — ubicar elementos.** Sean $U = \lbrace 0, 1, \dots, 9\rbrace $, $A = \lbrace x \in U \mid x \text{ es par}\rbrace $ y $B = \lbrace x \in U \mid x \text{ es múltiplo de } 3\rbrace $.
 
-1. Por extensión: $A = \lbrace 0, 2, 4, 6, 8\rbrace $ y $B = \lbrace 0, 3, 6, 9\rbrace $ (el 0 es múltiplo de 3, porque $0 = 3 \cdot 0$).
+1. Por extensión: $A = \lbrace 0, 2, 4, 6, 8\rbrace $ y $B = \lbrace 0, 3, 6, 9\rbrace $ (el 0 es múltiplo de 3, porque $0 = 3 \cdot 0$). En $\mathbb{Z}$, los múltiplos de 3 son los números de la forma $3 \cdot k$ con $k \in \mathbb{Z}$: el 0 y también los negativos, como $-3 = 3 \cdot (-1)$. Aquí no aparecen negativos porque $U$ va del 0 al 9.
 2. En los dos a la vez: $0$ y $6$. Van en la zona común.
 3. Solo en $A$: $2, 4, 8$. Solo en $B$: $3, 9$.
 4. En ninguno: $1, 5, 7$. Van dentro del rectángulo, fuera de los círculos.
@@ -367,9 +370,9 @@ Al finalizar este documento, usted debería ser capaz de:
 
 **P1.** (a) $\lbrace -3, -2, -1, 0, 1\rbrace $ (el 2 no entra: la condición es $x < 2$). (b) $\lbrace 0, 1, 2, 3\rbrace $, porque $3^2 = 9 < 10$ y $4^2 = 16$ ya no. (c) $\lbrace c, o, n, j, u, t\rbrace $: la palabra tiene 8 letras, pero la "o" y la "n" se repiten, así que el conjunto tiene 6 elementos.
 
-**P2.** (a) $\lbrace x \in \mathbb{Z}^+ \mid x \text{ es múltiplo de } 5\rbrace $. (b) $\lbrace x \in \mathbb{Z} \mid x^2 = 1\rbrace $.
+**P2.** (a) $\lbrace x \in \mathbb{Z}^+ \mid x \text{ es múltiplo de } 5\rbrace $, o bien $\lbrace x \in \mathbb{Z} \mid x \text{ es múltiplo de } 5 \land x > 0\rbrace $. (b) $\lbrace x \in \mathbb{Z} \mid x^2 = 1\rbrace $; con dominio $\mathbb{R}$ también vale, porque las únicas soluciones reales de $x^2 = 1$ son $-1$ y $1$.
 
-**P3.** Se cuelan el $0$ y todos los múltiplos negativos de 5 ($-5, -10, \dots$). Corrección: $\lbrace x \in \mathbb{Z} \mid x \text{ es múltiplo de } 5 \land x > 0 \land x < 30\rbrace  = \lbrace 5, 10, 15, 20, 25\rbrace $.
+**P3.** Se cuelan el $0$ y todos los múltiplos negativos de 5 ($-5, -10, \dots$). Corrección: $\lbrace x \in \mathbb{Z} \mid x \text{ es múltiplo de } 5 \land x > 0 \land x < 30\rbrace  = \lbrace 5, 10, 15, 20, 25\rbrace $, o bien $\lbrace x \in \mathbb{Z}^+ \mid x \text{ es múltiplo de } 5 \land x < 30\rbrace $.
 
 **P4.** (a) Falsa. (b) Falsa: el 0 no es positivo. (c) Verdadera: es un cociente de enteros. (d) Falsa: $\sqrt{2}$ es irracional.
 
