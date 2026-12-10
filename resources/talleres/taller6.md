@@ -43,7 +43,7 @@ Al finalizar este taller, usted podrá describir conjuntos por extensión y por 
 | Desigualdad | $A \ne B$ | $A \ne B \Leftrightarrow \exists x\,(x \in A \leftrightarrow x \notin B)$ |
 | Subconjunto | $A \subseteq B$ | $A \subseteq B \Leftrightarrow \forall x\,(x \in A \to x \in B)$ |
 | No subconjunto | $A \nsubseteq B$ | $A \nsubseteq B \Leftrightarrow \exists x\,(x \in A \land x \notin B)$ |
-| Subconjunto propio | $A \subset B$ | $A \subset B \Leftrightarrow \forall x\,(x \in A \to x \in B) \land \exists x\,(x \in A \land x \notin B)$ |
+| Subconjunto propio | $A \subset B$ | $A \subset B \Leftrightarrow \forall x\,(x \in A \to x \in B) \land \exists x\,(x \in B \land x \notin A)$ |
 
 > Estas mismas relaciones también se pueden expresar en términos de subconjuntos: $A = B \Leftrightarrow (A \subseteq B) \land (B \subseteq A)$, y $A \subset B \Leftrightarrow (A \subseteq B) \land (A \ne B)$. Es la forma más práctica de demostrar igualdad entre dos conjuntos: probando la doble contenencia.
 {: .tip }
@@ -111,15 +111,12 @@ Al finalizar este taller, usted podrá describir conjuntos por extensión y por 
 - $\lvert A \cdot B \rvert \le \lvert A \rvert$
 - $\lvert A \rvert \le \lvert A + B \rvert$
 - $\lvert A' \rvert = \lvert U \rvert - \lvert A \rvert$
-- $a \le \lvert A \rvert \le b \leftrightarrow \lvert U \rvert - a \le \lvert A' \rvert \le \lvert U \rvert - b$
+- $a \le \lvert A \rvert \le b \leftrightarrow \lvert U \rvert - b \le \lvert A' \rvert \le \lvert U \rvert - a$
 - $\max(\lvert A \rvert, \lvert B \rvert) \le \lvert A + B \rvert \le \min(\lvert A \rvert + \lvert B \rvert, \lvert U \rvert)$
 - $\max(0, \lvert A \rvert + \lvert B \rvert - \lvert U \rvert) \le \lvert A \cdot B \rvert \le \min(\lvert A \rvert, \lvert B \rvert)$
 
 > La tercera identidad ($\lvert A + B \rvert = \lvert A \rvert + \lvert B \rvert - \lvert A \cdot B \rvert$) es el principio de inclusión-exclusión para dos conjuntos — es la herramienta clave para el ejercicio 24.
 {: .tip }
-
-> La última cota decía en el PDF fuente "$\mathrm{Min}(\vert A\vert + \vert B\vert)$" (mínimo de un solo argumento, no tiene sentido matemático). Se transcribió aquí como $\min(\lvert A \rvert, \lvert B \rvert)$, que es la lectura estándar de esta cota. Revísela contra el formulario original antes de publicar.
-{: .note }
 
 ## Enunciados
 
