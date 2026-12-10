@@ -1,11 +1,13 @@
 ---
 layout: default
-title: Dispositivas
+title: Diapositivas
 parent: Recursos
 nav_order: 1
 ---
 
 # Diapositivas del curso
+
+Diapositivas de las clases, en PDF. La numeración es la de las diapositivas y no coincide con la de las lecciones del sitio.
 
 ---
 
@@ -20,10 +22,11 @@ nav_order: 1
 
 | Clase | Tema |
 |:--:|:--|
-| 1 | Lógica proposicional [PDF]({{ '/assets/slides/clase1.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
-| 2 | Tablas de verdad [PDF]({{ '/assets/slides/clase2.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
-| 3 | Enfoque axiomático [PDF]({{ '/assets/slides/clase3.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
-| 4 | Demostraciones [PDF]({{ '/assets/slides/clase4.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 2 | Lenguaje natural y lógica proposicional [PDF]({{ '/assets/slides/clase02.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 3 | Axiomas de verdad: operadores, jerarquía y evaluación [PDF]({{ '/assets/slides/clase03.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 4 | Tablas de verdad y tipos de proposiciones [PDF]({{ '/assets/slides/clase04.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 5 | Enfoque axiomático [PDF]({{ '/assets/slides/clase05.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 6 | Argumentación lógica [PDF]({{ '/assets/slides/clase06.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
 
 ---
 
@@ -38,9 +41,11 @@ nav_order: 1
 
 | Clase | Tema |
 |:--:|:--|
-| 5 | Lógica cuantificacional [PDF]({{ '/assets/slides/clase5.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
-| 6 | Lógica cuantificacional [PDF]({{ '/assets/slides/clase6.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
-| 7 | Demostraciones [PDF]({{ '/assets/slides/clase7.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 7 | Introducción a la lógica cuantificacional [PDF]({{ '/assets/slides/clase07.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 8 | Cuantificadores universal y existencial [PDF]({{ '/assets/slides/clase08.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 9 | Equivalencias en lógica cuantificacional [PDF]({{ '/assets/slides/clase09.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 10 | Cuantificadores anidados [PDF]({{ '/assets/slides/clase10.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 11 | Demostraciones en lógica cuantificacional [PDF]({{ '/assets/slides/clase11.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
 
 ---
 
@@ -55,10 +60,12 @@ nav_order: 1
 
 | Clase | Tema |
 |:--:|:--|
-| 8 | Teoría de conjuntos [PDF]({{ '/assets/slides/clase8.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
-| 9 | Funciones [PDF]({{ '/assets/slides/clase9.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
-| 10 | Relaciones [PDF]({{ '/assets/slides/clase10.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
-| 11 | Relaciones de orden [PDF]({{ '/assets/slides/clase11.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 12 | Conjuntos [PDF]({{ '/assets/slides/clase12.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 13 | Operaciones entre conjuntos e identidades [PDF]({{ '/assets/slides/clase13.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 14 | Producto cartesiano y funciones [PDF]({{ '/assets/slides/clase14.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 15 | Relaciones (parte 1) [PDF]({{ '/assets/slides/clase15.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 16 | Relaciones (parte 2): propiedades y representaciones [PDF]({{ '/assets/slides/clase16.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 17 | Relaciones de orden [PDF]({{ '/assets/slides/clase17.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
 
 ---
 
@@ -73,5 +80,7 @@ nav_order: 1
 
 | Clase | Tema |
 |:--:|:--|
-| 12 | Álgebra de Boole [PDF]({{ '/assets/slides/clase12.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
-| 13 | Sistemas numéricos [PDF]({{ '/assets/slides/clase13.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 18 | Sistemas numéricos [PDF]({{ '/assets/slides/clase18.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 19 | Circuitos lógicos [PDF]({{ '/assets/slides/clase19.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 20 | Álgebra booleana [PDF]({{ '/assets/slides/clase20.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
+| 21 | Formas canónicas y diseño de circuitos [PDF]({{ '/assets/slides/clase21.pdf' | relative_url }}){: .label .label-red target="_blank" rel="noopener" } |
