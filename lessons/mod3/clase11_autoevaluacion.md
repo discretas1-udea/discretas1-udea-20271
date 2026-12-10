@@ -221,6 +221,44 @@ Para cada regla: diga qué la traduce ($\subseteq$, $\subset$, disyuntos o conju
 
 </details>
 
+## Serie 4 — Leer un diagrama de Venn
+
+*Objetivo: leer conjuntos y relaciones entre conjuntos en un diagrama de Venn (Clases 10 y 11).*
+
+**Ítem 10**
+En el diagrama, $U = \lbrace 1, 2, \dots, 10\rbrace $ y cada número está en la zona que le corresponde.
+
+<img src="{{ '/assets/images/lessons/mod3/clase11/item10-tres-conjuntos.svg' | relative_url }}" alt="Diagrama de Venn de tres conjuntos dentro del rectángulo U, con los números del 1 al 10. El círculo A contiene por completo al círculo B. El círculo C corta al círculo A. Dentro de B, y por tanto dentro de A, están el 4 y el 8. En A, fuera de B y fuera de C, están el 1 y el 6. En la zona común de A y C está el 5. Solo en C están el 2 y el 9. Fuera de los tres círculos están el 3, el 7 y el 10." width="440">
+
+- (a) Escriba $A$, $B$ y $C$ por extensión.
+- (b) Diga si son verdaderas o falsas, y dé un testigo cuando sean falsas: $B \subseteq A$; $B \subset A$; $A \subseteq B$; $C \subseteq A$.
+- (c) ¿Son disyuntos $A$ y $C$? ¿Y $B$ y $C$?
+- (d) Diga si son verdaderas o falsas: $5 \in C$; $\lbrace 5\rbrace  \in C$; $\lbrace 5\rbrace  \subseteq C$.
+- (e) Calcule $\lvert \mathcal{P}(B) \rvert$ y escriba $\mathcal{P}(B)$ por extensión.
+
+> ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
+>
+> _______________________
+
+> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
+
+<details markdown="1">
+<summary>Ver respuesta final</summary>
+
+(a) $A = \lbrace 1, 4, 5, 6, 8\rbrace $, $B = \lbrace 4, 8\rbrace $ y $C = \lbrace 2, 5, 9\rbrace $. Como el círculo $B$ está dentro de $A$, el 4 y el 8 también son elementos de $A$; el 5 es de $A$ y de $C$ a la vez.
+
+(b) $B \subseteq A$: **V** (el 4 y el 8 están en $A$). $B \subset A$: **V** (además, el 1 está en $A$ y no en $B$; también sirven el 5 o el 6). $A \subseteq B$: **F**, testigo 1: está en $A$ y no en $B$ (también sirven el 5 o el 6). $C \subseteq A$: **F**, testigo 2: está en $C$ y no en $A$ (también sirve el 9). Que los círculos $A$ y $C$ se corten no hace a $C$ subconjunto de $A$: haría falta que todo $C$ estuviera dentro de $A$.
+
+(c) $A$ y $C$ **no** son disyuntos: comparten el 5. $B$ y $C$ **sí** son disyuntos: no tienen ningún elemento en común.
+
+(d) $5 \in C$: **V**. $\lbrace 5\rbrace  \in C$: **F**, porque los elementos de $C$ son números, no conjuntos. $\lbrace 5\rbrace  \subseteq C$: **V**, porque su único elemento, el 5, está en $C$.
+
+(e) $\lvert \mathcal{P}(B) \rvert = 2^{\lvert B \rvert} = 2^2 = 4$ y $\mathcal{P}(B) = \lbrace \varnothing, \lbrace 4\rbrace , \lbrace 8\rbrace , \lbrace 4, 8\rbrace \rbrace $. Ojo: con 2 elementos, $2 \cdot 2$ y $2^2$ coinciden; la fórmula es $2^{\lvert B \rvert}$, que con 3 elementos da 8, no 6.
+
+*Si falló (a): Clase 10, Parte V, y Clase 11, Parte II (caso 3, un círculo dentro de otro). Si falló (b): Clase 11, Partes II y III (error común de los círculos que se cortan). Si falló (c): Clase 11, Parte VI. Si falló (d): Clase 11, Parte V (error común de $\in$ y $\subseteq$). Si falló (e): Clase 11, Parte VIII.*
+
+</details>
+
 ---
 
 ## Cierre — Autodiagnóstico
@@ -233,6 +271,7 @@ Antes de continuar con el curso, complete esta tabla con honestidad: le sirve a 
 | Serie 1 | 4 | | | | |
 | Serie 2 | 2 | | | | |
 | Serie 3 | 1 | | | | |
+| Serie 4 | 1 | | | | |
 
 > Si en alguna fila 2 o más ítems quedaron en confianza **Baja**, vuelva a la parte indicada en la respuesta antes de seguir. Un acierto con confianza Baja también es una señal de alerta: llegó a la respuesta correcta sin estar seguro del procedimiento, y vale la pena repasar igual.
 {: .tip }

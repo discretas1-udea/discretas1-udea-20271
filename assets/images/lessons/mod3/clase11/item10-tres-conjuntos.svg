@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t10 d10">
+  <title id="t10">Diagrama de Venn de tres conjuntos para el ítem 10</title>
+  <desc id="d10">Rectángulo U con los números del 1 al 10. El círculo A contiene por completo al círculo B. El círculo C corta al círculo A. Dentro de B, y por tanto dentro de A, están el 4 y el 8. En A, fuera de B y fuera de C, están el 1 y el 6. En la zona común de A y C está el 5. Solo en C están el 2 y el 9. Fuera de los tres círculos están el 3, el 7 y el 10.</desc>
+  <rect x="10" y="30" width="420" height="262" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+  <text x="20" y="22" font-size="16" font-style="italic" font-weight="bold" fill="#333333">U</text>
+  <circle cx="170" cy="150" r="95" fill="#4a90d9" fill-opacity="0.15" stroke="#1f5fa8" stroke-width="2.5"/>
+  <circle cx="300" cy="150" r="70" fill="#e0a030" fill-opacity="0.20" stroke="#a86a00" stroke-width="2.5"/>
+  <circle cx="140" cy="160" r="40" fill="#5aa469" fill-opacity="0.22" stroke="#2e7d3a" stroke-width="2.5"/>
+  <text x="80" y="72" font-size="18" font-style="italic" fill="#1f5fa8">A</text>
+  <text x="134" y="140" font-size="16" font-style="italic" fill="#2e7d3a">B</text>
+  <text x="352" y="88" font-size="18" font-style="italic" fill="#a86a00">C</text>
+  <g font-size="19" font-weight="bold" fill="#111111" text-anchor="middle"><text x="115" y="112">1</text><text x="125" y="170">4</text><text x="155" y="170">8</text><text x="190" y="222">6</text><text x="248" y="162">5</text><text x="315" y="127">2</text><text x="320" y="197">9</text><text x="40" y="277">3</text><text x="400" y="69">7</text><text x="230" y="282">10</text></g>
+</svg>

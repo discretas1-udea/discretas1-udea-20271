@@ -229,10 +229,7 @@ Al finalizar este taller, usted podrá describir conjuntos por extensión y por 
 - c. $A - B$
 - d. $B - A$
 
-**16.** Sea $A$ y $B$ tales que $A - B = \lbrace 1, 5, 7, 8\rbrace $, $B - A = \lbrace 2, 10\rbrace $ y $A \cap B = \lbrace 3, 6, 9\rbrace $.
-
-> El enunciado original no especifica explícitamente qué se pide calcular a partir de estos datos (posible truncamiento en el PDF fuente). Se transcribe tal como aparece.
-{: .note }
+**16.** Encuentre los conjuntos $A$ y $B$ si $A - B = \lbrace 1, 5, 7, 8\rbrace $, $B - A = \lbrace 2, 10\rbrace $ y $A \cap B = \lbrace 3, 6, 9\rbrace $.
 
 **17.** Sea $A = \lbrace 0, 2, 4, 6, 8, 10\rbrace $, $B = \lbrace 0, 1, 2, 3, 4, 5, 6\rbrace $ y $C = \lbrace 4, 5, 6, 7, 8, 9, 10\rbrace $. Encuentre:
 

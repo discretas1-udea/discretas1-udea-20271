@@ -9,6 +9,9 @@ nav_order: 1
 
 Diapositivas de las clases, en PDF. La numeración es la de las diapositivas y no coincide con la de las lecciones del sitio.
 
+> **Las diapositivas son las del semestre 2026-2, sin cambios.** Por eso la portada de la clase 3 dice «Clase 02», y la diapositiva de recursos de las clases 2 a 5 enlaza al sitio de 2026-2. Para las lecciones, use este sitio.
+{: .note }
+
 ---
 
 ## Lógica Proposicional
