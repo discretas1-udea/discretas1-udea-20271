@@ -53,7 +53,7 @@ Ni la unión ni la intersección sirven aquí: un usuario y un producto no son e
 - **Construir** el producto cartesiano de dos o más conjuntos finitos pequeños, **decidir** si una tupla pertenece a él y **mostrar con un testigo** que $A \times B$ y $B \times A$ son, en general, distintos.
 - **Calcular** cuántos elementos tiene un producto cartesiano de conjuntos finitos sin listarlo, y **modelar** un conteo de un contexto como un producto.
 
-Las diapositivas de esta clase son las de [Producto cartesiano y funciones]({{ '/assets/slides/clase14.pdf' | relative_url }}) (PDF), hasta la cardinalidad del producto. Las funciones se estudian en la lección siguiente, junto con las relaciones.
+Las diapositivas de esta clase son las de [Producto cartesiano y funciones]({{ '/assets/slides/clase14.pdf' | relative_url }}) (PDF), hasta la cardinalidad del producto. Las relaciones se estudian en la [Clase 15]({{ '/lessons/mod3/clase15/' | relative_url }}) y las funciones, en la [Clase 16]({{ '/lessons/mod3/clase16/' | relative_url }}).
 
 ## Tabla de Contenidos
 {: .no_toc .text-delta }
