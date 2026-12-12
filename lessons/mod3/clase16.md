@@ -305,7 +305,7 @@ $$P = \lbrace (\text{ana}, \text{plus}), (\text{beto}, \text{básico}), (\text{c
 >
 {: .note }
 
-Queda una relación más en el caso: quién sigue a quién en la tienda, una relación sobre $U$. ¿Alguien se sigue a sí mismo? Si ana sigue a beto, ¿beto sigue a ana? Si ana sigue a beto y beto a carla, ¿ana sigue a carla? Esas preguntas son las **propiedades** de las relaciones, el tema de la próxima clase.
+Queda una relación más en el caso: quién sigue a quién en la tienda, una relación sobre $U$. ¿Alguien se sigue a sí mismo? Si ana sigue a beto, ¿beto sigue a ana? Si ana sigue a beto y beto a carla, ¿ana sigue a carla? Esas preguntas son las **propiedades** de las relaciones, el tema de la [próxima clase]({{ '/lessons/mod3/clase17/' | relative_url }}).
 
 ---
 
