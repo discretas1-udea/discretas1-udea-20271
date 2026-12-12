@@ -260,7 +260,7 @@ En $Q_1$, las filas del 1 y del 4 son toda ceros: $\operatorname{dom}(Q_1) = \lb
 
 El caso en que nadie le prestó a nadie también es un dato posible: la relación es $\varnothing$, que es simétrica, antisimétrica, asimétrica, transitiva y antitransitiva por vacuidad. Para mostrar que una propiedad depende de los datos bastan dos situaciones posibles: una en la que se cumple y otra en la que no. La divisibilidad es el caso contrario: sus tres propiedades valen sobre cualquier conjunto de enteros positivos, porque las exige la definición de «divide». En la tienda del Expediente pasa lo mismo que con los préstamos: «$x$ sigue a $y$» es antirreflexiva por una regla de la tienda, pero si es simétrica o transitiva depende de quién siga a quién.
 
-$R_5$, «$x \leq y$», y la divisibilidad comparten tres propiedades: reflexiva, antisimétrica y transitiva. Esa combinación tiene nombre propio y es el tema de la próxima clase.
+$R_5$, «$x \leq y$», y la divisibilidad comparten tres propiedades: reflexiva, antisimétrica y transitiva. Esa combinación tiene nombre propio y es el tema de la [Clase 19]({{ '/lessons/mod3/clase19/' | relative_url }}).
 
 ---
 
