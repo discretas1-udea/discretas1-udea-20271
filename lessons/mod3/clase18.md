@@ -153,13 +153,19 @@ $R_4$ no es antitransitiva: la cadena $(4, 3), (3, 1)$ tiene su atajo $(4, 1)$.
 > **Error común — creer que «no transitiva» y «antitransitiva» son lo mismo.** $R_2$ es no transitiva, porque la cadena $(2, 1), (1, 2)$ no tiene su atajo, pero no es antitransitiva: tiene el lazo $(1, 1)$. Y una relación sin cadenas no es «no transitiva»: es transitiva por vacuidad.
 {: .warning }
 
-**El patrón de las tres familias.** Es la tabla de la Clase 17, con la transitividad agregada:
+**El patrón de las tres familias.** Es la tabla de la Clase 17, con la transitividad agregada. **Negar**: existe uno que falla; «anti»: ninguno cumple.
 
-| Familia | Se cumple | **Negar**: existe uno que falla | **«Anti»**: ninguno cumple |
-|:---|:---|:---|:---|
-| Reflexividad | Reflexiva: $\forall x \in A,\ (x, x) \in R$ | No reflexiva: $\exists x \in A,\ (x, x) \notin R$ | Antirreflexiva: $\forall x \in A,\ (x, x) \notin R$ |
-| Simetría | Simétrica: $\forall x, y \in A,\ (x, y) \in R \rightarrow (y, x) \in R$ | No simétrica: $\exists x, y \in A,\ (x, y) \in R \land (y, x) \notin R$ | Asimétrica: $\forall x, y \in A,\ (x, y) \in R \rightarrow (y, x) \notin R$ |
-| Transitividad | Transitiva: toda cadena tiene su atajo | No transitiva: alguna cadena no tiene su atajo | Antitransitiva: ninguna cadena tiene su atajo |
+| Familia | Afirmación | Fórmula o regla |
+|:---|:---|:---|
+| Reflexividad | Se cumple: reflexiva | $\forall x \in A,\ (x, x) \in R$ |
+| | **Negar**: no reflexiva | $\exists x \in A,\ (x, x) \notin R$ |
+| | **«Anti»**: antirreflexiva | $\forall x \in A,\ (x, x) \notin R$ |
+| Simetría | Se cumple: simétrica | $\forall x, y \in A,\ (x, y) \in R \rightarrow (y, x) \in R$ |
+| | **Negar**: no simétrica | $\exists x, y \in A,\ (x, y) \in R \land (y, x) \notin R$ |
+| | **«Anti»**: asimétrica | $\forall x, y \in A,\ (x, y) \in R \rightarrow (y, x) \notin R$ |
+| Transitividad | Se cumple: transitiva | Toda cadena tiene su atajo |
+| | **Negar**: no transitiva | Alguna cadena no tiene su atajo |
+| | **«Anti»**: antitransitiva | Ninguna cadena tiene su atajo |
 
 **Las seis relaciones, completas.**
 

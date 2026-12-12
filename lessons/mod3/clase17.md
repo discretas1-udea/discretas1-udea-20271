@@ -246,12 +246,16 @@ Además, si ningún par tiene regreso, en particular ningún par entre elementos
 > **Duda frecuente — ¿y la relación vacía?** $\varnothing$ no tiene pares, así que en la simetría, la antisimetría y la asimetría el antecedente de cada condicional pide que $(x, y) \in R$, y eso nunca pasa: las tres se cumplen por vacuidad, como $\varnothing \subseteq A$ en la [Clase 11]({{ '/lessons/mod3/clase11/' | relative_url }}). Es el único caso en que una relación es simétrica y asimétrica a la vez: si tuviera un par, la simetría exigiría su regreso y la asimetría lo prohibiría. Además, $\varnothing$ es antirreflexiva, porque no tiene lazos, y no es reflexiva si $A$ tiene algún elemento.
 {: .note }
 
-**El patrón de las dos familias.** En cada familia hay tres afirmaciones distintas:
+**El patrón de las dos familias.** En cada familia hay tres afirmaciones distintas: la que se cumple, su negación (**negar**: existe uno que falla) y su versión «anti» (ninguno cumple):
 
-| Familia | Se cumple | **Negar**: existe uno que falla | **«Anti»**: ninguno cumple |
-|:---|:---|:---|:---|
-| Reflexividad | Reflexiva: $\forall x \in A,\ (x, x) \in R$ | No reflexiva: $\exists x \in A,\ (x, x) \notin R$ | Antirreflexiva: $\forall x \in A,\ (x, x) \notin R$ |
-| Simetría | Simétrica: $\forall x, y \in A,\ (x, y) \in R \rightarrow (y, x) \in R$ | No simétrica: $\exists x, y \in A,\ (x, y) \in R \land (y, x) \notin R$ | Asimétrica: $\forall x, y \in A,\ (x, y) \in R \rightarrow (y, x) \notin R$ |
+| Familia | Afirmación | Fórmula o regla |
+|:---|:---|:---|
+| Reflexividad | Se cumple: reflexiva | $\forall x \in A,\ (x, x) \in R$ |
+| | **Negar**: no reflexiva | $\exists x \in A,\ (x, x) \notin R$ |
+| | **«Anti»**: antirreflexiva | $\forall x \in A,\ (x, x) \notin R$ |
+| Simetría | Se cumple: simétrica | $\forall x, y \in A,\ (x, y) \in R \rightarrow (y, x) \in R$ |
+| | **Negar**: no simétrica | $\exists x, y \in A,\ (x, y) \in R \land (y, x) \notin R$ |
+| | **«Anti»**: asimétrica | $\forall x, y \in A,\ (x, y) \in R \rightarrow (y, x) \notin R$ |
 
 Las versiones «anti» conservan el $\forall$ y niegan solo la conclusión; la negación cambia el $\forall$ por $\exists$. La antisimétrica es la versión «anti» con permiso para los lazos. En la [Clase 18]({{ '/lessons/mod3/clase18/' | relative_url }}) se agrega la tercera familia, la transitividad, con el mismo patrón.
 
