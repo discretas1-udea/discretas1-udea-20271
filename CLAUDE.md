@@ -181,3 +181,17 @@ kramdown only treats `$$...$$` as a display block when it stands in its own para
   ```
 - In a numbered or bulleted list item, separate the `$$...$$` block from the item text with blank lines and indent it to the item's content column (3 spaces for `1.`).
 - Routine check after generating content: look for `> $$` lines whose previous or next line is not a bare `>`, and confirm visually on the published page that display formulas are centered on their own line.
+
+### 15. A LaTeX line break `\\` goes only in a `$$...$$` block on its own lines
+Inside inline `$...$` in a paragraph, kramdown treats `\\` as a Markdown escape and emits a single `\`, so a matrix, `array` or `cases` collapses into one row. MathJax shows no error, the local build passes, and anyone reading the Markdown sees the rows (confirmed in production, 2026-12: a 2 × 3 matrix in `lessons/mod3/clase14.md`, Parte II, rendered as one row; fixed in `fd6b6a9`).
+
+- Write every `\begin{bmatrix}`, `\begin{array}`, `\begin{cases}` or any other formula with `\\` as a display block: `$$...$$` on lines of its own, with blank lines around it (and blank `>` lines inside a callout, rule 14).
+- One matrix per block; do not chain two matrices with text between them inside the same `$$...$$`.
+- Routine check: look for `\\` inside a single-`$` formula, `LC_ALL=C.UTF-8 grep -rnP '(?<!\$)\$(?!\$)[^$]*\\\\[^$]*\$(?!\$)' --include=*.md lessons resources` (it must print nothing; it does not flag `$$...$$` blocks), and confirm on the published page that every matrix shows all its rows.
+
+### 16. A table that carries formulas has at most three columns
+Just the Docs wraps every table in a horizontally scrolling container. A table whose cells hold long inline formulas grows wider than the text column, and the rightmost column is cut off at the edge: the reader only sees it by scrolling sideways. Nothing in the build or in the Markdown shows it (confirmed in production, 2026-12: the fourth column of «El patrón de las dos/tres familias» in `lessons/mod3/clase17.md` and `clase18.md` was hidden at 1280 px; fixed in `e52b6c0` by rewriting each table as three columns, one row per statement).
+
+- If a table needs formulas, keep it to three columns or fewer, and put the formula in the last column. When there are more aspects to compare, add rows instead of columns (one row per statement), or split it into two tables.
+- A matrix or a multi-line formula never goes inside a table cell (rule 15).
+- Routine check: on the published page at 1280 px, every table with `$` in its cells ends inside the text column, with no horizontal scrollbar.
