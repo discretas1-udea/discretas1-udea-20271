@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Dígrafo del ítem 5 sobre {p, q, r, s}</title>
+  <desc id="d">Cuatro vértices: p, q, r y s. Flechas de p a q, de q a r y de p a r. Un lazo en s. No hay más flechas.</desc>
+  <rect x="0" y="0" width="300" height="300" fill="#ffffff"/>
+  <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e8449"/></marker></defs>
+  <line x1="94.0" y1="75.0" x2="204.0" y2="75.0" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#fa)"/>
+  <line x1="88.4" y1="88.4" x2="210.2" y2="210.2" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#fa)"/>
+  <line x1="225.0" y1="94.0" x2="225.0" y2="204.0" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#fa)"/>
+  <path d="M68.7,242.9 C63.8,284.8 15.2,236.2 57.1,231.3" fill="none" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#fa)"/>
+  <circle cx="75.0" cy="75.0" r="19" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="75.0" y="80.0" font-size="15" text-anchor="middle" fill="#111111">p</text>
+  <circle cx="225.0" cy="75.0" r="19" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="225.0" y="80.0" font-size="15" text-anchor="middle" fill="#111111">q</text>
+  <circle cx="225.0" cy="225.0" r="19" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="225.0" y="230.0" font-size="15" text-anchor="middle" fill="#111111">r</text>
+  <circle cx="75.0" cy="225.0" r="19" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="75.0" y="230.0" font-size="15" text-anchor="middle" fill="#111111">s</text>
+</svg>

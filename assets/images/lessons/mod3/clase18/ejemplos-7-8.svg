@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320" width="620" height="320" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Dígrafos de los Ejemplos 7 y 8 sobre {a, b, c, d}</title>
+  <desc id="d">Dos paneles con los vértices a, b, c y d, sin lazos. Izquierda, Ejemplo 7: flecha de a a b y flechas en los dos sentidos entre b y d; c no tiene flechas. Derecha, Ejemplo 8: flechas de a a b, de a a c y de c a b; d no tiene flechas.</desc>
+  <rect x="0" y="0" width="620" height="320" fill="#ffffff"/>
+  <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e8449"/></marker></defs>
+  <line x1="99.0" y1="75.0" x2="209.0" y2="75.0" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#fa)"/>
+  <path d="M211.6,83.5 Q140.9,134.4 89.9,205.2" fill="none" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#fa)"/>
+  <path d="M98.4,216.5 Q169.1,165.6 220.1,94.8" fill="none" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#fa)"/>
+  <circle cx="80.0" cy="75.0" r="19" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="80.0" y="80.0" font-size="15" text-anchor="middle" fill="#111111">a</text>
+  <circle cx="230.0" cy="75.0" r="19" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="230.0" y="80.0" font-size="15" text-anchor="middle" fill="#111111">b</text>
+  <circle cx="230.0" cy="225.0" r="19" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="230.0" y="230.0" font-size="15" text-anchor="middle" fill="#111111">c</text>
+  <circle cx="80.0" cy="225.0" r="19" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="80.0" y="230.0" font-size="15" text-anchor="middle" fill="#111111">d</text>
+  <text x="155.0" y="308.0" font-size="16" text-anchor="middle" fill="#111111">Ejemplo 7</text>
+  <line x1="409.0" y1="75.0" x2="519.0" y2="75.0" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#fa)"/>
+  <line x1="403.4" y1="88.4" x2="525.2" y2="210.2" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#fa)"/>
+  <line x1="540.0" y1="206.0" x2="540.0" y2="96.0" stroke="#1f5fa8" stroke-width="2.2" marker-end="url(#fa)"/>
+  <circle cx="390.0" cy="75.0" r="19" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="390.0" y="80.0" font-size="15" text-anchor="middle" fill="#111111">a</text>
+  <circle cx="540.0" cy="75.0" r="19" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="540.0" y="80.0" font-size="15" text-anchor="middle" fill="#111111">b</text>
+  <circle cx="540.0" cy="225.0" r="19" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="540.0" y="230.0" font-size="15" text-anchor="middle" fill="#111111">c</text>
+  <circle cx="390.0" cy="225.0" r="19" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="390.0" y="230.0" font-size="15" text-anchor="middle" fill="#111111">d</text>
+  <text x="465.0" y="308.0" font-size="16" text-anchor="middle" fill="#111111">Ejemplo 8</text>
+</svg>
