@@ -61,7 +61,7 @@ Si alguno de estos puntos no le resulta claro, repáselo en la sesión anterior 
 
 Dos proposiciones compuestas $p$ y $q$ son **lógicamente equivalentes** (o simplemente *equivalentes*) si la proposición $p \leftrightarrow q$ es una **tautología**: es decir, si $p$ y $q$ tienen exactamente el mismo valor de verdad en todas las combinaciones posibles de sus variables.
 
-- **Notación**: $p \leftrightarrow q$ o $p \equiv q$ (ambas se usan indistintamente para afirmar la equivalencia).
+- **Notación**: $p \equiv q$. Equivale a decir que $p \leftrightarrow q$ es una tautología; $\leftrightarrow$ es el conectivo y $\equiv$ la afirmación sobre las dos fórmulas.
 - Esto no requiere ninguna herramienta nueva: basta con construir la tabla de verdad de $p\leftrightarrow q$ (o, de forma equivalente, construir las tablas de $p$ y de $q$ por separado y comparar columna por columna) y verificar que coinciden en todas las filas.
 
 > **La herramienta más usada de esta sesión**: la definición del condicional en términos de disyunción.

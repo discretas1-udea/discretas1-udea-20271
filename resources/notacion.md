@@ -12,7 +12,7 @@ nav_order: 4
 
 *Matemáticas Discretas 1 · Recursos*
 
-Esta página reúne los símbolos del curso: qué significa cada uno, en qué lección aparece por primera vez y qué confusión evita. Todas las lecciones usan esta misma notación. Si un libro o una página de internet escribe algo distinto, aquí está la equivalencia.
+Esta página reúne los símbolos del curso: qué significa cada uno, en qué lección y parte se define y qué confusión evita. Todas las lecciones usan esta misma notación. Si un libro o una página de internet escribe algo distinto, aquí está la equivalencia.
 
 ## Tabla de Contenidos
 {: .no_toc .text-delta }
@@ -24,12 +24,13 @@ Esta página reúne los símbolos del curso: qué significa cada uno, en qué le
 
 ## Lógica proposicional
 
-| Significado | Dónde aparece | Notación |
+| Significado | Dónde se define | Notación |
 |:---|:---|:---|
-| Proposiciones en la teoría; al traducir un texto se usan letras propias, con su diccionario | [Fundamentos de Lógica Proposicional]({{ '/lessons/mod1/clase1/' | relative_url }}) | $p, q, r, s$ |
-| Negación, conjunción, disyunción, disyunción exclusiva, condicional y bicondicional | [Fundamentos de Lógica Proposicional]({{ '/lessons/mod1/clase1/' | relative_url }}), «Lenguaje formal y proceso de traducción» | $\neg p,\ p \land q,\ p \lor q,\ p \oplus q,\ p \rightarrow q,\ p \leftrightarrow q$ |
+| Proposiciones en la teoría; al traducir un texto se usan letras propias, con su diccionario | [Fundamentos de Lógica Proposicional]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte I, «Lenguaje formal y proceso de traducción» | $p, q, r, s$ |
+| Negación, conjunción y disyunción | [Fundamentos de Lógica Proposicional]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte II, «Los seis operadores lógicos» | $\neg p,\ p \land q,\ p \lor q$ |
+| Disyunción exclusiva, condicional y bicondicional | [Fundamentos de Lógica Proposicional]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte II, «Los seis operadores lógicos» | $p \oplus q,\ p \rightarrow q,\ p \leftrightarrow q$ |
 | Equivalencia lógica: las dos fórmulas tienen el mismo valor de verdad en todas las asignaciones | [Equivalencias y Álgebra de Proposiciones]({{ '/lessons/mod1/clase3/' | relative_url }}), Parte I | $P \equiv Q$ |
-| «Por lo tanto»: la conclusión de un argumento | [Enfoque axiomático]({{ '/lessons/mod1/clase4/' | relative_url }}) | $\therefore$ |
+| «Por lo tanto»: la conclusión de un argumento | [Validez e inferencia (tablas vs reglas)]({{ '/lessons/mod1/clase5/' | relative_url }}), Parte I | $\therefore$ |
 
 **Errores que evita esta notación**
 
@@ -38,10 +39,10 @@ Esta página reúne los símbolos del curso: qué significa cada uno, en qué le
 
 ## Lógica cuantificacional
 
-| Significado | Dónde aparece | Notación |
+| Significado | Dónde se define | Notación |
 |:---|:---|:---|
-| Universo de discurso: el conjunto sobre el que varían las variables. Se declara antes de traducir | [Introducción a la lógica cuantificacional]({{ '/lessons/mod2/clase6/' | relative_url }}) | $x \in U$ |
-| Cuantificador universal y existencial | [Introducción a la lógica cuantificacional]({{ '/lessons/mod2/clase6/' | relative_url }}) | $\forall x\ P(x),\ \exists x\ P(x)$ |
+| Universo de discurso: el conjunto sobre el que varían las variables. Se declara antes de traducir | [Introducción a la lógica cuantificacional]({{ '/lessons/mod2/clase6/' | relative_url }}), Parte II | $x \in U$ |
+| Cuantificador universal y existencial | [Introducción a la lógica cuantificacional]({{ '/lessons/mod2/clase6/' | relative_url }}), Parte III | $\forall x\ P(x),\ \exists x\ P(x)$ |
 
 **Errores que evita esta notación**
 
@@ -50,7 +51,7 @@ Esta página reúne los símbolos del curso: qué significa cada uno, en qué le
 
 ## Conjuntos
 
-| Significado | Dónde aparece | Notación |
+| Significado | Dónde se define | Notación |
 |:---|:---|:---|
 | Pertenencia y no pertenencia | [Conjuntos: noción y representación]({{ '/lessons/mod3/clase10/' | relative_url }}), Parte II | $a \in A,\ a \notin A$ |
 | Conjunto por comprensión: «los $x$ tales que $P(x)$» | [Conjuntos: noción y representación]({{ '/lessons/mod3/clase10/' | relative_url }}), Parte III | $\lbrace x \mid P(x)\rbrace $ |
@@ -73,12 +74,12 @@ Esta página reúne los símbolos del curso: qué significa cada uno, en qué le
 
 ## Relaciones y órdenes
 
-| Significado | Dónde aparece | Notación |
+| Significado | Dónde se define | Notación |
 |:---|:---|:---|
-| Par ordenado y producto cartesiano | [N-tuplas y producto cartesiano]({{ '/lessons/mod3/clase14/' | relative_url }}), Parte III | $(a, b),\ A \times B$ |
-| Relación de $A$ en $B$, dada por una propiedad | [Relaciones: definición, representaciones y conteo]({{ '/lessons/mod3/clase15/' | relative_url }}), Parte I | $R = \lbrace (x, y) \in A \times B \mid P(x, y)\rbrace $ |
+| Par ordenado y producto cartesiano | [N-tuplas y producto cartesiano]({{ '/lessons/mod3/clase14/' | relative_url }}), Parte I (par) y Parte III (producto) | $(a, b),\ A \times B$ |
+| Relación de $A$ en $B$: un subconjunto de $A \times B$, que suele darse por una propiedad $P(x, y)$ | [Relaciones: definición, representaciones y conteo]({{ '/lessons/mod3/clase15/' | relative_url }}), Parte I | $R \subseteq A \times B$ |
 | Matriz de una relación | [Relaciones: definición, representaciones y conteo]({{ '/lessons/mod3/clase15/' | relative_url }}), Parte II | $M_R$ |
-| «$a$ divide a $b$»: $b$ es múltiplo de $a$ | La relación, en [Relaciones: definición, representaciones y conteo]({{ '/lessons/mod3/clase15/' | relative_url }}), Parte III; el símbolo, desde [Relaciones de orden parcial y total]({{ '/lessons/mod3/clase19/' | relative_url }}) | $a \mid b,\ a \nmid b$ |
+| «$a$ divide a $b$»: $b$ es múltiplo de $a$, con $a \neq 0$ | La relación, en [Relaciones: definición, representaciones y conteo]({{ '/lessons/mod3/clase15/' | relative_url }}), Parte III; el símbolo, desde [Relaciones de orden parcial y total]({{ '/lessons/mod3/clase19/' | relative_url }}) | $a \mid b,\ a \nmid b$ |
 | Relación inversa y relación identidad | [Dominio, rango, inversa y funciones]({{ '/lessons/mod3/clase16/' | relative_url }}), Parte II | $R^{-1},\ I_A$ |
 | Función de $A$ en $B$ | [Dominio, rango, inversa y funciones]({{ '/lessons/mod3/clase16/' | relative_url }}), Parte III | $f : A \to B$ |
 | Orden parcial: «$x$ precede a $y$»; orden estricto; poset | [Relaciones de orden parcial y total]({{ '/lessons/mod3/clase19/' | relative_url }}), Parte II | $x \preceq y,\ x \prec y,\ (A, \preceq)$ |
@@ -87,9 +88,9 @@ Esta página reúne los símbolos del curso: qué significa cada uno, en qué le
 **Errores que evita esta notación**
 
 - **$(a, b)$ no es $\lbrace a, b\rbrace $.** En el par importa el orden: $(1, 2) \neq (2, 1)$, mientras que $\lbrace 1, 2\rbrace  = \lbrace 2, 1\rbrace $.
-- **$R^{-1}$ no es el complemento de $R$.** $R^{-1}$ invierte cada par; el complemento son los pares que no están en $R$.
+- **Al invertir los pares se invierten también los conjuntos.** Si $R \subseteq A \times B$, entonces $R^{-1} \subseteq B \times A$: $(x, y) \in R$ si y solo si $(y, x) \in R^{-1}$.
 - **$\preceq$ no es $\leq$.** $\preceq$ es un orden parcial cualquiera: en $(\lbrace 2, 3\rbrace , \mid)$ ni $2 \preceq 3$ ni $3 \preceq 2$. Y $x \prec y$ quiere decir $x \preceq y$ y $x \neq y$.
-- **$\sup B$ puede no estar en $B$.** Se busca entre las cotas superiores, en todo el conjunto ordenado.
+- **$\sup B$ puede no estar en $B$.** Se busca entre las cotas superiores, en todo el conjunto ordenado. Lo mismo vale para $\inf B$, entre las cotas inferiores.
 
 ## Referencias
 {: .no_toc }
