@@ -9,19 +9,19 @@ has_children: true
 
 ![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
 
-# 🗂️ Expediente Registro — El cierre del lanzamiento
+# Elementos extremos y cotas
 {: .no_toc }
 ### Maximales, máximo, cotas y supremo de un orden parcial
 {: .no_toc }
 
-*Notas de clase — Matemáticas Discretas 1 · Módulo 3: Conjuntos y Relaciones*
+*Matemáticas Discretas 1 · Módulo 3: Conjuntos y Relaciones*
 *Universidad de Antioquia · Ingeniería de Sistemas*
 
 ---
 
 ## Cerrando el caso anterior
 
-En la [Clase 20]({{ '/lessons/mod3/clase20/' | relative_url }}) el equipo dibujó el Hasse de las seis tareas del lanzamiento y encontró que pantalla se puede hacer en paralelo con datos, con cadenas y con api: son incomparables.
+En el Expediente Registro, al final de [Diagramas de Hasse]({{ '/lessons/mod3/clase20/' | relative_url }}), el equipo dibujó el Hasse de las seis tareas del lanzamiento y encontró que pantalla se puede hacer en paralelo con datos, con cadenas y con api: son incomparables.
 
 ## El caso — ¿por dónde se empieza y dónde se termina?
 
@@ -37,14 +37,14 @@ Con el Hasse sobre la mesa, el equipo reparte el trabajo y tiene tres preguntas:
 
 | Concepto | En una frase | De dónde viene |
 |:---|:---|:---|
-| Orden parcial, $\preceq$ y $\prec$ | Reflexiva, antisimétrica y transitiva; $x \prec y$ si $x \preceq y$ y $x \neq y$ | [Clase 19]({{ '/lessons/mod3/clase19/' | relative_url }}), Partes I y II |
-| Comparables y testigo | $x \preceq y$ o $y \preceq x$; para negar algo basta un testigo | [Clase 19]({{ '/lessons/mod3/clase19/' | relative_url }}), Partes I y III |
-| Leer el Hasse | $x \preceq y$ si $x = y$ o si un camino sube siempre de $x$ a $y$; estar más arriba no basta | [Clase 20]({{ '/lessons/mod3/clase20/' | relative_url }}), Parte III |
-| Punto suelto | Un elemento sin ninguna línea; en el Hasse de $I_A$ todos lo son | [Clase 20]({{ '/lessons/mod3/clase20/' | relative_url }}), Parte III |
-| Divisibilidad | $a \mid b$ si $b$ es múltiplo de $a$ | [Clase 15]({{ '/lessons/mod3/clase15/' | relative_url }}), Parte III |
-| Conjunto potencia | $\mathcal{P}(S)$, todos los subconjuntos de $S$, ordenados por $\subseteq$ | [Clase 11]({{ '/lessons/mod3/clase11/' | relative_url }}), Parte VIII, y [Clase 20]({{ '/lessons/mod3/clase20/' | relative_url }}), P1 |
+| Orden parcial, $\preceq$ y $\prec$ | Reflexiva, antisimétrica y transitiva; $x \prec y$ si $x \preceq y$ y $x \neq y$ | [Relaciones de orden parcial y total]({{ '/lessons/mod3/clase19/' | relative_url }}), Partes I y II |
+| Comparables y testigo | $x \preceq y$ o $y \preceq x$; para negar algo basta un testigo | [Relaciones de orden parcial y total]({{ '/lessons/mod3/clase19/' | relative_url }}), Partes I y III |
+| Leer el Hasse | $x \preceq y$ si $x = y$ o si un camino sube siempre de $x$ a $y$; estar más arriba no basta | [Diagramas de Hasse]({{ '/lessons/mod3/clase20/' | relative_url }}), Parte III |
+| Punto suelto | Un elemento sin ninguna línea; en el Hasse de $I_A$ todos lo son | [Diagramas de Hasse]({{ '/lessons/mod3/clase20/' | relative_url }}), Parte III |
+| Divisibilidad | $a \mid b$ si $b$ es múltiplo de $a$ | [Relaciones: definición, representaciones y conteo]({{ '/lessons/mod3/clase15/' | relative_url }}), Parte III |
+| Conjunto potencia | $\mathcal{P}(S)$, todos los subconjuntos de $S$, ordenados por $\subseteq$ | [Relaciones entre conjuntos y conjunto potencia]({{ '/lessons/mod3/clase11/' | relative_url }}), Parte VIII, y [Diagramas de Hasse]({{ '/lessons/mod3/clase20/' | relative_url }}), ejercicio P1 |
 
-**Al terminar esta clase, usted podrá:**
+**Al terminar esta lección, usted podrá:**
 
 - **Identificar** los maximales, los minimales, el máximo y el mínimo de un orden parcial finito, por su Hasse o por una regla, y justificar cada «no existe» con un testigo.
 - **Hallar** las cotas superiores e inferiores de un subconjunto, su supremo y su ínfimo, y **explicar** por qué no existen, separando «no hay cotas» de «hay cotas, pero ninguna precede a todas las demás» (en el ínfimo, ninguna sigue a todas las demás).
@@ -75,9 +75,11 @@ En toda la lección, $(A, \preceq)$ es un orden parcial: un poset. Sus elementos
 
 **En una situación.** Si el orden es «$x$ debe estar terminada antes de empezar $y$», una tarea minimal es una que no espera a ninguna, y una maximal, una que ninguna otra espera.
 
-**Ejemplo resuelto — $T_5$ sobre $\lbrace a, b, c, d, e\rbrace $.** $T_5$ tiene los 5 lazos y los pares $(a, c)$, $(b, c)$, $(e, b)$, $(e, c)$ y $(e, d)$. Su Hasse tiene cuatro líneas: $a$–$c$, $b$–$c$, $e$–$b$ y $e$–$d$.
+**Ejemplo resuelto — $T_5$ sobre $\lbrace a, b, c, d, e\rbrace $.** $T_5$ tiene los 5 lazos y los pares $(a, c)$, $(b, c)$, $(e, b)$, $(e, c)$ y $(e, d)$. Su Hasse, en la Figura 1, tiene cuatro líneas: $a$–$c$, $b$–$c$, $e$–$b$ y $e$–$d$.
 
 <img src="{{ '/assets/images/lessons/mod3/clase21/t5-hasse.svg' | relative_url }}" alt="Diagrama de Hasse de T5. Líneas de a a c, de b a c, de e a b y de e a d. El c está arriba. El a está dibujado más arriba que b, d y e, y el d está más abajo que c y que a." width="340" style="display: block; margin: 0 auto;">
+
+*Figura 1. Diagrama de Hasse de $T_5$.*
 
 - **Maximales: $c$ y $d$.** Ninguna línea sube desde $c$ ni desde $d$.
 - **Minimales: $a$ y $e$.** Ninguna línea llega a $a$ ni a $e$ desde abajo.
@@ -91,12 +93,23 @@ En toda la lección, $(A, \preceq)$ es un orden parcial: un poset. Sus elementos
 - $a$ es maximal si ningún otro elemento del conjunto es múltiplo de $a$: los maximales son 12, 20 y 25. El 10 no lo es, por el 20; el 4 no lo es, por el 12 y el 20.
 - $a$ es minimal si ningún otro elemento del conjunto divide a $a$: los minimales son 2 y 5.
 
+**Su turno.** En $(\lbrace 2, 3, 6, 9, 18, 27\rbrace , \mid)$, halle los maximales y los minimales sin dibujar el Hasse.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+Los maximales son 18 y 27: ningún otro elemento del conjunto es múltiplo de ellos. El 6 no lo es, por el 18; el 9 no lo es, por el 18 y el 27. Los minimales son 2 y 3: ningún otro elemento del conjunto los divide. El 6 no lo es, porque 2 y 3 lo dividen; el 9 no lo es, por el 3.
+
+</details>
+
 > **Duda frecuente — ¿un elemento puede ser maximal y minimal a la vez?** Sí, y le pasa exactamente al punto suelto: si de $a$ no sube ni baja ninguna línea, nadie lo sigue ni lo precede. En $(\lbrace 2, 4, 5\rbrace , \mid)$ el 5 es suelto: los maximales son 4 y 5, y los minimales, 2 y 5. Al revés, si $a$ tiene alguna línea, o sube una desde $a$ o llega una a $a$, y entonces no es las dos cosas.
 {: .note }
 
 ---
 
 # Parte II — Máximo y mínimo
+
+Un maximal solo dice que nadie está por encima de él. A veces hace falta más: un elemento que esté por encima de **todos**, como una tarea que cierre todo el plan. Ese elemento, si existe, tiene nombre propio.
 
 > **Máximo y mínimo.** Un elemento $a \in A$ es el **máximo** de $(A, \preceq)$ si todos los elementos de $A$ lo preceden, y es el **mínimo** si precede a todos:
 >
@@ -111,18 +124,22 @@ En toda la lección, $(A, \preceq)$ es un orden parcial: un poset. Sus elementos
 
 **En la divisibilidad.** En $(A, \mid)$, el máximo es un elemento de $A$ que es múltiplo de todos los de $A$, y el mínimo, uno que divide a todos.
 
-**Ejemplo resuelto — $T_6$ sobre $\lbrace a, b, c, d\rbrace $.** Su Hasse tiene las líneas $a$–$c$, $b$–$c$ y $c$–$d$.
+**Ejemplo resuelto — $T_6$ sobre $\lbrace a, b, c, d\rbrace $.** Su Hasse, en la Figura 2, tiene las líneas $a$–$c$, $b$–$c$ y $c$–$d$.
 
 <img src="{{ '/assets/images/lessons/mod3/clase21/t6-hasse.svg' | relative_url }}" alt="Diagrama de Hasse de T6. Abajo, a y b, a la misma altura. Líneas de a a c y de b a c. De c sube una línea a d, arriba." width="260" style="display: block; margin: 0 auto;">
+
+*Figura 2. Diagrama de Hasse de $T_6$.*
 
 - **El máximo es $d$:** de cada elemento sube un camino hasta $d$.
 - Los minimales son $a$ y $b$. **No hay mínimo:** el testigo son dos minimales distintos, $a$ y $b$. Con el mínimo vale lo mismo que con el máximo: si existe, es el único minimal.
 
 En $T_5$ no hay máximo ni mínimo: tiene dos maximales, $c$ y $d$, y dos minimales, $a$ y $e$.
 
-**Ejemplo resuelto — $(\mathcal{P}(\lbrace a, b, c\rbrace ), \subseteq)$** (Rosen, §9.6, Ejemplo 16). Es el Hasse del ejercicio P1 de la Clase 20.
+**Ejemplo resuelto — $(\mathcal{P}(\lbrace a, b, c\rbrace ), \subseteq)$** (Rosen, §9.6, Ejemplo 16). Su Hasse, en la Figura 3, es el del ejercicio P1 de [Diagramas de Hasse]({{ '/lessons/mod3/clase20/' | relative_url }}).
 
 <img src="{{ '/assets/images/lessons/mod3/clase20/ej7-hasse.svg' | relative_url }}" alt="Hasse de la inclusión sobre el conjunto potencia de a, b, c, en cuatro niveles. Abajo, el vacío, con líneas a {a}, {b} y {c}. De {a} suben líneas a {a,b} y {a,c}; de {b}, a {a,b} y {b,c}; de {c}, a {a,c} y {b,c}. De {a,b}, {a,c} y {b,c} suben líneas a {a,b,c}, arriba." width="380" style="display: block; margin: 0 auto;">
+
+*Figura 3. Diagrama de Hasse de la inclusión sobre $\mathcal{P}(\lbrace a, b, c\rbrace )$.*
 
 - El máximo es $\lbrace a, b, c\rbrace $: todo subconjunto está contenido en él. También es el único maximal.
 - El mínimo es $\varnothing$: está contenido en todos. Aquí $\varnothing$ es un elemento del poset, el conjunto vacío, y **sí existe**.
@@ -136,10 +153,10 @@ En $T_5$ no hay máximo ni mínimo: tiene dos maximales, $c$ y $d$, y dos minima
 > **Error común — escribir $\varnothing$ o «$\lbrace \, \rbrace $» para decir que no existe.** «El máximo de $T_5$ es $\varnothing$» dice que el máximo es el conjunto vacío, y $\varnothing$ ni siquiera es un elemento de $T_5$; en $\mathcal{P}(\lbrace a, b, c\rbrace )$, $\varnothing$ sí es el mínimo. Cuando un elemento no existe, escriba «no existe». $\varnothing$ va solo cuando la respuesta es un conjunto y está vacío (lo verá en la Parte III).
 {: .warning }
 
-**Verifique usted mismo antes de seguir.** En $(\lbrace 1, 2, 4, 8\rbrace , \mid)$, halle los maximales, los minimales, el máximo y el mínimo.
+**Su turno.** En $(\lbrace 1, 2, 4, 8\rbrace , \mid)$, halle los maximales, los minimales, el máximo y el mínimo.
 
 <details markdown="1">
-<summary>Ver respuesta</summary>
+<summary>Ver la respuesta</summary>
 
 Es un orden total, una sola línea vertical: 1–2–4–8. El 8 es el único maximal y es el máximo; el 1 es el único minimal y es el mínimo.
 
@@ -169,9 +186,11 @@ Ahora la pregunta no es sobre todo $A$, sino sobre una parte: un subconjunto $B 
 - **Cotas superiores: $c$ y $d$.** $c$ está en $B$, y es cota porque $a \preceq c$ y $c \preceq c$. $d$ está fuera de $B$.
 - **Cota inferior: solo $a$.** $b$ no lo es, porque $b \not\preceq a$.
 
-**$T_7$ sobre $\lbrace a, b, c, d, e, f, g, h\rbrace $.** Su Hasse tiene diez líneas: $a$–$c$, $b$–$c$, $c$–$d$, $c$–$e$, $d$–$f$, $d$–$g$, $e$–$f$, $e$–$g$, $f$–$h$ y $g$–$h$. Su máximo es $h$; sus minimales son $a$ y $b$, y no tiene mínimo.
+**$T_7$ sobre $\lbrace a, b, c, d, e, f, g, h\rbrace $.** Su Hasse, en la Figura 4, tiene diez líneas: $a$–$c$, $b$–$c$, $c$–$d$, $c$–$e$, $d$–$f$, $d$–$g$, $e$–$f$, $e$–$g$, $f$–$h$ y $g$–$h$. Su máximo es $h$; sus minimales son $a$ y $b$, y no tiene mínimo.
 
 <img src="{{ '/assets/images/lessons/mod3/clase21/t7-hasse.svg' | relative_url }}" alt="Diagrama de Hasse de T7. Abajo, a y b, con líneas que suben a c. De c suben líneas a d y a e. De d y de e suben líneas a f y a g. De f y de g suben líneas a h, arriba." width="280" style="display: block; margin: 0 auto;">
+
+*Figura 4. Diagrama de Hasse de $T_7$.*
 
 - $B_1 = \lbrace a, b\rbrace $: sus cotas superiores son $c$, $d$, $e$, $f$, $g$ y $h$, todo lo que está encima de $a$ y de $b$. No tiene cotas inferiores: nada precede a la vez a $a$ y a $b$. El conjunto de sus cotas inferiores es $\varnothing$.
 - $B_2 = \lbrace c, d, e\rbrace $: sus cotas superiores son $f$, $g$ y $h$, y sus cotas inferiores, $a$, $b$ y $c$.
@@ -179,9 +198,20 @@ Ahora la pregunta no es sobre todo $A$, sino sobre una parte: un subconjunto $B 
 > **Error común — buscar las cotas solo dentro de $B$.** En $T_6$, quien busca las cotas superiores de $\lbrace a, c\rbrace $ solo en $B$ encuentra $c$ y pierde $d$. Y quien las busca solo fuera de $B$ pierde $c$. Se recorre todo $A$.
 {: .warning }
 
+**Su turno.** En $T_7$ (Figura 4), halle las cotas superiores y las cotas inferiores de $B = \lbrace c, f\rbrace $.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+Las cotas superiores son $f$ y $h$: $f$ está en $B$ y es cota, porque $c \preceq f$ y $f \preceq f$; $h$ está fuera de $B$. $g$ no lo es, porque $f \not\preceq g$. Las cotas inferiores son $a$, $b$ y $c$: desde $a$ y desde $b$ sube un camino hasta $c$ y hasta $f$; $c$ está en $B$ y es cota, porque $c \preceq c$ y $c \preceq f$. Las cotas se buscaron en todo $A$, dentro y fuera de $B$.
+
+</details>
+
 ---
 
 # Parte IV — Supremo e ínfimo
+
+Un subconjunto puede tener muchas cotas superiores. La que interesa es la que precede a todas las demás, si existe: en el caso, la tarea que necesita listas todas las de $B$ y a la que esperan todas las otras cotas.
 
 > **Supremo e ínfimo.** El **supremo** de $B$, $\sup B$, es una cota superior $s$ de $B$ que precede a todas las cotas superiores de $B$. El **ínfimo** de $B$, $\inf B$, es una cota inferior $i$ de $B$ a la que preceden todas las cotas inferiores de $B$:
 >
@@ -227,15 +257,27 @@ En otros textos, el supremo se llama «mínima cota superior» y el ínfimo, «m
 - Las cotas superiores son los conjuntos que contienen a $\lbrace a\rbrace $ y a $\lbrace b\rbrace $: $\lbrace a, b\rbrace $ y $\lbrace a, b, c\rbrace $. El supremo es $\lbrace a, b\rbrace $.
 - La única cota inferior es $\varnothing$, el conjunto vacío, que está contenido en los dos. El ínfimo existe y es $\varnothing$.
 
+**Su turno.** En $T_7$, halle el supremo y el ínfimo de $\lbrace c, f\rbrace $ y de $\lbrace f, g\rbrace $. Si alguno no existe, diga cuál de las dos razones lo explica.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+- $\lbrace c, f\rbrace $: las cotas superiores son $f$ y $h$, y $f \preceq h$, así que $\sup \lbrace c, f\rbrace = f$, que está en el subconjunto. Las cotas inferiores son $a$, $b$ y $c$, y las tres preceden a $c$: $\inf \lbrace c, f\rbrace = c$.
+- $\lbrace f, g\rbrace $: la única cota superior es $h$, así que $\sup \lbrace f, g\rbrace = h$, que está fuera del subconjunto. Las cotas inferiores son $a$, $b$, $c$, $d$ y $e$. Un ínfimo tendría que seguir a $d$ y a $e$; $d$ no sigue a $e$, ni $e$ a $d$, y $a$, $b$ y $c$ están debajo de los dos. Ninguna sirve: hay cotas, pero ninguna sigue a todas las demás, así que **no existe** el ínfimo.
+
+</details>
+
 ---
 
 # 🗂️ Expediente Registro — el cierre del lanzamiento
 
-*Este bloque aplica —no explica— lo visto en la clase.*
+*Este bloque aplica —no explica— lo visto en la lección.*
 
-Sea $J$ el conjunto de las seis tareas y $L$ el orden «$x = y$, o $x$ debe estar terminada antes de empezar $y$», con las 5 líneas de la [Clase 20]({{ '/lessons/mod3/clase20/' | relative_url }}).
+Sea $J$ el conjunto de las seis tareas y $L$ el orden «$x = y$, o $x$ debe estar terminada antes de empezar $y$», con las 5 líneas que se dibujaron en [Diagramas de Hasse]({{ '/lessons/mod3/clase20/' | relative_url }}), en su Expediente, y que muestra la Figura 5.
 
 <img src="{{ '/assets/images/lessons/mod3/clase20/lanzamiento-hasse.svg' | relative_url }}" alt="Diagrama de Hasse de las tareas del lanzamiento. A la izquierda, de abajo hacia arriba, datos, cadenas y api, unidas por líneas. A la derecha, pantalla, sola, a la altura de cadenas. Las líneas de api y de pantalla suben a pruebas, y de pruebas sube una línea a lanzar, arriba." width="360" style="display: block; margin: 0 auto;">
+
+*Figura 5. Diagrama de Hasse de las seis tareas del lanzamiento.*
 
 **Pregunta 1: con qué se empieza.** Con las minimales, datos y pantalla. Pantalla está dibujada a la altura de cadenas, más arriba que datos, y es minimal: ninguna línea le llega desde abajo. No hay una tarea mínima: datos y pantalla son incomparables.
 
@@ -248,9 +290,11 @@ Sea $J$ el conjunto de las seis tareas y $L$ el orden «$x = y$, o $x$ debe esta
 
 Las cotas inferiores de $\lbrace \text{pruebas}\rbrace $ son datos, cadenas, api, pantalla **y pruebas**: todo lo que debe estar listo antes, y la misma pruebas, porque $\text{pruebas} \preceq \text{pruebas}$.
 
-**La auditoría.** Seguridad pide una tarea más, auditoría, que espera a api y a pantalla; lanzar espera también a auditoría. El nuevo orden sobre las siete tareas tiene 8 líneas.
+**La auditoría.** Seguridad pide una tarea más, auditoría, que espera a api y a pantalla; lanzar espera también a auditoría. El nuevo orden sobre las siete tareas tiene 8 líneas (Figura 6).
 
 <img src="{{ '/assets/images/lessons/mod3/clase21/j2-hasse.svg' | relative_url }}" alt="Diagrama de Hasse de las tareas con la auditoría. A la izquierda, de abajo hacia arriba, datos, cadenas y api, unidas por líneas. A la derecha, pantalla, sola, a la altura de cadenas. De api y de pantalla suben líneas a pruebas y a auditoría, que están a la misma altura. De pruebas y de auditoría suben líneas a lanzar, arriba." width="420" style="display: block; margin: 0 auto;">
+
+*Figura 6. Diagrama de Hasse de las siete tareas, con la auditoría.*
 
 Ahora $\lbrace \text{api}, \text{pantalla}\rbrace $ tiene tres cotas superiores, pruebas, auditoría y lanzar, y **ningún supremo**: pruebas y auditoría son incomparables, así que ninguna precede a la otra. Es el segundo caso de «no existe»: hay cotas, pero ninguna precede a todas. El equipo ya no tiene una «primera tarea» que necesite las dos: tiene dos.
 
@@ -263,7 +307,7 @@ Ahora $\lbrace \text{api}, \text{pantalla}\rbrace $ tiene tres cotas superiores,
 >           ("api", "pruebas"), ("pantalla", "pruebas"),
 >           ("pruebas", "lanzar")}
 >
-> def desde_hasse(lineas, A):  # Clase 20, en una función
+> def desde_hasse(lineas, A):  # orientar, lazos y atajos (Diagramas de Hasse, Parte IV)
 >     R = set(lineas) | {(x, x) for x in A}
 >     while True:
 >         nuevos = {(x, z) for x, y in R for w, z in R
@@ -320,7 +364,9 @@ Ahora $\lbrace \text{api}, \text{pantalla}\rbrace $ tiene tres cotas superiores,
 > ```
 >
 > Si `supremo` usara `minimales` en lugar de `minimo`, con `J2` devolvería `{"pruebas", "auditoria"}`: dos elementos, un conjunto, y no un supremo.
-{: .note }
+{: .tip }
+
+Con este caso se cierra el módulo 3; el [índice del módulo]({{ '/lessons/mod3/' | relative_url }}) reúne todas sus lecciones. Detrás de cada respuesta de este caso hay preguntas como «¿$x$ precede a $y$?», que tienen respuesta sí o no: un valor de verdad. Queda una pregunta para el módulo 4: ¿cómo representa y combina una computadora esos valores?
 
 ---
 
@@ -362,8 +408,6 @@ def cotas_sup_mal(B, A, R):
 **P3.** Con $L$ devuelve `set()`, aunque las cotas superiores son pruebas y lanzar; con $T_6$ devuelve `{"c"}` y pierde $d$. Busca las cotas solo dentro de $B$: recorre `u in B` en lugar de `u in A`. Se corrige cambiando `for u in B` por `for u in A`.
 
 </details>
-
-Con esta clase termina el módulo 3. El [índice del módulo]({{ '/lessons/mod3/' | relative_url }}) reúne todas sus clases.
 
 ## Referencias
 {: .no_toc }
