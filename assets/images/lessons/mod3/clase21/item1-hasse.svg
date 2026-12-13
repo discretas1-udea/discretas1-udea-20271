@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 320" width="340" height="320" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Diagrama de Hasse del ítem 1</title>
+  <desc id="d">A la izquierda, una línea vertical con r abajo y, subiendo, t, u y v. De r sube otra línea a w, a la derecha, a la altura de t. De z, a la derecha y a la altura de u, sube una línea a v.</desc>
+  <rect x="0" y="0" width="340" height="320" fill="#ffffff"/>
+  <line x1="100.0" y1="280.0" x2="100.0" y2="200.0" stroke="#111111" stroke-width="2.4"/>
+  <line x1="100.0" y1="280.0" x2="230.0" y2="200.0" stroke="#111111" stroke-width="2.4"/>
+  <line x1="100.0" y1="200.0" x2="100.0" y2="120.0" stroke="#111111" stroke-width="2.4"/>
+  <line x1="100.0" y1="120.0" x2="100.0" y2="40.0" stroke="#111111" stroke-width="2.4"/>
+  <line x1="260.0" y1="120.0" x2="100.0" y2="40.0" stroke="#111111" stroke-width="2.4"/>
+  <circle cx="100.0" cy="280.0" r="6" fill="#111111"/>
+  <text x="88.0" y="285.0" font-size="17" text-anchor="end" fill="#111111">r</text>
+  <circle cx="100.0" cy="200.0" r="6" fill="#111111"/>
+  <text x="88.0" y="205.0" font-size="17" text-anchor="end" fill="#111111">t</text>
+  <circle cx="100.0" cy="120.0" r="6" fill="#111111"/>
+  <text x="88.0" y="125.0" font-size="17" text-anchor="end" fill="#111111">u</text>
+  <circle cx="100.0" cy="40.0" r="6" fill="#111111"/>
+  <text x="100.0" y="28.0" font-size="17" text-anchor="middle" fill="#111111">v</text>
+  <circle cx="230.0" cy="200.0" r="6" fill="#111111"/>
+  <text x="242.0" y="205.0" font-size="17" text-anchor="start" fill="#111111">w</text>
+  <circle cx="260.0" cy="120.0" r="6" fill="#111111"/>
+  <text x="272.0" y="125.0" font-size="17" text-anchor="start" fill="#111111">z</text>
+</svg>

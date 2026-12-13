@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Diagrama de Hasse de T5</title>
+  <desc id="d">Líneas de a a c, de b a c, de e a b y de e a d. Arriba, c. El a está dibujado más arriba que b, d y e, y el d, más abajo que c y que a.</desc>
+  <rect x="0" y="0" width="360" height="320" fill="#ffffff"/>
+  <line x1="60.0" y1="120.0" x2="140.0" y2="40.0" stroke="#111111" stroke-width="2.4"/>
+  <line x1="170.0" y1="190.0" x2="140.0" y2="40.0" stroke="#111111" stroke-width="2.4"/>
+  <line x1="230.0" y1="290.0" x2="170.0" y2="190.0" stroke="#111111" stroke-width="2.4"/>
+  <line x1="230.0" y1="290.0" x2="300.0" y2="140.0" stroke="#111111" stroke-width="2.4"/>
+  <circle cx="140.0" cy="40.0" r="6" fill="#111111"/>
+  <text x="140.0" y="28.0" font-size="17" text-anchor="middle" fill="#111111">c</text>
+  <circle cx="60.0" cy="120.0" r="6" fill="#111111"/>
+  <text x="48.0" y="125.0" font-size="17" text-anchor="end" fill="#111111">a</text>
+  <circle cx="300.0" cy="140.0" r="6" fill="#111111"/>
+  <text x="312.0" y="145.0" font-size="17" text-anchor="start" fill="#111111">d</text>
+  <circle cx="170.0" cy="190.0" r="6" fill="#111111"/>
+  <text x="158.0" y="195.0" font-size="17" text-anchor="end" fill="#111111">b</text>
+  <circle cx="230.0" cy="290.0" r="6" fill="#111111"/>
+  <text x="230.0" y="314.0" font-size="17" text-anchor="middle" fill="#111111">e</text>
+</svg>

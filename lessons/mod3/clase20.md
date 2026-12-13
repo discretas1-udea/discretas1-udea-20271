@@ -263,7 +263,7 @@ Sea $J$ el conjunto de las seis tareas y $L$ la relación «$x = y$, o $x$ debe 
 
 ## Ejercicios propuestos
 
-Las respuestas están en el solucionario, justo debajo. Para más práctica, el [Taller 8]({{ '/resources/talleres/taller8/' | relative_url }}) trae los ejercicios 8 y 9 (dibujar el Hasse de la divisibilidad) y 10 (del Hasse a los pares). Dos avisos sobre el taller: su referencia rápida pone los pasos 3 y 4 en otro orden, y aquí se sigue el de Rosen; y sus ejercicios 11 a 13 tratan temas que esta lección no cubre. Cuando termine, pase a la [Autoevaluación]({{ '/lessons/mod3/clase20_autoevaluacion/' | relative_url }}), que cubre esta clase y la [Clase 19]({{ '/lessons/mod3/clase19/' | relative_url }}).
+Las respuestas están en el solucionario, justo debajo. Para más práctica, el [Taller 8]({{ '/resources/talleres/taller8/' | relative_url }}) trae los ejercicios 8 y 9 (dibujar el Hasse de la divisibilidad) y 10 (del Hasse a los pares). Dos avisos sobre el taller: su referencia rápida pone los pasos 3 y 4 en otro orden, y aquí se sigue el de Rosen; y sus ejercicios 11 a 13, sobre elementos extremos y cotas, se trabajan después de la [Clase 21]({{ '/lessons/mod3/clase21/' | relative_url }}). Cuando termine, pase a la [Autoevaluación]({{ '/lessons/mod3/clase20_autoevaluacion/' | relative_url }}), que cubre esta clase y la [Clase 19]({{ '/lessons/mod3/clase19/' | relative_url }}).
 
 **P1.** La inclusión sobre $\mathcal{P}(\lbrace a, b, c\rbrace )$ es un orden parcial (Rosen, §9.6). Dibuje su Hasse, liste sus atajos y haga la cuenta de control.
 
