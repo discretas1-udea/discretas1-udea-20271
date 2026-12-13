@@ -185,7 +185,12 @@ Ahora la pregunta no es sobre todo $A$, sino sobre una parte: un subconjunto $B 
 
 > **Supremo e ínfimo.** El **supremo** de $B$, $\sup B$, es una cota superior $s$ de $B$ que precede a todas las cotas superiores de $B$. El **ínfimo** de $B$, $\inf B$, es una cota inferior $i$ de $B$ a la que preceden todas las cotas inferiores de $B$:
 >
-> $$s = \sup B \iff s \text{ es cota superior de } B \text{ y } s \preceq u \text{ para toda cota superior } u$$
+> $$
+> \begin{aligned}
+> s = \sup B \iff {} & s \text{ es cota superior de } B \\
+> & \text{y } s \preceq u \text{ para toda cota superior } u
+> \end{aligned}
+> $$
 >
 > Dicho de otro modo: el supremo es el **mínimo** del conjunto de cotas superiores, y el ínfimo, el **máximo** del de cotas inferiores. Por eso, si existen, son únicos (Parte II).
 {: .important }
