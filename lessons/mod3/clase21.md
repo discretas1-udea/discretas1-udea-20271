@@ -50,6 +50,8 @@ Con el Hasse sobre la mesa, el equipo reparte el trabajo y tiene tres preguntas:
 - **Hallar** las cotas superiores e inferiores de un subconjunto, su supremo y su ínfimo, y **explicar** por qué no existen, separando «no hay cotas» de «hay cotas, pero ninguna precede a todas las demás» (en el ínfimo, ninguna sigue a todas las demás).
 - **Distinguir** maximal de máximo, cota de supremo y «está en $B$» de «está en $A$», y **juzgar** justificaciones, entre ellas las que leen el Hasse por la altura.
 
+Cada ejemplo resuelto y cada ejercicio dice entre paréntesis qué pide: un cálculo, una justificación o un modelado.
+
 ## Tabla de Contenidos
 {: .no_toc .text-delta }
 
@@ -75,7 +77,7 @@ En toda la lección, $(A, \preceq)$ es un orden parcial: un poset. Sus elementos
 
 **En una situación.** Si el orden es «$x$ debe estar terminada antes de empezar $y$», una tarea minimal es una que no espera a ninguna, y una maximal, una que ninguna otra espera.
 
-**Ejemplo resuelto — $T_5$ sobre $\lbrace a, b, c, d, e\rbrace $.** $T_5$ tiene los 5 lazos y los pares $(a, c)$, $(b, c)$, $(e, b)$, $(e, c)$ y $(e, d)$. Su Hasse, en la Figura 1, tiene cuatro líneas: $a$–$c$, $b$–$c$, $e$–$b$ y $e$–$d$.
+**Ejemplo resuelto (cálculo) — $T_5$ sobre $\lbrace a, b, c, d, e\rbrace $.** $T_5$ tiene los 5 lazos y los pares $(a, c)$, $(b, c)$, $(e, b)$, $(e, c)$ y $(e, d)$. Su Hasse, en la Figura 1, tiene cuatro líneas: $a$–$c$, $b$–$c$, $e$–$b$ y $e$–$d$.
 
 <img src="{{ '/assets/images/lessons/mod3/clase21/t5-hasse.svg' | relative_url }}" alt="Diagrama de Hasse de T5. Líneas de a a c, de b a c, de e a b y de e a d. El c está arriba. El a está dibujado más arriba que b, d y e, y el d está más abajo que c y que a." width="340" style="display: block; margin: 0 auto;">
 
@@ -88,10 +90,32 @@ En toda la lección, $(A, \preceq)$ es un orden parcial: un poset. Sus elementos
 > **Error común — buscar los extremos por la altura.** En el dibujo de $T_5$, $a$ está más arriba que $b$, $d$ y $e$, y es minimal; $d$ está más abajo que $c$ y que $a$, y es maximal. Estar más arriba que otro elemento no basta para seguirlo, y estar más abajo no basta para precederlo: deciden las líneas. Para saber si $a$ es maximal, mire si alguna línea sube desde $a$, no si hay puntos dibujados más arriba.
 {: .warning }
 
-**Ejemplo resuelto — por una regla, sin dibujo** (Rosen, §9.6, Ejemplo 14). En $(\lbrace 2, 4, 5, 10, 12, 20, 25\rbrace , \mid)$, $x \prec y$ quiere decir que $y$ es otro elemento del conjunto, múltiplo de $x$. Así:
+**Ejemplo resuelto (cálculo) — por una regla, sin dibujo** (Rosen, §9.6, Ejemplo 14). En $(\lbrace 2, 4, 5, 10, 12, 20, 25\rbrace , \mid)$, $x \prec y$ quiere decir que $y$ es otro elemento del conjunto, múltiplo de $x$. Así:
 
 - $a$ es maximal si ningún otro elemento del conjunto es múltiplo de $a$: los maximales son 12, 20 y 25. El 10 no lo es, por el 20; el 4 no lo es, por el 12 y el 20.
 - $a$ es minimal si ningún otro elemento del conjunto divide a $a$: los minimales son 2 y 5.
+
+**Ejemplo resuelto (modelado) — los roles de la plataforma.** En la plataforma del equipo, cada rol es un conjunto de permisos:
+
+| Rol | Permisos |
+|:---|:---|
+| invitado | ver |
+| lector | ver, comentar |
+| editor | ver, comentar, editar |
+| auditor | ver, comentar, registros |
+| soporte | ver, registros |
+
+El orden es «el rol $y$ tiene todos los permisos del rol $x$»:
+
+$$x \preceq y \iff \text{permisos}(x) \subseteq \text{permisos}(y)$$
+
+Es un orden parcial porque $\subseteq$ lo es y no hay dos roles con los mismos permisos (eso da la antisimetría).
+
+Paso 1: los maximales son los roles que ningún otro amplía, es decir, ningún otro rol tiene todos sus permisos y alguno más. Son editor y auditor. Soporte no lo es: auditor tiene ver y registros, y además comentar. Lector tampoco: editor tiene sus dos permisos y además editar.
+
+Paso 2: el único minimal es invitado. Su único permiso, ver, lo tiene cada rol, así que invitado precede a todos los demás y nadie lo precede estrictamente. Lector no es minimal, porque invitado lo precede.
+
+**Qué conviene observar.** Soporte tiene menos permisos que editor y, sin embargo, no lo precede: editor no tiene registros. Contar permisos no basta; decide la inclusión, como en el Hasse deciden las líneas y no la altura.
 
 **Su turno.** En $(\lbrace 2, 3, 6, 9, 18, 27\rbrace , \mid)$, halle los maximales y los minimales sin dibujar el Hasse.
 
@@ -124,7 +148,7 @@ Un maximal solo dice que nadie está por encima de él. A veces hace falta más:
 
 **En la divisibilidad.** En $(A, \mid)$, el máximo es un elemento de $A$ que es múltiplo de todos los de $A$, y el mínimo, uno que divide a todos.
 
-**Ejemplo resuelto — $T_6$ sobre $\lbrace a, b, c, d\rbrace $.** Su Hasse, en la Figura 2, tiene las líneas $a$–$c$, $b$–$c$ y $c$–$d$.
+**Ejemplo resuelto (cálculo) — $T_6$ sobre $\lbrace a, b, c, d\rbrace $.** Su Hasse, en la Figura 2, tiene las líneas $a$–$c$, $b$–$c$ y $c$–$d$.
 
 <img src="{{ '/assets/images/lessons/mod3/clase21/t6-hasse.svg' | relative_url }}" alt="Diagrama de Hasse de T6. Abajo, a y b, a la misma altura. Líneas de a a c y de b a c. De c sube una línea a d, arriba." width="260" style="display: block; margin: 0 auto;">
 
@@ -135,7 +159,7 @@ Un maximal solo dice que nadie está por encima de él. A veces hace falta más:
 
 En $T_5$ no hay máximo ni mínimo: tiene dos maximales, $c$ y $d$, y dos minimales, $a$ y $e$.
 
-**Ejemplo resuelto — $(\mathcal{P}(\lbrace a, b, c\rbrace ), \subseteq)$** (Rosen, §9.6, Ejemplo 16). Su Hasse, en la Figura 3, es el del ejercicio P1 de [Diagramas de Hasse]({{ '/lessons/mod3/clase20/' | relative_url }}).
+**Ejemplo resuelto (cálculo) — $(\mathcal{P}(\lbrace a, b, c\rbrace ), \subseteq)$** (Rosen, §9.6, Ejemplo 16). Su Hasse, en la Figura 3, es el del ejercicio P1 de [Diagramas de Hasse]({{ '/lessons/mod3/clase20/' | relative_url }}).
 
 <img src="{{ '/assets/images/lessons/mod3/clase20/ej7-hasse.svg' | relative_url }}" alt="Hasse de la inclusión sobre el conjunto potencia de a, b, c, en cuatro niveles. Abajo, el vacío, con líneas a {a}, {b} y {c}. De {a} suben líneas a {a,b} y {a,c}; de {b}, a {a,b} y {b,c}; de {c}, a {a,c} y {b,c}. De {a,b}, {a,c} y {b,c} suben líneas a {a,b,c}, arriba." width="380" style="display: block; margin: 0 auto;">
 
@@ -143,6 +167,12 @@ En $T_5$ no hay máximo ni mínimo: tiene dos maximales, $c$ y $d$, y dos minima
 
 - El máximo es $\lbrace a, b, c\rbrace $: todo subconjunto está contenido en él. También es el único maximal.
 - El mínimo es $\varnothing$: está contenido en todos. Aquí $\varnothing$ es un elemento del poset, el conjunto vacío, y **sí existe**.
+
+**Ejemplo resuelto (modelado) — un rol con los permisos de todos.** A los cinco roles de la Parte I se agrega admin, con ver, comentar, editar, registros y usuarios.
+
+- **El máximo es admin:** tiene los permisos de todos los roles, así que todos lo preceden.
+- **El mínimo es invitado**, como ya se veía en la Parte I: cada rol tiene su único permiso, ver.
+- Antes de agregar admin no había máximo: editor y auditor eran dos maximales distintos, y eso es un testigo de que no hay máximo.
 
 > **Duda frecuente — si hay un solo maximal, ¿es el máximo?** En un poset finito, sí. Tome cualquier $x$ y suba por las líneas mientras pueda: como $A$ es finito, en algún momento se detiene, y se detiene en un maximal. Si hay uno solo, llegó a él, así que $x$ lo precede. En un poset infinito puede fallar: en $\mathbb{N} \cup \lbrace w\rbrace $, con el orden de los números en $\mathbb{N}$ y $w$ incomparable con todos, $w$ es el único maximal, porque ningún número lo es, y no es máximo.
 {: .note }
@@ -181,12 +211,12 @@ Ahora la pregunta no es sobre todo $A$, sino sobre una parte: un subconjunto $B 
 
 **En la divisibilidad y en la inclusión.** En $(A, \mid)$, las cotas superiores de $B$ son los elementos de $A$ que son múltiplos de todos los de $B$, y las inferiores, los que dividen a todos. En $(\mathcal{P}(S), \subseteq)$, las cotas superiores de $B$ son los conjuntos que contienen a todos los de $B$, y las inferiores, los que están contenidos en todos.
 
-**Ejemplo resuelto — $T_6$ con $B = \lbrace a, c\rbrace $.**
+**Ejemplo resuelto (cálculo) — $T_6$ con $B = \lbrace a, c\rbrace $.**
 
 - **Cotas superiores: $c$ y $d$.** $c$ está en $B$, y es cota porque $a \preceq c$ y $c \preceq c$. $d$ está fuera de $B$.
 - **Cota inferior: solo $a$.** $b$ no lo es, porque $b \not\preceq a$.
 
-**$T_7$ sobre $\lbrace a, b, c, d, e, f, g, h\rbrace $.** Su Hasse, en la Figura 4, tiene diez líneas: $a$–$c$, $b$–$c$, $c$–$d$, $c$–$e$, $d$–$f$, $d$–$g$, $e$–$f$, $e$–$g$, $f$–$h$ y $g$–$h$. Su máximo es $h$; sus minimales son $a$ y $b$, y no tiene mínimo.
+**Ejemplo resuelto (cálculo) — $T_7$ sobre $\lbrace a, b, c, d, e, f, g, h\rbrace $.** Su Hasse, en la Figura 4, tiene diez líneas: $a$–$c$, $b$–$c$, $c$–$d$, $c$–$e$, $d$–$f$, $d$–$g$, $e$–$f$, $e$–$g$, $f$–$h$ y $g$–$h$. Su máximo es $h$; sus minimales son $a$ y $b$, y no tiene mínimo.
 
 <img src="{{ '/assets/images/lessons/mod3/clase21/t7-hasse.svg' | relative_url }}" alt="Diagrama de Hasse de T7. Abajo, a y b, con líneas que suben a c. De c suben líneas a d y a e. De d y de e suben líneas a f y a g. De f y de g suben líneas a h, arriba." width="280" style="display: block; margin: 0 auto;">
 
@@ -194,6 +224,13 @@ Ahora la pregunta no es sobre todo $A$, sino sobre una parte: un subconjunto $B 
 
 - $B_1 = \lbrace a, b\rbrace $: sus cotas superiores son $c$, $d$, $e$, $f$, $g$ y $h$, todo lo que está encima de $a$ y de $b$. No tiene cotas inferiores: nada precede a la vez a $a$ y a $b$. El conjunto de sus cotas inferiores es $\varnothing$.
 - $B_2 = \lbrace c, d, e\rbrace $: sus cotas superiores son $f$, $g$ y $h$, y sus cotas inferiores, $a$, $b$ y $c$.
+
+**Ejemplo resuelto (modelado) — un rol para quien edita y audita.** Con los seis roles de la Parte II, una persona debe editar y revisar registros. Se buscan las cotas de $B = \lbrace \text{editor}, \text{auditor}\rbrace $.
+
+- **Cotas superiores: solo admin.** Es el único rol que tiene todos los permisos de editor y todos los de auditor: ningún otro tiene a la vez editar y registros.
+- **Cotas inferiores: invitado y lector.** Sus permisos están contenidos en los de editor y en los de auditor. Soporte no lo es, porque editor no tiene registros.
+
+Con estos seis roles, el único que le basta a esa persona es admin, que además puede gestionar usuarios: más privilegio del que necesita. La Parte IV muestra cómo se resuelve.
 
 > **Error común — buscar las cotas solo dentro de $B$.** En $T_6$, quien busca las cotas superiores de $\lbrace a, c\rbrace $ solo en $B$ encuentra $c$ y pierde $d$. Y quien las busca solo fuera de $B$ pierde $c$. Se recorre todo $A$.
 {: .warning }
@@ -222,14 +259,21 @@ Un subconjunto puede tener muchas cotas superiores. La que interesa es la que pr
 > \end{aligned}
 > $$
 >
+> $$
+> \begin{aligned}
+> i = \inf B \iff {} & i \text{ es cota inferior de } B \\
+> & \text{y } \ell \preceq i \text{ para toda cota inferior } \ell
+> \end{aligned}
+> $$
+>
 > Dicho de otro modo: el supremo es el **mínimo** del conjunto de cotas superiores, y el ínfimo, el **máximo** del de cotas inferiores. Por eso, si existen, son únicos (Parte II).
 {: .important }
 
 En otros textos, el supremo se llama «mínima cota superior» y el ínfimo, «máxima cota inferior». Ahí «mínima» quiere decir **la menor de todas**, la que precede a todas las demás, no una minimal.
 
-**Ejemplo resuelto — $T_6$ con $B = \lbrace a, c\rbrace $.** Las cotas superiores son $c$ y $d$, y $c \preceq d$: $\sup B = c$. La única cota inferior es $a$: $\inf B = a$.
+**Ejemplo resuelto (cálculo) — $T_6$ con $B = \lbrace a, c\rbrace $.** Las cotas superiores son $c$ y $d$, y $c \preceq d$: $\sup B = c$. La única cota inferior es $a$: $\inf B = a$.
 
-**Ejemplo resuelto — $T_7$.**
+**Ejemplo resuelto (cálculo) — $T_7$.**
 
 | | $B_1 = \lbrace a, b\rbrace $ | $B_2 = \lbrace c, d, e\rbrace $ |
 |:---|:---|:---|
@@ -247,15 +291,27 @@ En otros textos, el supremo se llama «mínima cota superior» y el ínfimo, «m
 > **Error común — decir «no existe» sin el porqué, o con el porqué equivocado.** Hay dos razones distintas para que un supremo o un ínfimo no exista:
 >
 > 1. no hay cotas: $B_1$ no tiene cotas inferiores, y por eso no tiene ínfimo;
-> 2. hay cotas, pero ninguna precede a todas las demás: $B_2$ tiene las cotas superiores $f$, $g$ y $h$, y no tiene supremo.
+> 2. hay cotas, pero ninguna precede a todas las demás (en el ínfimo, ninguna sigue a todas las demás): $B_2$ tiene las cotas superiores $f$, $g$ y $h$, y no tiene supremo.
 >
-> En $B_2$, $f$ y $g$ son cotas sin otra cota debajo, y aun así ninguna es el supremo: el supremo tiene que preceder a **todas** las cotas superiores, no solo no tener otra debajo. Con el ínfimo es igual, pero hacia abajo.
+> En $B_2$, $f$ y $g$ son cotas sin otra cota debajo, y aun así ninguna es el supremo: el supremo tiene que preceder a **todas** las cotas superiores, no solo no tener otra debajo. Con el ínfimo es al revés: tiene que seguir a todas las cotas inferiores, no solo no tener otra encima.
 {: .warning }
 
-**Ejemplo resuelto — en $\mathcal{P}(\lbrace a, b, c\rbrace )$, con $B = \lbrace \lbrace a\rbrace , \lbrace b\rbrace \rbrace $.**
+**Ejemplo resuelto (cálculo) — en $\mathcal{P}(\lbrace a, b, c\rbrace )$, con $B = \lbrace \lbrace a\rbrace , \lbrace b\rbrace \rbrace $.**
 
 - Las cotas superiores son los conjuntos que contienen a $\lbrace a\rbrace $ y a $\lbrace b\rbrace $: $\lbrace a, b\rbrace $ y $\lbrace a, b, c\rbrace $. El supremo es $\lbrace a, b\rbrace $.
 - La única cota inferior es $\varnothing$, el conjunto vacío, que está contenido en los dos. El ínfimo existe y es $\varnothing$.
+
+**Ejemplo resuelto (modelado) — el rol justo.** Siga con los seis roles de la Parte II y $B = \lbrace \text{editor}, \text{auditor}\rbrace $.
+
+Paso 1: la única cota superior es admin, así que $\sup B = \text{admin}$. El supremo existe, pero da demasiado privilegio. Las cotas inferiores son invitado y lector, e invitado precede a lector: $\inf B = \text{lector}$, cuyos permisos son justo los que comparten editor y auditor.
+
+Paso 2: ningún rol tiene exactamente los permisos de editor y de auditor juntos: ver, comentar, editar y registros. El equipo crea revisor, con esos cuatro. Revisor es cota superior de $B$, y sus permisos están contenidos en los de cualquier otro rol que tenga todos los de editor y de auditor (aquí, admin). Por eso, con los siete roles, $\sup B = \text{revisor}$. Agregar un rol cambió el supremo, porque las cotas se buscan en todo $A$.
+
+Paso 3: si ya existiera un rol con esos cuatro permisos, ya sería el supremo y no haría falta otro. Uno nuevo igual rompería la antisimetría: dos roles distintos con los mismos permisos se precederían el uno al otro.
+
+Paso 4: el supremo puede no existir. Suponga que, en lugar de revisor, existen exportador (ver, comentar, editar, registros y exportar) e informador (ver, comentar, editar, registros, informes y usuarios), y que admin tiene además exportar e informes. Las cotas superiores de $B$ son exportador, informador y admin. Exportador e informador son incomparables, así que ninguno precede al otro, y admin no precede a ninguno de los dos: **no existe** el supremo. Es la segunda razón del Error común de esta Parte: hay cotas, pero ninguna precede a todas las demás.
+
+**Qué conviene observar.** El supremo no es «la cota superior con menos permisos»: es la cota superior cuyos permisos están contenidos en los de **todas** las demás cotas superiores. Exportador es la cota superior con menos permisos, y no es el supremo: informador no tiene exportar. Tener menos permisos no basta.
 
 **Su turno.** En $T_7$, halle el supremo y el ínfimo de $\lbrace c, f\rbrace $ y de $\lbrace f, g\rbrace $. Si alguno no existe, diga cuál de las dos razones lo explica.
 
@@ -376,19 +432,34 @@ Con este caso se cierra el módulo 3; el [índice del módulo]({{ '/lessons/mod3
 |:---|:---|:---|
 | Maximal y minimal | Ninguna línea sube desde $a$; ninguna línea llega a $a$ desde abajo | No hace falta que sea el más alto (o el más bajo) del dibujo; puede haber varios |
 | Máximo y mínimo | Todos preceden a $a$; $a$ precede a todos | Si existe, es único; el máximo es el único maximal, y el mínimo, el único minimal |
-| Cotas de $B$ | $u \in A$ con $b \preceq u$ para todo $b \in B$ | Se buscan en todo $A$, dentro y fuera de $B$ |
+| Cota superior de $B$ | $u \in A$ con $b \preceq u$ para todo $b \in B$ | Se busca en todo $A$, dentro y fuera de $B$ |
+| Cota inferior de $B$ | $\ell \in A$ con $\ell \preceq b$ para todo $b \in B$ | También en todo $A$, dentro y fuera de $B$ |
 | Supremo e ínfimo | El mínimo de las cotas superiores; el máximo de las inferiores | No existe si no hay cotas, o si ninguna precede a todas (en el ínfimo, ninguna sigue a todas) |
 | «No existe» y $\varnothing$ | $\varnothing$ es el conjunto vacío: una lista de respuestas vacía o, en $\mathcal{P}(S)$, un elemento | Para un elemento que no existe se escribe «no existe» |
 
 ## Ejercicios propuestos
 
-Las respuestas están en el solucionario, justo debajo. Para más práctica, el [Taller 8]({{ '/resources/talleres/taller8/' | relative_url }}) trae en su Bloque D los ejercicios 11 a 13. Tres avisos sobre su notación: allí $S$ es el poset y $A$ el subconjunto, que aquí son $A$ y $B$; los ejercicios 11 y 13 dicen «elemento mayor» y «elemento menor» por máximo y mínimo; y llama «elementos distinguidos» a los extremos y a las cotas. Cuando termine, pase a la [Autoevaluación]({{ '/lessons/mod3/clase21_autoevaluacion/' | relative_url }}).
+Los ejercicios van agrupados por la Parte que practican, y cada uno dice si pide un cálculo, una justificación o un modelado; los marcados «reto» son más exigentes. Las respuestas están en el solucionario, justo debajo, con la solución completa de los de justificación. P7 y P10 usan las tareas del Expediente: resuélvalos después de leerlo. Para más práctica, el [Taller 8]({{ '/resources/talleres/taller8/' | relative_url }}) trae en su Bloque D los ejercicios 11 a 13. Tres avisos sobre su notación: allí $S$ es el poset y $A$ el subconjunto, que aquí son $A$ y $B$; los ejercicios 11 y 13 dicen «elemento mayor» y «elemento menor» por máximo y mínimo; y llama «elementos distinguidos» a los extremos y a las cotas. Cuando termine, pase a la [Autoevaluación]({{ '/lessons/mod3/clase21_autoevaluacion/' | relative_url }}).
 
-**P1.** En $(\mathcal{P}(\lbrace a, b, c\rbrace ), \subseteq)$, halle las cotas superiores e inferiores, el supremo y el ínfimo de $B = \lbrace \lbrace a, b\rbrace , \lbrace b, c\rbrace \rbrace $.
+**Parte I — Maximales y minimales**
 
-**P2.** Al lanzamiento se agrega la tarea anuncio, que espera a pantalla, y ninguna tarea espera al anuncio. ¿Cuáles son ahora los maximales, los minimales y el máximo? Halle las cotas superiores e inferiores, el supremo y el ínfimo de $\lbrace \text{pruebas}, \text{anuncio}\rbrace $.
+**P1.** *(cálculo)* En $(\lbrace 2, 3, 4, 6, 8, 9\rbrace , \mid)$, halle los maximales y los minimales sin dibujar el Hasse.
 
-**P3.** Un compañero escribió esta función:
+**P2.** *(justificación)* En el mismo poset, dé un testigo de que 4 no es maximal. ¿Hay otro?
+
+**Parte II — Máximo y mínimo**
+
+**P3.** *(cálculo)* En $(\lbrace 1, 2, 3, 5, 6, 10, 15, 30\rbrace , \mid)$, los divisores de 30, halle el máximo y el mínimo.
+
+**P4.** *(justificación · reto)* Demuestre que si un poset tiene mínimo, ese mínimo es su único minimal. La Parte II lo muestra para el máximo.
+
+**Parte III — Cotas**
+
+**P5.** *(cálculo)* En $T_7$ (Figura 4), halle las cotas superiores y las cotas inferiores de $\lbrace d, g\rbrace $.
+
+**P6.** *(modelado)* Con los seis roles de la Parte II, halle las cotas superiores y las cotas inferiores de $\lbrace \text{editor}, \text{soporte}\rbrace $.
+
+**P7.** *(justificación)* Un compañero escribió esta función:
 
 ```python
 def cotas_sup_mal(B, A, R):
@@ -397,15 +468,37 @@ def cotas_sup_mal(B, A, R):
 
 ¿Qué devuelve con $L$ y $B = \lbrace \text{api}, \text{pantalla}\rbrace $? ¿Y con $T_6$ y $B = \lbrace a, c\rbrace $? ¿Qué error de la Parte III comete y cómo se corrige?
 
+**Parte IV — Supremo e ínfimo**
+
+**P8.** *(cálculo)* En $(\mathcal{P}(\lbrace a, b, c\rbrace ), \subseteq)$, halle las cotas superiores e inferiores, el supremo y el ínfimo de $B = \lbrace \lbrace a, b\rbrace , \lbrace b, c\rbrace \rbrace $.
+
+**P9.** *(justificación · reto)* Demuestre que si $B$ tiene máximo $m$, entonces $\sup B = m$.
+
+**P10.** *(modelado)* Al lanzamiento de seis tareas (Figura 5) se agrega la tarea anuncio, que espera a pantalla, y ninguna tarea espera al anuncio. ¿Cuáles son ahora los maximales, los minimales y el máximo? Halle las cotas superiores e inferiores, el supremo y el ínfimo de $\lbrace \text{pruebas}, \text{anuncio}\rbrace $.
+
 <details markdown="1">
 <summary><b>Solucionario — presione aquí para ver las respuestas</b></summary>
 <br>
 
-**P1.** El único conjunto que contiene a $\lbrace a, b\rbrace $ y a $\lbrace b, c\rbrace $ es $\lbrace a, b, c\rbrace $: es la única cota superior y el supremo. Las cotas inferiores son los conjuntos contenidos en los dos: $\varnothing$ y $\lbrace b\rbrace $. Como $\varnothing \subseteq \lbrace b\rbrace $, el ínfimo es $\lbrace b\rbrace $.
+**P1.** Los maximales son 6, 8 y 9: ningún otro elemento del conjunto es múltiplo de ellos. Los minimales son 2 y 3: ningún otro elemento del conjunto los divide. El 2 no es maximal, por el 4, el 6 y el 8; el 3, por el 6 y el 9; el 4, por el 8. El 4 no es minimal, por el 2; el 6, por el 2 y el 3; el 8, por el 2 y el 4; el 9, por el 3.
 
-**P2.** Los maximales son lanzar y anuncio: nadie espera a ninguna de las dos. Ya no hay máximo: son dos maximales distintos. Los minimales siguen siendo datos y pantalla. $\lbrace \text{pruebas}, \text{anuncio}\rbrace $ no tiene cotas superiores, porque ninguna tarea espera a las dos, y no tiene supremo. Su única cota inferior es pantalla, que precede a pruebas y a anuncio; datos precede a pruebas pero no a anuncio. El ínfimo es pantalla.
+**P2.** El 8, y es el único: $4 \mid 8$ y $8 \neq 4$, así que $4 \prec 8$. Ningún otro elemento del conjunto es múltiplo de 4: el 12 lo es, pero no está en el conjunto. El 2 no sirve como testigo: precede a 4, no lo sigue.
 
-**P3.** Con $L$ devuelve `set()`, aunque las cotas superiores son pruebas y lanzar; con $T_6$ devuelve `{"c"}` y pierde $d$. Busca las cotas solo dentro de $B$: recorre `u in B` en lugar de `u in A`. Se corrige cambiando `for u in B` por `for u in A`.
+**P3.** El máximo es 30, que es múltiplo de todos, y el mínimo es 1, que divide a todos.
+
+**P4.** Sea $m$ el mínimo. Primero, $m$ es minimal: si existiera $x$ con $x \prec m$, sería $x \preceq m$ y $x \neq m$; como $m$ es el mínimo, también $m \preceq x$, y por la antisimetría $x = m$, lo que contradice $x \neq m$. Segundo, ningún otro elemento es minimal: si $a \neq m$, como $m \preceq a$, se tiene $m \prec a$, y $m$ es un testigo de que $a$ no es minimal. Por lo tanto, $m$ es el único minimal.
+
+**P5.** Las cotas superiores son $g$, que está en el conjunto, y $h$; $f$ no lo es, porque $g \not\preceq f$. Las inferiores son $a$, $b$, $c$ y $d$, que también está en el conjunto; $e$ no lo es, porque $e \not\preceq d$.
+
+**P6.** La única cota superior es admin: editor tiene editar y soporte tiene registros, y solo admin tiene los dos. La única cota inferior es invitado. Lector no lo es, porque soporte no tiene comentar.
+
+**P7.** Con $L$ devuelve `set()`, aunque las cotas superiores son pruebas y lanzar; con $T_6$ devuelve `{"c"}` y pierde $d$. Busca las cotas solo dentro de $B$: recorre `u in B` en lugar de `u in A`. Se corrige cambiando `for u in B` por `for u in A`.
+
+**P8.** El único conjunto que contiene a $\lbrace a, b\rbrace $ y a $\lbrace b, c\rbrace $ es $\lbrace a, b, c\rbrace $: es la única cota superior y el supremo. Las cotas inferiores son los conjuntos contenidos en los dos: $\varnothing$ y $\lbrace b\rbrace $. Como $\varnothing \subseteq \lbrace b\rbrace $, el ínfimo es $\lbrace b\rbrace $.
+
+**P9.** Sea $m$ el máximo de $B$: $m \in B$ y $b \preceq m$ para todo $b \in B$. Lo segundo dice que $m$ es cota superior de $B$. Si $u$ es cualquier cota superior de $B$, como $m \in B$, se tiene $m \preceq u$. Así, $m$ es una cota superior que precede a todas las cotas superiores: $\sup B = m$. También vale al revés: si $\sup B$ está en $B$, es el máximo de $B$. Y con el ínfimo es igual: si $B$ tiene mínimo, ese mínimo es $\inf B$.
+
+**P10.** Los maximales son lanzar y anuncio: nadie espera a ninguna de las dos. Ya no hay máximo: son dos maximales distintos. Los minimales siguen siendo datos y pantalla. $\lbrace \text{pruebas}, \text{anuncio}\rbrace $ no tiene cotas superiores, porque ninguna tarea espera a las dos, y no tiene supremo. Su única cota inferior es pantalla, que precede a pruebas y a anuncio; datos precede a pruebas pero no a anuncio. El ínfimo es pantalla.
 
 </details>
 
