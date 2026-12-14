@@ -160,11 +160,11 @@ Existe otro tipo de enunciado que tampoco es proposición: el **enunciado abiert
 
 > **Compruebe su comprensión**
 >
-> Explique por qué la oración "Esta afirmación no puede probarse ni refutarse" presenta el mismo tipo de problema que el ejemplo anterior.
+> ¿La oración "Esta afirmación no puede probarse ni refutarse" presenta el mismo problema que el ejemplo anterior? Justifique.
 >
 > <details markdown="1"><summary>Ver respuesta</summary>
 >
-> Al igual que la paradoja del mentiroso, es una afirmación autorreferencial: cualquier intento de asignarle un valor de verdad fijo entra en conflicto con lo que la propia afirmación establece, violando el axioma de bivalencia.
+> No. También habla de sí misma, pero suponerla verdadera no lleva, por sí sola, a una contradicción: diría que no se puede probar ni refutar, y eso no choca con que sea verdadera, porque ser verdadera y poder probarse son cosas distintas. A diferencia de la paradoja del mentiroso, no viola el axioma de bivalencia. Si de verdad se puede probar o refutar depende de las reglas de demostración con que se trabaje, un tema que va más allá de este curso.
 >
 > </details>
 {: .tip }

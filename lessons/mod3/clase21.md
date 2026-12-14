@@ -37,7 +37,7 @@ Con el Hasse sobre la mesa, el equipo reparte el trabajo y tiene tres preguntas:
 
 | Concepto | En una frase | De dónde viene |
 |:---|:---|:---|
-| Orden parcial, $\preceq$ y $\prec$ | Reflexiva, antisimétrica y transitiva; $x \prec y$ si $x \preceq y$ y $x \neq y$ | [Relaciones de orden parcial y total]({{ '/lessons/mod3/clase19/' | relative_url }}), Partes I y II |
+| Orden parcial, $\preceq$ y $\prec$ | Reflexiva, antisimétrica y transitiva; $x \preceq y$ se lee «$x$ precede a $y$» o «$y$ sigue a $x$», y $x \not\preceq y$ lo niega; $x \prec y$ si $x \preceq y$ y $x \neq y$ | [Relaciones de orden parcial y total]({{ '/lessons/mod3/clase19/' | relative_url }}), Partes I y II |
 | Comparables y testigo | $x \preceq y$ o $y \preceq x$; para negar algo basta un testigo | [Relaciones de orden parcial y total]({{ '/lessons/mod3/clase19/' | relative_url }}), Partes I y III |
 | Leer el Hasse | $x \preceq y$ si $x = y$ o si un camino sube siempre de $x$ a $y$; estar más arriba no basta | [Diagramas de Hasse]({{ '/lessons/mod3/clase20/' | relative_url }}), Parte III |
 | Punto suelto | Un elemento sin ninguna línea; en el Hasse de $I_A$ todos lo son | [Diagramas de Hasse]({{ '/lessons/mod3/clase20/' | relative_url }}), Parte III |
@@ -50,7 +50,7 @@ Con el Hasse sobre la mesa, el equipo reparte el trabajo y tiene tres preguntas:
 - **Hallar** las cotas superiores e inferiores de un subconjunto, su supremo y su ínfimo, y **explicar** por qué no existen, separando «no hay cotas» de «hay cotas, pero ninguna precede a todas las demás» (en el ínfimo, ninguna sigue a todas las demás).
 - **Distinguir** maximal de máximo, cota de supremo y «está en $B$» de «está en $A$», y **juzgar** justificaciones, entre ellas las que leen el Hasse por la altura.
 
-Cada ejemplo resuelto y cada ejercicio dice entre paréntesis qué pide: un cálculo, una justificación o un modelado.
+Cada ejemplo resuelto y cada ejercicio propuesto dice entre paréntesis qué pide: un cálculo, una justificación o un modelado.
 
 ## Tabla de Contenidos
 {: .no_toc .text-delta }
@@ -61,6 +61,8 @@ Cada ejemplo resuelto y cada ejercicio dice entre paréntesis qué pide: un cál
 ---
 
 # Parte I — Maximales y minimales
+
+La primera pregunta del caso pide las tareas que no esperan a ninguna otra, por donde se puede empezar; en el otro extremo están las que ninguna otra espera, donde el plan termina. Esos elementos tienen nombre.
 
 En toda la lección, $(A, \preceq)$ es un orden parcial: un poset. Sus elementos extremos son los que no tienen a nadie por encima o por debajo **en el orden**, no en el dibujo.
 
@@ -196,7 +198,7 @@ Es un orden total, una sola línea vertical: 1–2–4–8. El 8 es el único ma
 
 # Parte III — Cotas
 
-Ahora la pregunta no es sobre todo $A$, sino sobre una parte: un subconjunto $B \subseteq A$ no vacío.
+La tercera pregunta del caso ya no es sobre todo el plan, sino sobre dos tareas: para hallar la primera que necesita listas, a la vez, api y pantalla, hay que saber antes cuáles las necesitan, y cuáles deben estar listas antes de las dos. Es una pregunta sobre una parte de $A$: un subconjunto $B \subseteq A$ no vacío.
 
 > **Cota superior y cota inferior.** Sea $B \subseteq A$ no vacío. Un elemento $u \in A$ es una **cota superior** de $B$ si todos los elementos de $B$ lo preceden, y $\ell \in A$ es una **cota inferior** de $B$ si precede a todos los de $B$:
 >
@@ -474,7 +476,7 @@ def cotas_sup_mal(B, A, R):
 
 **P9.** *(justificación · reto)* Demuestre que si $B$ tiene máximo $m$, entonces $\sup B = m$.
 
-**P10.** *(modelado)* Al lanzamiento de seis tareas (Figura 5) se agrega la tarea anuncio, que espera a pantalla, y ninguna tarea espera al anuncio. ¿Cuáles son ahora los maximales, los minimales y el máximo? Halle las cotas superiores e inferiores, el supremo y el ínfimo de $\lbrace \text{pruebas}, \text{anuncio}\rbrace $.
+**P10.** *(modelado)* Al lanzamiento de seis tareas (Figura 5) se agrega la tarea anuncio, que espera a pantalla, y ninguna tarea espera al anuncio. ¿Cuáles son ahora los maximales, los minimales y el máximo? Halle las cotas superiores e inferiores, el supremo y el ínfimo de $\lbrace \text{pruebas}, \text{anuncio}\rbrace $. Justifique cada «no existe».
 
 <details markdown="1">
 <summary><b>Solucionario — presione aquí para ver las respuestas</b></summary>
@@ -498,7 +500,7 @@ def cotas_sup_mal(B, A, R):
 
 **P9.** Sea $m$ el máximo de $B$: $m \in B$ y $b \preceq m$ para todo $b \in B$. Lo segundo dice que $m$ es cota superior de $B$. Si $u$ es cualquier cota superior de $B$, como $m \in B$, se tiene $m \preceq u$. Así, $m$ es una cota superior que precede a todas las cotas superiores: $\sup B = m$. También vale al revés: si $\sup B$ está en $B$, es el máximo de $B$. Y con el ínfimo es igual: si $B$ tiene mínimo, ese mínimo es $\inf B$.
 
-**P10.** Los maximales son lanzar y anuncio: nadie espera a ninguna de las dos. Ya no hay máximo: son dos maximales distintos. Los minimales siguen siendo datos y pantalla. $\lbrace \text{pruebas}, \text{anuncio}\rbrace $ no tiene cotas superiores, porque ninguna tarea espera a las dos, y no tiene supremo. Su única cota inferior es pantalla, que precede a pruebas y a anuncio; datos precede a pruebas pero no a anuncio. El ínfimo es pantalla.
+**P10.** Los maximales son lanzar y anuncio: nadie espera a ninguna de las dos. Ya no hay máximo: son dos maximales distintos. Los minimales siguen siendo datos y pantalla. $\lbrace \text{pruebas}, \text{anuncio}\rbrace $ no tiene cotas superiores: ninguna tarea espera a las dos, y ninguna de las dos espera a la otra (pruebas no espera a anuncio, ni anuncio a pruebas), así que tampoco sirven ellas mismas. Sin cotas superiores, no tiene supremo. Su única cota inferior es pantalla, que precede a pruebas y a anuncio; datos precede a pruebas pero no a anuncio. El ínfimo es pantalla.
 
 </details>
 
