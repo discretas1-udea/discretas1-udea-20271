@@ -1,23 +1,29 @@
 ---
 layout: default
-title: Autoevaluación 01 - Fundamentos de Lógica Proposicional
-parent: Clase 01 - Fundamentos de Lógica Proposicional
+title: Autoevaluación 01 - 1.1 Proposiciones, lenguaje formal y jerarquía de operadores
+parent: 1.1 Proposiciones, lenguaje formal y jerarquía de operadores
 nav_order: 1
+math: mathjax
 ---
 
 ![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
 
-# 🛰️ Autoevaluación — El Incidente del Discovery One
+# 🗂️ Autoevaluación — Lección 1.1
 {: .no_toc }
-### Proposición, Lenguaje Formal, Axiomas de Verdad y Jerarquía de Operadores
+### Proposiciones, traducción, axiomas de verdad, jerarquía y deducción
 {: .no_toc }
+*Matemáticas Discretas 1 · Universidad de Antioquia · Ingeniería de Sistemas*
 
-*Bloque de autoevaluación independiente. Documento de clase: [Clase 1]({{ '/lessons/mod1/clase1/' | relative_url }})*
+⬅️ Basado en [1.1 Proposiciones, lenguaje formal y jerarquía de operadores]({{ '/lessons/mod1/clase1/' | relative_url }})
 
 ---
 
-> Resuelva cada ítem **a mano, completo**, antes de escribir su resultado y revelar la respuesta. El `<details>` de cada ítem muestra únicamente la **respuesta final** — como el apéndice de un libro de texto — no el procedimiento paso a paso. Si necesita repasar el procedimiento completo, ese desarrollo ya está en los "Ejercicios resueltos" de `README.md`.
-{: .important }
+Este bloque es práctica nueva: los ítems no repiten los ejemplos resueltos ni los ejercicios propuestos de la lección. Varios están construidos alrededor de sus **errores comunes**: si cae en uno, vuelva a la parte indicada en la respuesta.
+
+Intente cada ítem a mano por completo, anote su resultado y qué tan seguro está (alto, medio o bajo), y solo entonces abra la respuesta. Al final, la tabla de autodiagnóstico le pide los ítems que falló con confianza alta: son los que más conviene repasar.
+
+> **Resuélvala con lápiz y papel, sin IA.** Esta autoevaluación mide lo que usted puede hacer por su cuenta. Si copia los ítems en un chat de IA quizá obtenga respuestas, correctas o no, pero las lagunas seguirán ahí. Si quiere usar la IA, úsela después: para que le explique por qué falló un ítem que ya intentó.
+{: .warning }
 
 ## Tabla de Contenidos
 {: .no_toc .text-delta }
@@ -27,344 +33,171 @@ nav_order: 1
 
 ---
 
-## Calentamiento
+## Primera parte — Proposiciones, traducción y los primeros cuatro operadores
 
-**C1.** Clasifique cada enunciado como proposición o no-proposición, y justifique en una línea: (a) "¿Cuánto es 2+2?" (b) "2+2=4".
+*Objetivo: decidir si un enunciado es proposición y de qué tipo, traducir y evaluar con los primeros cuatro operadores (lección 1.1, Partes I y II).*
 
-> ✍️ *Su respuesta:*
-> _______________________
->
-> 🎯 *Confianza*: Alto / Medio / Bajo
+**Ítem 1**
+Diga si cada enunciado es una proposición simple, una proposición compuesta o no es proposición, y justifique en una línea.
 
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-(a) No es proposición. (b) Sí es proposición, verdadera.
-
-</details>
-
-**C2.** Clasifique como simple o compuesta: "El servidor está encendido pero la red está caída."
-
-> ✍️ *Su respuesta:*
-> _______________________
->
-> 🎯 *Confianza*: Alto / Medio / Bajo
+- (a) «¿Ya se cerró el pedido 4512?»
+- (b) «$2x + 1 = 9$.»
+- (c) «El pedido 4512 no está pagado.»
+- (d) «Ana y Beto se casaron entre sí.»
+- (e) «Ana y Beto son administradores.»
+- (f) «Revise el pedido.»
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-Compuesta.
+(a) No es proposición: es una pregunta. (b) No es proposición: es un enunciado abierto; su valor depende de $x$. (c) Compuesta: se forma con «el pedido 4512 está pagado» y el «no». (d) Simple: casarse entre sí es una relación entre los dos; «Ana se casó entre sí» no tiene sentido, así que la «y» no se reparte. (e) Compuesta: «Ana es administradora» y «Beto es administrador»; la «y» se reparte. (f) No es proposición: es una orden. *Si falló (a), (b) o (f): lección 1.1, Parte I, la definición de proposición y la Duda frecuente. Si falló (c): lección 1.1, Parte I, la definición de proposición compuesta. Si falló (d) o (e): lección 1.1, Parte I, el Error común de las «y».*
 
 </details>
 
-**C3.** Escriba el símbolo correspondiente a: negación, conjunción, disyunción exclusiva.
+**Ítem 2**
+Sean $p$: «el pago fue aprobado» y $q$: «el pedido está en bodega». Traduzca:
 
-> ✍️ *Su respuesta:*
-> _______________________
->
-> 🎯 *Confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>
-Ver respuesta final
-</summary>
-
-$\neg$, $\land$, $\oplus$.
-
-</details>
-
-**C4.** ¿Es "$x - 3 = 0$" una proposición? Justifique.
-
-> ✍️ *Su respuesta:*
-> _______________________
->
-> 🎯 *Confianza*: Alto / Medio / Bajo
+- (a) «El pago fue aprobado, pero el pedido no está en bodega.»
+- (b) «Ni el pago fue aprobado ni el pedido está en bodega.»
+- (c) «El pago fue aprobado o el pedido está en bodega.»
+- (d) «El pago fue aprobado o el pedido está en bodega, pero no ambas cosas.»
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-No — es un enunciado abierto: contiene una variable ($x$) sin valor fijo, así que no se le puede asignar $V$ o $F$ sin más información.
+(a) $p \land \neg q$. (b) $\neg p \land \neg q$; también es correcta $\neg (p \lor q)$, que da el mismo valor en las cuatro combinaciones. $\neg (p \land q)$ es incorrecta: con $p = V$, $q = F$ es verdadera, y la frase es falsa porque el pago sí fue aprobado. (c) $p \lor q$. (d) $p \oplus q$; también es correcta $(p \lor q) \land \neg (p \land q)$. *Si falló (a) o (b): lección 1.1, Parte I, el ejemplo de «pero» y «ni… ni». Si falló (c) o (d): lección 1.1, Parte II, el ejemplo de «o» frente a «o…, pero no ambos».*
+
+</details>
+
+**Ítem 3**
+Con $p = V$, $q = F$ y $r = V$, halle el valor de (a) $\neg p \lor q$; (b) $q \oplus \neg r$; (c) $p \land \neg q$. (d) Escriba en español la negación de «El pedido es urgente».
+
+<details markdown="1">
+<summary>Ver respuesta final</summary>
+
+(a) $\neg p \lor q = F \lor F = F$. (b) $q \oplus \neg r = F \oplus F = F$: las dos partes tienen el mismo valor. (c) $p \land \neg q = V \land V = V$. (d) «El pedido no es urgente»; también «No es cierto que el pedido es urgente». *Si falló (a), (b) o (c): lección 1.1, Parte II, los axiomas de verdad y la regla de la negación, que se aplica solo a lo que tiene a su derecha. Si falló (d): lección 1.1, Parte II, el Error común de negar con un contrario.*
 
 </details>
 
 ---
 
-## Serie 1 — Repeticiones básicas
+## Segunda parte — Condicional y bicondicional
 
-*Un operador a la vez, aplicando el axioma de verdad correspondiente.*
+*Objetivo: traducir y evaluar con $\to$ y $\leftrightarrow$, y deducir qué afirma una regla con «si» y con «si y solo si» (lección 1.1, Partes I a III).*
 
-**S1-1.** Sea $p=F$. Evalúe $\neg p$.
+**Ítem 4**
+Sean $r$: «el pedido se envía», $p$: «el pago fue aprobado» y $q$: «el pedido está en bodega». Traduzca:
 
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>
-Ver respuesta final
-</summary>
-
-$V$
-
-</details>
-
-**S1-2.** Sean $p=F$, $q=F$. Evalúe $p \land q$.
-
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
+- (a) «El pedido se envía solo si el pago fue aprobado.»
+- (b) «El pedido se envía si tanto el pago fue aprobado como el pedido está en bodega.»
+- (c) «El pedido se envía si y solo si el pago fue aprobado.»
+- (d) «Como el pago fue rechazado, el pedido se canceló.» Diga si es simple o compuesta, tradúzcala con $x$: «el pago fue rechazado» y $c$: «el pedido se canceló», y halle su valor si las dos partes son falsas. ¿Qué valor daría $x \to c$?
 
 <details markdown="1">
-<summary>Ver respuesta final
-</summary>
-
-$F$
-
-</details>
-
-**S1-3.** Sean $p=F$, $q=V$. Evalúe $p \lor q$.
-
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-
 <summary>Ver respuesta final</summary>
 
-$V$
+(a) $r \to p$: «solo si» presenta el consecuente, lo necesario para enviar. (b) $(p \land q) \to r$. (c) $r \leftrightarrow p$. (d) Compuesta: $x \land c$, porque «como» afirma las dos partes. Con $x = F$ y $c = F$, $x \land c = F$; en cambio, $x \to c = F \to F = V$. Las dos traducciones dan valores distintos, y la correcta es la conjunción. *Si falló (a): lección 1.1, Parte III, el Error común de leer el condicional al revés. Si falló (b): lección 1.1, Parte III, el ejemplo de «si» frente a «si y solo si». Si falló (c): lección 1.1, Parte III, la definición de bicondicional. Si falló (d): lección 1.1, Parte III, el Error común de traducir «como» por $\to$.*
 
 </details>
 
-**S1-4.** Sean $p=V$, $q=V$. Evalúe $p \oplus q$.
+**Ítem 5**
+La tienda tiene esta regla: «Se aplica un descuento si el cliente es frecuente y el pedido supera el mínimo». Sean $c$: «el cliente es frecuente», $m$: «el pedido supera el mínimo» y $d$: «se aplica un descuento».
 
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
+- (a) Formalice la regla.
+- (b) La regla se cumple; el cliente es frecuente y su pedido no supera el mínimo. ¿Se aplicó el descuento?
+- (c) La regla se cumple; el cliente es frecuente y su pedido supera el mínimo. ¿Se aplicó el descuento?
+- (d) Si la regla dijera «si y solo si», ¿qué respondería en (b)?
 
 <details markdown="1">
-
 <summary>Ver respuesta final</summary>
 
-$F$
+(a) $(c \land m) \to d$. (b) *No se puede saber.* La condición vale $V \land F = F$, y $F \to d$ es verdadera con $d = V$ y con $d = F$. (c) Sí: la condición vale $V \land V = V$, y $V \to d$ solo es verdadera con $d = V$. (d) No se aplicó: $d \leftrightarrow F$ solo se cumple con $d = F$. *Si falló (b): lección 1.1, Parte III, el ejemplo de «si» frente a «si y solo si», y la Duda frecuente del antecedente falso. Si falló (c) o (d): lección 1.1, Parte III, la definición de condicional y bicondicional.*
 
 </details>
 
-**S1-5.** Sean $p=F$, $q=V$. Evalúe $p \rightarrow q$.
-
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
+**Ítem 6**
+Con $p = F$, $q = V$ y $r = F$, halle el valor de (a) $p \to r$; (b) $q \to p$; (c) $p \leftrightarrow r$; (d) $q \leftrightarrow r$.
 
 <details markdown="1">
-
 <summary>Ver respuesta final</summary>
 
-$V$
+(a) $F \to F = V$: el antecedente es falso. (b) $V \to F = F$: es el único caso en que el condicional es falso. (c) $F \leftrightarrow F = V$: mismo valor. (d) $V \leftrightarrow F = F$. *Si falló alguno: lección 1.1, Parte III, las tablas de $\to$ y $\leftrightarrow$.*
 
 </details>
 
-**S1-6.** Sean $p=V$, $q=F$. Evalúe $p \leftrightarrow q$.
+**Ítem 7**
+Diga si cada afirmación es correcta según la notación del curso, y corrija las que no lo sean.
 
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
+- (a) «Como $p \land q$ es verdadera con $p = V$ y $q = V$, se escribe $p \land q \equiv V$.»
+- (b) «$p \leftrightarrow q$ es una proposición compuesta que puede ser verdadera o falsa, según los valores de $p$ y $q$.»
+- (c) «Como $p \leftrightarrow q$ es verdadera con $p = F$ y $q = F$, entonces $p \equiv q$.»
 
 <details markdown="1">
-
 <summary>Ver respuesta final</summary>
 
-$F$
+(a) Incorrecta. $\equiv$ dice que dos fórmulas tienen el mismo valor en todas las combinaciones, y con $p = F$ la conjunción es falsa. Se escribe «$p \land q$ es verdadera con esos valores» o $V \land V = V$. (b) Correcta. (c) Incorrecta. Que $p \leftrightarrow q$ sea verdadera con unos valores no dice nada de los demás: con $p = V$ y $q = F$ es falsa, así que $p$ y $q$ no tienen el mismo valor en todas las combinaciones. *Si falló alguno: lección 1.1, Parte III, la Duda frecuente sobre $\leftrightarrow$ y $\equiv$.*
 
 </details>
 
 ---
 
-## Serie 2 — Aplicación combinada
+## Tercera parte — Jerarquía, evaluación y deducción
 
-*Traducción y evaluación de expresiones compuestas respetando jerarquía.*
+*Objetivo: agrupar y evaluar con la convención del curso, deducir lo determinado y lo indeterminado, y juzgar justificaciones (lección 1.1, Partes I a IV).*
 
-**S2-1 (Traducción).** "El estudiante repite el curso si reprueba el examen final o no entrega el trabajo." Defina variables y formalice.
-
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
+**Ítem 8**
+Ponga todos los paréntesis que dicta la jerarquía del curso en $p \lor q \oplus r \to s \to t$, y halle su valor con $p = V$, $q = V$, $r = V$, $s = V$ y $t = F$.
 
 <details markdown="1">
-
 <summary>Ver respuesta final</summary>
 
-$f$: reprueba el examen final. $e$: entrega el trabajo. $r$: repite el curso. Expresión: $(f \lor \neg e) \rightarrow r$
+$((p \lor q) \oplus r) \to (s \to t)$. Primero $\lor$, luego $\oplus$, y los dos $\to$ se agrupan de derecha a izquierda. Valor: $(V \lor V) \oplus V = V \oplus V = F$, y $s \to t = V \to F = F$; el total es $F \to F = V$. Dos errores dan F: agrupar los $\to$ de izquierda a derecha, $(F \to V) \to F = V \to F = F$, y poner $\oplus$ antes que $\lor$, como hace Python, $(V \lor (V \oplus V)) \to F = V \to F = F$. *Si falló: lección 1.1, Parte IV, la tabla de prioridad y el Error común de agrupar el condicional de izquierda a derecha.*
 
 </details>
 
-**S2-2 (Traducción).** "No es cierto que el usuario esté autenticado y la sesión haya expirado." Defina variables y formalice.
+**Ítem 9**
+Se sabe que $\neg p \lor q$ es falsa y que $r \to p$ es verdadera.
 
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
+- (a) Halle $p$, $q$ y $r$; si alguno queda indeterminado, dé dos testigos.
+- (b) ¿Qué valor tiene $q \to r$?
+- (c) ¿Qué valor tiene $r \lor q$?
+- (d) ¿Qué valor tiene $r \land q$?
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-$a$: el usuario está autenticado. $s$: la sesión ha expirado. Expresión: $\neg(a \land s)$
+(a) $\neg p \lor q = F$ obliga a $\neg p = F$ y $q = F$: $p = V$ y $q = F$. Entonces $r \to p = r \to V$, que es verdadera con $r = V$ y con $r = F$: $r$ *queda indeterminado*. Testigos: $(p, q, r) = (V, F, V)$ y $(V, F, F)$ cumplen los dos datos. (b) $q \to r = F \to r = V$, con cualquier $r$: está determinado aunque $r$ no lo esté. (c) $r \lor q = r \lor F$, que vale lo mismo que $r$: *no se puede saber*. (d) $r \land q = r \land F = F$, con cualquier $r$. *Si falló (a) o (c): lección 1.1, Parte IV, el Error común de deducir de más. Si falló (b) o (d): lección 1.1, Parte IV, el ejemplo de deducir con un valor indeterminado.*
 
 </details>
 
-**S2-3 (Evaluación).** Sean $p=V$, $q=V$, $r=F$. Evalúe $p \land q \rightarrow \neg r$.
+**Ítem 10**
+Cuatro compañeros justificaron así. ¿Cuáles justificaciones son válidas?
 
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-
-<summary>Ver respuesta final</summary>
-
-$V$
-
-</details>
-
-**S2-4 (Evaluación).** Sean $p=F$, $q=V$, $r=V$. Evalúe $\neg p \lor q \land r$.
-
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
+- (a) «$p \to q$ es verdadera; por lo tanto, $p$ es verdadera.»
+- (b) «$p \land q$ es falsa y $p$ es verdadera; por lo tanto, $q$ es falsa.»
+- (c) «En la plataforma cada pedido tiene una de tres prioridades: alta, media o baja. Por eso, "el pedido tiene prioridad baja" es la negación de "el pedido tiene prioridad alta".»
+- (d) «Una IA agrupó $p \lor q \oplus r$ como $p \lor (q \oplus r)$, porque en Python `^` va antes que `or`. Por eso, en el curso también se agrupa así.»
 
 <details markdown="1">
-
 <summary>Ver respuesta final</summary>
 
-$V$
-
-</details>
-
-**S2-5 (Evaluación).** Sean $A=F$, $B=V$, $C=F$. Evalúe $A \rightarrow B \leftrightarrow C$.
-
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-
-<summary>Ver respuesta final</summary>
-
-$F$
+Solo **(b)** es válida. (a) Falla con $p = F$: $F \to q$ es verdadera con $q = V$ y con $q = F$, así que de tres combinaciones que hacen verdadera a $p \to q$, dos tienen $p = F$. (b) Si $q$ fuera verdadera, $p \land q = V \land V = V$, contra el dato. (c) Falla con un pedido de prioridad media: «baja» y «alta» son falsas las dos, y la negación de una proposición falsa tiene que ser verdadera. La negación es «el pedido no tiene prioridad alta». (d) Lo que dice de Python es cierto, pero no basta: el curso pone $\lor$ antes que $\oplus$, y $p \lor q \oplus r$ es $(p \lor q) \oplus r$. Las dos agrupaciones son fórmulas distintas: difieren con $(p, q, r) = (V, F, V)$ y con $(V, V, V)$. *Si falló (a): lección 1.1, Parte III. Si falló (b): lección 1.1, Parte II. Si falló (c): lección 1.1, Parte II, el Error común de negar con un contrario. Si falló (d): lección 1.1, Parte IV, la tabla de prioridad y la oración sobre Python del párrafo que la sigue.*
 
 </details>
 
 ---
 
-## Serie 3 — Entrenamiento cruzado (con Lógica y Representación I)
+## Autodiagnóstico
 
-*Cada ítem cruza la fórmula lógica con su equivalente en Python — ver Anexo A del prompt de notas.*
+| Objetivo | Ítems | ¿Falló con confianza alta? |
+|:---|:---|:---|
+| Decidir si un enunciado es proposición, simple o compuesta | 1, 4(d) | Vuelva a la Parte I antes de seguir, y a la III para «como» |
+| Traducir con diccionario, conector principal y paréntesis | 2, 3(d), 4 | Vuelva a las Partes I, II y III |
+| Evaluar con los axiomas, la jerarquía y la asociatividad | 3(a) a 3(c), 6, 7, 8 | Vuelva a las Partes II, III y IV |
+| Deducir valores y juzgar justificaciones | 5, 9, 10 | Vuelva a las Partes II, III y IV y al Error común de deducir de más |
 
-**S3-1.** "El acceso se otorga si el usuario tiene una clave activa y no está bloqueado." (a) Formalice. (b) Escríbala como expresión booleana de Python.
-
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-
-<summary>Ver respuesta final</summary>
-
-(a) $a$: tiene clave activa. $b$: está bloqueado. $a \land \neg b$. (b) <code>a and not b</code>
-
-</details>
-
-**S3-2.** Sean $p=V$, $q=F$, $r=V$. Evalúe $p \lor (q \land r)$. Luego indique qué devuelve en Python `p or (q and r)` con `p=True, q=False, r=True`.
-
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-
-<summary>Ver respuesta final</summary>
-
-$V$ en lógica; <code>True</code> en Python. Ambos coinciden.
-
-</details>
-
-**S3-3.** La expresión $\neg(p \land q)$, evaluada con $p=V$, $q=F$: (a) ¿cuál es su valor? (b) Escríbala en Python y evalúela con `p=True, q=False`.
-
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-
-<summary>
-
-Ver respuesta final</summary>(a) $V$. (b) <code>not (p and q)</code> → <code>True</code>.
-
-</details>
+Si falló dos o más ítems de un mismo objetivo, repase la parte indicada antes de seguir. Si falló un ítem con confianza alta, repáselo aunque sea el único: es un error que usted no ve.
 
 ---
 
-## Reto Final
-
-*Continúa el caso Discovery One — un nuevo reporte, distinto al de la Fase 1 ya resuelta en `README.md`.*
-
-Mientras se prepara el análisis exhaustivo de la próxima sesión (Tablas de Verdad), Poole encuentra en el registro de HAL una entrada nueva: *"Advertencia: $S \land \neg M \rightarrow R$ se evalúa como verdadera este ciclo."*
-
-Los datos del ciclo actual son: el sensor de temperatura sí reporta un valor anómalo ($S=V$), el mantenimiento preventivo **no** se realizó en las últimas 48 horas ($M=F$), y la anomalía **no** persiste tras el reinicio del sensor ($R=F$).
-
-**RF-1.** Evalúe $S \land \neg M \rightarrow R$ con estos datos. ¿La afirmación de HAL (que la expresión es verdadera) es correcta?
-
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-
-<summary>Ver respuesta final</summary>
-
-La expresión evalúa a $F$. La afirmación de HAL es <b>incorrecta</b> — es una segunda discrepancia, del mismo tipo que la del caso AE-35.
-
-</details>
-
-**RF-2.** Usando la regla de oro del condicional, explique en una línea por qué el patrón de este caso es análogo al del AE-35.
-
-> ✍️ *Su respuesta:* _______________________  🎯 *Confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-
-<summary>Ver respuesta final</summary>
-
-En ambos casos HAL afirma que una expresión condicional es verdadera cuando, evaluada con los datos reales, el antecedente resulta verdadero y el consecuente falso — la única combinación que hace falso un condicional.
-
-</details>
-
----
-
-## Cierre — Autodiagnóstico
-
-Marque su desempeño por serie:
-
-| Serie | Sin dificultad | Con dudas | No logré resolver |
-|---|:---:|:---:|:---:|
-| Calentamiento | ☐ | ☐ | ☐ |
-| Serie 1 | ☐ | ☐ | ☐ |
-| Serie 2 | ☐ | ☐ | ☐ |
-| Serie 3 | ☐ | ☐ | ☐ |
-| Reto Final | ☐ | ☐ | ☐ |
-
-**Contraste confianza vs. acierto**: revise sus niveles de confianza declarados en cada ítem contra si acertó o no al revelar la respuesta. Si marcó **Alto** en un ítem que falló, o **Bajo** en uno que acertó, esa es la señal más útil de todo este documento — indica un punto donde su percepción de dominio no coincide con su desempeño real, y merece repaso antes que cualquier ítem que ya sabía que le costaba.
-
----
-
-## Hoja de fórmulas y conceptos clave
-
-| Operador | Símbolo | Regla de oro |
-|---|:---:|---|
-| Negación | $\neg p$ | Invierte el valor. |
-| Conjunción | $p\land q$ | Basta una falsedad para que todo sea $F$. |
-| Disyunción | $p\lor q$ | Basta una verdad para que todo sea $V$. |
-| Disyunción exclusiva | $p\oplus q$ | Valores diferentes dan $V$. |
-| Condicional | $p\rightarrow q$ | Solo es $F$ cuando $V\rightarrow F$. |
-| Bicondicional | $p\leftrightarrow q$ | $V$ cuando ambos coinciden. |
-
-**Jerarquía** (mayor a menor prioridad): $\neg \;>\; \land \;>\; \lor \;>\; \oplus \;>\; \rightarrow \;>\; \leftrightarrow$
-($\land, \lor, \oplus$ asocian a la izquierda; $\rightarrow, \leftrightarrow$ asocian a la derecha)
-
-**Proceso de traducción, 3 pasos**: identificar conectores → definir variables → ensamblar fórmula.
-
-**Correspondencia con Python** (Lógica y Representación I):
-
-| Lógica | Python |
-|:---:|:---:|
-| $\land$ | `and` |
-| $\lor$ | `or` |
-| $\neg$ | `not` |
-| $p \rightarrow q$ | `if (not p) or q:` |
-
----
-
-## Solucionario
-
-<details markdown="1">
-<summary><b>Presione aquí para ver todas las respuestas finales, por serie</b></summary>
-
-**Calentamiento**: C1: (a) No proposición; (b) Proposición, $V$. C2: Compuesta. C3: $\neg, \land, \oplus$. C4: No — enunciado abierto.
-
-**Serie 1**: S1-1: $V$. S1-2: $F$. S1-3: $V$. S1-4: $F$. S1-5: $V$. S1-6: $F$.
-
-**Serie 2**: S2-1: $(f \lor \neg e) \rightarrow r$. S2-2: $\neg(a \land s)$. S2-3: $V$. S2-4: $V$. S2-5: $F$.
-
-**Serie 3**: S3-1: $a \land \neg b$ / `a and not b`. S3-2: $V$ / `True`. S3-3: $V$ / `True`.
-
-**Reto Final**: RF-1: $F$, HAL está equivocado. RF-2: mismo patrón que AE-35 — antecedente verdadero, consecuente falso.
-
-</details>
+*Declaración de uso de IA: esta autoevaluación se elaboró con asistencia de modelos de IA (Claude y Gemini), con revisión humana del profesor. Las claves se verificaron con scripts de Python.*

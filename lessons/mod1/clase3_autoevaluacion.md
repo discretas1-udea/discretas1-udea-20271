@@ -282,7 +282,7 @@ Traducción: $\neg(p\land g)$ ($p$: pedido completo; $g$: ha sido pagado). Por M
 
 ## Serie 3 — Entrenamiento cruzado
 
-> Esta serie mezcla el contenido de esta clase con dos sesiones anteriores: **Clase 1** (*Proposición, Lenguaje Formal, Axiomas de Verdad y Jerarquía de Operadores*) y **Clase 2** (*Tablas de Verdad*).
+> Esta serie mezcla el contenido de esta clase con dos lecciones anteriores: **Lección 1.1** ([1.1 Proposiciones, lenguaje formal y jerarquía de operadores]({{ '/lessons/mod1/clase1/' | relative_url }})) y **Clase 2** (*Tablas de Verdad*).
 {: .note }
 
 **Ítem S3.1** *(Clase 2 + Clase 3)*
@@ -301,7 +301,7 @@ Son equivalentes ($\neg(p\rightarrow q)\equiv p\land\neg q$). La columna del bic
 
 </details>
 
-**Ítem S3.2** *(Clase 1 + Clase 3)*
+**Ítem S3.2** *(Lección 1.1 + Clase 3)*
 Si $(A\land B)\rightarrow\neg C$ es falsa, determine los valores de $A$, $B$ y $C$. Luego clasifique si $A\land B$ es condición necesaria o suficiente para $\neg C$ en esta regla.
 
 > ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
@@ -317,8 +317,8 @@ Para que $(A\land B)\rightarrow\neg C$ sea falsa, se necesita $A\land B=V$ y $\n
 
 </details>
 
-**Ítem S3.3** *(Clase 1 + Clase 3)*
-Aplique la "regla de oro" del condicional (Clase 1) para determinar si "Si $2+2=5$, entonces hoy es lunes" es verdadera o falsa. Luego escriba su contrarrecíproco y verifique que tiene el mismo valor de verdad.
+**Ítem S3.3** *(Lección 1.1 + Clase 3)*
+Aplique el axioma de verdad del condicional (Lección 1.1, Parte III) para determinar si "Si $2+2=5$, entonces hoy es lunes" es verdadera o falsa. Luego escriba su contrarrecíproco y verifique que tiene el mismo valor de verdad.
 
 > ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
 >
@@ -409,7 +409,7 @@ Antes de continuar con la próxima clase, complete esta tabla contando cuántos 
 
 ## Hoja de fórmulas y conceptos clave
 
-*(Reutiliza y complementa la Ficha de bolsillo de `clase3.md`; se agregan las referencias de Clase 1 y Clase 2 usadas en la Serie 3.)*
+*(Reutiliza y complementa la Ficha de bolsillo de `clase3.md`; se agregan las referencias de la Lección 1.1 y de la Clase 2 usadas en la Serie 3.)*
 
 **Equivalencia**: $p\equiv q$ si $p\leftrightarrow q$ es tautología. Herramienta clave: $p\rightarrow q\equiv\neg p\lor q$.
 
@@ -421,7 +421,7 @@ Antes de continuar con la próxima clase, complete esta tabla contando cuántos 
 
 **Receta "a menos que"**: lo que sigue a "a menos que" → consecuente. El resto de la oración, negado → antecedente.
 
-**— De Clase 1 —** Regla de oro del condicional: $p\to q$ solo es falso cuando $p=V$ y $q=F$. Jerarquía (mayor a menor prioridad): $\neg > \land > \lor > \oplus > \rightarrow > \leftrightarrow$ ($\land,\lor,\oplus$ asocian a la izquierda; $\rightarrow,\leftrightarrow$ a la derecha).
+**— De la Lección 1.1 —** Axioma de verdad del condicional: $p\to q$ solo es falso cuando $p=V$ y $q=F$. Jerarquía (mayor a menor prioridad): $\neg > \land > \lor > \oplus > \rightarrow > \leftrightarrow$ ($\land,\lor,\oplus$ asocian a la izquierda; $\rightarrow,\leftrightarrow$ a la derecha).
 
 **— De Clase 2 —** Protocolo de 6 pasos: variables → filas ($2^n$) → columnas → columnas auxiliares → evaluar → validar. Clasificación: columna final toda $V$ → tautología; toda $F$ → contradicción; mezcla → contingencia.
 

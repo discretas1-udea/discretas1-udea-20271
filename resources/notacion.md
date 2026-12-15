@@ -26,9 +26,9 @@ Esta página reúne los símbolos del curso: qué significa cada uno, en qué le
 
 | Significado | Dónde se define | Notación |
 |:---|:---|:---|
-| Proposiciones en la teoría; al traducir un texto se usan letras propias, con su diccionario | [Fundamentos de Lógica Proposicional]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte I, «Lenguaje formal y proceso de traducción» | $p, q, r, s$ |
-| Negación, conjunción y disyunción | [Fundamentos de Lógica Proposicional]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte II, «Los seis operadores lógicos» | $\neg p,\ p \land q,\ p \lor q$ |
-| Disyunción exclusiva, condicional y bicondicional | [Fundamentos de Lógica Proposicional]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte II, «Los seis operadores lógicos» | $p \oplus q,\ p \rightarrow q,\ p \leftrightarrow q$ |
+| Proposiciones en la teoría; al traducir un texto se usan letras propias, con su diccionario | [1.1 Proposiciones, lenguaje formal y jerarquía de operadores]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte I, «El lenguaje formal» | $p, q, r, s$ |
+| Negación, conjunción y disyunción | [1.1 Proposiciones, lenguaje formal y jerarquía de operadores]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte II | $\neg p,\ p \land q,\ p \lor q$ |
+| Disyunción exclusiva, condicional y bicondicional | [1.1 Proposiciones, lenguaje formal y jerarquía de operadores]({{ '/lessons/mod1/clase1/' | relative_url }}), Partes II (la exclusiva) y III | $p \oplus q,\ p \rightarrow q,\ p \leftrightarrow q$ |
 | Equivalencia lógica: las dos fórmulas tienen el mismo valor de verdad en todas las asignaciones | [Equivalencias y Álgebra de Proposiciones]({{ '/lessons/mod1/clase3/' | relative_url }}), Parte I | $P \equiv Q$ |
 | «Por lo tanto»: la conclusión de un argumento | [Validez e inferencia (tablas vs reglas)]({{ '/lessons/mod1/clase5/' | relative_url }}), Parte I | $\therefore$ |
 

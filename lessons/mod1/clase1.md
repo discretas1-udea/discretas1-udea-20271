@@ -1,48 +1,53 @@
 ---
 layout: default
-title: Clase 01 - Fundamentos de Lógica Proposicional
+title: 1.1 Proposiciones, lenguaje formal y jerarquía de operadores
 parent: Lógica Proposicional
 nav_order: 1
+math: mathjax
 has_children: true
 ---
 
 ![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
 
-# 🛰️ El Incidente del Discovery One
+# 1.1 Proposiciones, lenguaje formal y jerarquía de operadores
 {: .no_toc }
-### Proposición, Lenguaje Formal, Axiomas de Verdad y Jerarquía de Operadores
+### Proposición, traducción al lenguaje formal, axiomas de verdad de los seis operadores, jerarquía y deducción
 {: .no_toc }
 
-*Notas de clase — Matemáticas Discretas 1 · Módulo 1: Lógica Proposicional*
+*Matemáticas Discretas 1 · Módulo 1: Lógica Proposicional*
 *Universidad de Antioquia · Ingeniería de Sistemas*
 
 ---
 
-## Contexto de apoyo
+## El caso — una regla, dos lecturas
 
-A lo largo de este documento se emplea, como hilo narrativo de aplicación, un caso inspirado en la película **2001: Una Odisea del Espacio** (Stanley Kubrick, 1968). No es necesario haber visto la película para seguir las notas; a continuación se ofrece el contexto mínimo necesario.
+Ana, Beto, Carla y Diego mantienen el sistema de pedidos de la plataforma. Un cliente les envía esta regla:
 
-> **Para ampliar**: [2001: A Space Odyssey — Wikipedia](https://es.wikipedia.org/wiki/2001:_A_Space_Odyssey_(pel%C3%ADcula)) · [HAL 9000 — Wikipedia](https://es.wikipedia.org/wiki/HAL_9000)
->
-> **Video corto (2-3 min)**: [Tráiler oficial](https://www.youtube.com/watch?v=UgGCScAV7qU)
-{: .note }
+*«Un usuario puede aprobar un pedido si es administrador o supervisor y el pedido no supera el tope.»*
 
-**Dossier de la misión**:
+Beto y Carla la programan por separado. Diego la prueba con un usuario que es administrador, no es supervisor y tiene un pedido que supera el tope: el código de Beto le permite aprobarlo y el de Carla no. El equipo tiene dos preguntas:
 
-| | |
-|---|---|
-| **Nave** | *Discovery One* |
-| **Destino** | Júpiter |
-| **Tripulación despierta** | David Bowman y Frank Poole (los demás tripulantes viajan hibernados) |
-| **Sistema de a bordo** | **HAL 9000**, una computadora con capacidad de tomar decisiones sin consultar a los humanos, encargada de controlar los sistemas vitales de la nave |
+1. ¿Por qué dos personas leyeron dos reglas distintas en la misma frase, y cómo se escribe la regla sin ambigüedad?
+2. Si un usuario no cumple la condición, ¿la regla le prohíbe aprobar el pedido?
 
-## El caso
+---
 
-Semanas después de partir, HAL reporta un fallo inminente en la unidad AE-35, el componente que mantiene la antena de la nave alineada con la Tierra. Bowman inspecciona la unidad físicamente y no encuentra ningún fallo. Cuando Tierra analiza el mismo problema con un HAL gemelo, tampoco encuentra ningún error — lo cual resulta extraño, dado que la serie 9000 tiene un historial operativo perfecto.
+## Antes de comenzar — lo que ya debería saber
 
-Queda entonces una pregunta abierta: **¿HAL evaluó incorrectamente una condición lógica, o el error está en otra parte?**
+| Concepto | En una frase | De dónde viene |
+|:---|:---|:---|
+| Oración | Tiene sujeto y predicado, y puede afirmar, preguntar, ordenar o exclamar | Lengua castellana, bachillerato |
+| Desigualdades entre números | «7 > 10» es falso y «−8 > −16» es verdadero | Aritmética, bachillerato |
+| Variable | Una letra que representa un valor que puede cambiar | Álgebra, bachillerato |
 
-Este documento presenta, en primer lugar, las herramientas teóricas necesarias para empezar a responder ese tipo de preguntas de forma rigurosa: qué es una proposición, cómo se traduce el lenguaje natural a fórmulas, qué establecen los axiomas de verdad de cada operador, y cómo se resuelve una expresión con varios operadores mediante la jerarquía. Tras cada bloque teórico se incluyen ejercicios resueltos de práctica general y, de manera independiente, un **Expediente** que retoma el caso del Discovery One y aplica lo aprendido para avanzar en su resolución.
+**Al terminar esta lección, usted podrá:**
+
+- **Decidir** si un enunciado es una proposición, y si es simple o compuesta, y justificarlo con la definición.
+- **Traducir** un enunciado del español al lenguaje formal, con su diccionario de variables, su conector principal y sus paréntesis.
+- **Evaluar** una fórmula de los seis operadores con valores dados, agrupando según la jerarquía y la asociatividad del curso.
+- **Deducir** los valores que fija una información dada, separar lo determinado de lo indeterminado y **juzgar** una justificación con un caso que la refute.
+
+Cada ejemplo resuelto y cada ejercicio propuesto dice entre paréntesis qué pide: un cálculo, una justificación o un modelado.
 
 ## Tabla de Contenidos
 {: .no_toc .text-delta }
@@ -52,764 +57,431 @@ Este documento presenta, en primer lugar, las herramientas teóricas necesarias 
 
 ---
 
-# Parte I — Proposición y Lenguaje Formal
+# Parte I — Proposiciones y lenguaje formal
 
-## 1.1 Del lenguaje natural a la proposición
+Diego encontró dos programas distintos para una sola frase: el español permite leer la misma oración de varias maneras. Para razonar sin ambigüedad hacen falta dos cosas: enunciados que tengan un solo valor, verdadero o falso, y un lenguaje en el que cada fórmula se lea de una sola manera.
 
-Los seres humanos nos comunicamos mediante oraciones. Como recordará del colegio, toda oración se compone de un **sujeto** y un **predicado**. Sin embargo, no todas las oraciones cumplen la misma función comunicativa:
+No todo enunciado afirma algo. Una oración puede tener cuatro intenciones:
 
-| Tipo | Intención comunicativa | Ejemplo |
-|---|---|---|
-| Declarativo | Informar o afirmar un hecho | "Pedro es el esposo de Vilma." |
-| Interrogativo | Preguntar o solicitar información | "¿Dino es el perro de los Mármol?" |
-| Imperativo | Ordenar o solicitar una acción | "¡Estudia para el examen!" |
-| Exclamativo | Expresar emoción o sorpresa | "¡Qué día tan caluroso!" |
+| Tipo | Para qué sirve | Ejemplo |
+|:---|:---|:---|
+| Declarativo | Afirmar algo | «El 7 es un número primo.» |
+| Interrogativo | Preguntar | «¿Llegó el paquete?» |
+| Imperativo | Ordenar o pedir | «Cierre la puerta.» |
+| Exclamativo | Expresar una emoción | «¡Qué día tan largo!» |
 
-En este curso, y en lógica en general, solo nos interesan los enunciados **declarativos**: son los únicos a los que se les puede asignar, sin ambigüedad, un valor de verdad.
+Solo un enunciado declarativo puede ser verdadero o falso.
 
-> **Definición: Proposición**
+> **Proposición.** Una **proposición** es un enunciado declarativo que es verdadero o falso, pero no ambos. Su **valor de verdad** es V si es verdadera y F si es falsa.
 >
-> Una **proposición** es todo enunciado declarativo al cual se le puede asignar, sin ambigüedad, un único valor de verdad.
->
-> **Axioma de Bivalencia**: un enunciado puede ser **Verdadero ($V$)** o **Falso ($F$)**, pero nunca ambos a la vez ni ninguno de los dos.
-{: .tip }
+> Una **proposición simple** no se puede separar en proposiciones más pequeñas. Una **proposición compuesta** se forma a partir de una o más proposiciones con palabras como «no», «y», «o», «si…, entonces…» o «si y solo si». Basta un «no»: «El 9 no es primo» ya es compuesta, porque se forma con la proposición «El 9 es primo».
+{: .important }
 
-**Ejemplo**: *"El número 7 es primo"* es una proposición (declarativa, con valor de verdad definido: $V$). *"¿Ya estudiaste para el parcial?"* no lo es (interrogativa, no afirma nada).
+**Ejemplo resuelto (justificación) — simple, compuesta o ninguna.** Clasifique cada enunciado y justifique.
 
-## 1.2 Lenguaje formal y proceso de traducción
+- «Jacob y Esaú son hijos de Isaac.» **Compuesta.** Afirma dos cosas: «Jacob es hijo de Isaac» y «Esaú es hijo de Isaac». La «y» se puede repartir: el predicado vale para cada sujeto por separado.
+- «Jacob y Esaú son hermanos.» **Simple.** Afirma una relación entre los dos. Repartirla da «Jacob es hermano» y «Esaú es hermano», que no dicen lo mismo: ¿hermano de quién? La «y» une los sujetos de una sola relación, no dos proposiciones.
+- «El guasón no es un superhéroe.» **Compuesta.** Se forma con la proposición «El guasón es un superhéroe» y el «no».
+- «¿Quién es el hermano mayor?» **No es proposición.** Es una pregunta: no afirma nada.
 
-El lenguaje natural es flexible pero ambiguo: una misma idea puede expresarse de muchas formas, y una misma frase puede interpretarse de varias maneras según el contexto. Para eliminar esa ambigüedad, la lógica traduce cada proposición a un **lenguaje formal**, construido con un conjunto pequeño de símbolos de significado fijo:
+**Qué conviene observar.** Repartir el predicado es una guía de lectura, no una definición. Con «Ana y Beto cargaron la caja» no basta: puede ser que cada uno cargó la caja o que la cargaron entre los dos, y solo el contexto lo dice.
 
-| Elemento | Símbolo | Función |
-|---|:---:|---|
-| Variables | $p, q, r, \ldots$ | Representan proposiciones simples |
-| Operadores | $\neg, \land, \lor, \oplus, \rightarrow, \leftrightarrow$ | Combinan variables en proposiciones compuestas |
-| Signos de agrupación | $(), []$ | Determinan la jerarquía y el orden de evaluación |
+> **Error común — contar las «y» en lugar de las proposiciones.** Decir que «Jacob y Esaú son hermanos» es compuesta porque lleva «y» confunde la palabra con lo que afirma. Y decir que «Jacob y Esaú son hijos de Isaac» es simple porque habla «de un solo hecho» pierde que se puede afirmar de cada uno por separado. Pregunte qué afirma la frase de cada sujeto.
+{: .warning }
 
-El proceso de traducir una oración del lenguaje natural a esta notación se resume en tres pasos:
-
-```mermaid
-graph LR
-    A[Texto Natural] --> B{1. Identificar Conectores}
-    B --> C{2. Definir Variables}
-    C --> D{3. Ensamblar Fórmula}
-    D --> E[Lenguaje Formal]
-```
-
-1. **Identificar conectores**: subraye las palabras que indican relación lógica ("no", "y", "o", "si… entonces…", "si y solo si"…) y determine cuál es el conector principal.
-2. **Definir variables**: separe la oración en proposiciones atómicas (sin conectores internos) y asígneles una letra.
-3. **Ensamblar la fórmula**: sustituya cada proposición atómica por su variable y cada conector por su símbolo, verificando que los paréntesis reflejen la agrupación correcta.
-
-**Ejemplo 1**: *"El estudiante aprueba el curso si entrega el proyecto final y asiste al menos al 80% de las clases."*
-
-- Conector principal: "si… entonces…" ($\rightarrow$), con un "y" ($\land$) dentro del antecedente.
-- $p$: Entrega el proyecto final. $\;\; q$: Asiste al menos al 80% de las clases. $\;\; r$: Aprueba el curso.
-- **Expresión**: $(p \land q) \rightarrow r$
-
-**Ejemplo 2**: *"No es cierto que el servidor esté apagado y el respaldo esté activo."*
-
-- Conector principal: "no es cierto que" ($\neg$), aplicado a toda una conjunción.
-- $p$: El servidor está apagado. $\;\; q$: El respaldo está activo.
-- **Expresión**: $\neg(p \land q)$
-
-**Ejemplo 3**: *"Puedes matricular la materia si y solo si cumples los prerrequisitos."*
-
-- Conector principal: "si y solo si" ($\leftrightarrow$).
-- $p$: Puedes matricular la materia. $\;\; q$: Cumples los prerrequisitos.
-- **Expresión**: $p \leftrightarrow q$
-
-> **Conexión con Lógica y Representación I**: este proceso de traducción no es solo un ejercicio académico. Como futuro ingeniero, la habilidad que realmente se está entrenando aquí es la de **leer y comprender con precisión un requisito escrito en lenguaje natural** — un correo de un cliente, una historia de usuario, una especificación funcional — y convertirlo en una condición formal antes de escribir una sola línea de código. Un error de comprensión en el paso 1 (identificar mal el conector principal, pasar por alto una negación, agrupar mal con paréntesis) se traduce directamente en un `if` mal construido y en un error de lógica en el software.
->
-> Matemáticas Discretas 1 es correquisito de Lógica y Representación I, curso en el que trabajará estas mismas ideas con Python: cada vez que convierta un requisito en una condición (`if`/`elif`/`else`), estará repitiendo exactamente este proceso de tres pasos.
+> **Duda frecuente — ¿todo enunciado declarativo es una proposición?** No. «$x + 1 = 2$» no es verdadero ni falso mientras $x$ no tenga un valor: es un enunciado abierto. Y «Esta oración es falsa» tampoco: si fuera verdadera, diría la verdad y sería falsa; si fuera falsa, sería falso que es falsa y sería verdadera. No puede tener ninguno de los dos valores; es la paradoja del mentiroso.
 {: .note }
+
+**El lenguaje formal.** Para escribir una proposición sin ambigüedad se usan letras para las proposiciones simples y un símbolo para cada palabra que las une.
+
+> **Variable proposicional y operador lógico.** Una **variable proposicional** es una letra ($p$, $q$, $r$, $s$…) que representa una proposición. Un **operador lógico** es un símbolo que forma una proposición compuesta a partir de una o más proposiciones. El curso usa seis:
+>
+> $$\neg \qquad \land \qquad \lor \qquad \oplus \qquad \to \qquad \leftrightarrow$$
+>
+> Los paréntesis indican qué se agrupa con qué.
+{: .important }
+
+Cada operador traduce algunas palabras del español. Su significado exacto, es decir, cuándo da V y cuándo da F, llega en las Partes II y III.
+
+| Palabras en español | Se escribe |
+|:---|:---|
+| «no», «no es cierto que» | $\neg p$ |
+| «y», «pero», «aunque» | $p \land q$ |
+| «o» | $p \lor q$ |
+| «o…, pero no ambos» | $p \oplus q$ |
+| «si $p$, entonces $q$», «$q$ si $p$», «$p$ solo si $q$» | $p \to q$ |
+| «si y solo si» | $p \leftrightarrow q$ |
+
+Una fórmula con varios operadores tiene uno que la gobierna toda: el **conector principal**, el que se aplica de último. En $\neg h \land \neg s$ es $\land$, y en $\neg (h \land s)$ es $\neg$.
+
+**Para traducir**, en tres pasos:
+
+1. Identifique las palabras que niegan o unen proposiciones y decida cuál es el conector principal.
+2. Defina una variable para cada proposición simple: es el diccionario de la traducción.
+3. Ensamble la fórmula y ponga paréntesis alrededor de cada parte compuesta que une el conector principal (una negación, como $\neg q$ o $\neg (p \land q)$, no los necesita). Si la frase admite más de una agrupación, escriba cada lectura con sus paréntesis.
+
+**Ejemplo resuelto (modelado) — «pero» y «ni… ni».**
+
+- «Juan es estudiante de matemáticas, pero no de ciencias de la computación.» Paso 1: «pero» une dos afirmaciones; es el conector principal y se escribe $\land$. Paso 2: $p$: «Juan es estudiante de matemáticas»; $q$: «Juan es estudiante de ciencias de la computación». Paso 3: $p \land \neg q$.
+- «Ni hace calor ni está soleado.» Paso 1: «ni… ni» dice «no hace calor y no está soleado». Paso 2: $h$: «hace calor»; $s$: «está soleado». Paso 3: $\neg h \land \neg s$.
+
+**Ejemplo resuelto (modelado) — la regla del caso.** Paso 2 primero, el diccionario: $a$: «el usuario es administrador»; $s$: «el usuario es supervisor»; $t$: «el pedido supera el tope». La condición dice «es administrador o supervisor y el pedido no supera el tope». Paso 1: hay un «o», una «y» y un «no», y la frase no dice cuál es el conector principal. Hay dos lecturas, y cada una se escribe con paréntesis:
+
+- si el principal es el «o», la condición es $a \lor (s \land \neg t)$: un administrador aprueba siempre, y un supervisor solo bajo el tope. Es la lectura de Beto;
+- si el principal es la «y», la condición es $(a \lor s) \land \neg t$: el tope vale para los dos roles. Es la lectura de Carla.
+
+**Qué conviene observar.** Los paréntesis obligan a decidir lo que la frase dejó abierto. La lógica no dice cuál quiso el cliente: eso se le pregunta.
+
+**Su turno.** Clasifique «El 3 y el 5 son primos» y «El 3 y el 5 son primos entre sí» (sin un divisor común mayor que 1), y traduzca la que sea compuesta con su diccionario.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+«El 3 y el 5 son primos» es **compuesta**: afirma «el 3 es primo» y «el 5 es primo». Con $p$: «el 3 es primo» y $q$: «el 5 es primo», se escribe $p \land q$. «El 3 y el 5 son primos entre sí» es **simple**: dice que el único divisor positivo común de los dos es 1, una relación entre ellos. «El 3 es primo entre sí» no tiene sentido: la «y» no se reparte.
+
+</details>
 
 ---
 
-# Parte II — Axiomas de Verdad
+# Parte II — Negación, conjunción y disyunciones
 
-## 2.1 Elementos de formalización
+Diego sabe el valor de cada proposición simple de su prueba. Para saber si la regla de Beto o la de Carla permite aprobar, hace falta saber qué valor toma una proposición compuesta a partir de los valores de sus partes. Eso lo fija, para cada operador, una regla.
 
-Una **variable proposicional** ($p, q, r, \ldots$) representa un hecho con valor de verdad definido. Los **operadores** ($\neg, \land, \lor, \oplus, \rightarrow, \leftrightarrow$) permiten combinar variables para construir proposiciones compuestas. Los **signos de agrupación** ($(), []$) determinan el orden de evaluación cuando hay varios operadores en juego.
-
-Estos elementos deben combinarse siguiendo **reglas de formación**, que determinan si una expresión está bien formada. Una variable sola ($p$) es una expresión válida; un operador binario aplicado a dos expresiones válidas ($p \land q$) también lo es. En cambio, una secuencia como $p \land \square$ (un operador sin su segundo operando) no es una expresión válida, porque no existe una forma de asignarle un valor de verdad.
-
-## 2.2 Proposiciones simples y compuestas
-
-Una proposición es **simple** (o atómica) cuando expresa un único hecho, sin conectores lógicos. Es **compuesta** (o molecular) cuando resulta de unir dos o más proposiciones simples mediante conectores.
-
-**Ejemplo**: la afirmación *"Jacob y Esaú son hijos de Isaac"* es, pese a contener la palabra "y", una proposición **simple**: describe un único hecho verificable (una relación de parentesco), no dos proposiciones distintas. En cambio, *"Como Jacob le dio un plato de lentejas a su padre, obtuvo la primogenitura"* sí es **compuesta**: contiene una estructura condicional, $L \rightarrow S$, donde $L$ = "Jacob le da el plato de lentejas a su padre" y $S$ = "Jacob obtiene la primogenitura".
-
-> **Compruebe su comprensión**
+> **Axioma de verdad.** El **axioma de verdad** de un operador dice qué valor toma la proposición compuesta para cada combinación de valores de sus partes.
 >
-> Clasifique las siguientes proposiciones como simples o compuestas:
-> 1. "El número 7 es primo."
-> 2. "Llueve y hace frío."
->
-> <details markdown="1"><summary>Ver respuesta</summary>
->
-> (1) Simple: un único hecho. (2) Compuesta: dos hechos unidos por el conector "y" (conjunción).
->
-> </details>
-{: .tip }
+> - La **negación** de $p$, $\neg p$ («no $p$»), es verdadera cuando $p$ es falsa, y falsa cuando $p$ es verdadera.
+> - La **conjunción** $p \land q$ («$p$ y $q$») es verdadera solo cuando $p$ y $q$ son verdaderas.
+> - La **disyunción** $p \lor q$ («$p$ o $q$») es falsa solo cuando $p$ y $q$ son falsas. También es verdadera cuando las dos lo son.
+> - La **disyunción exclusiva** $p \oplus q$ («$p$ o $q$, pero no ambos») es verdadera cuando exactamente una de las dos es verdadera.
+{: .important }
 
-## 2.3 Paradojas y enunciados abiertos
-
-No todo enunciado declarativo cumple el axioma de bivalencia visto en la Parte I. Considere la afirmación *"Esta oración es falsa"*. Si se denota como $Q$ y se supone $Q=V$, entonces lo que afirma es cierto, por lo que $Q$ debería ser falsa — contradicción. Si se supone $Q=F$, entonces lo que afirma es falso, por lo que $Q$ debería ser verdadera — otra contradicción. En consecuencia, $Q$ no admite un valor de verdad fijo: es una **paradoja**, no una proposición válida.
-
-Existe otro tipo de enunciado que tampoco es proposición: el **enunciado abierto**, aquel que contiene variables sin un valor fijo asignado. Por ejemplo, "$x + y = z$" no puede clasificarse como verdadera ni falsa mientras $x$, $y$ y $z$ no tengan valores concretos.
-
-> **Compruebe su comprensión**
->
-> ¿La oración "Esta afirmación no puede probarse ni refutarse" presenta el mismo problema que el ejemplo anterior? Justifique.
->
-> <details markdown="1"><summary>Ver respuesta</summary>
->
-> No. También habla de sí misma, pero suponerla verdadera no lleva, por sí sola, a una contradicción: diría que no se puede probar ni refutar, y eso no choca con que sea verdadera, porque ser verdadera y poder probarse son cosas distintas. A diferencia de la paradoja del mentiroso, no viola el axioma de bivalencia. Si de verdad se puede probar o refutar depende de las reglas de demostración con que se trabaje, un tema que va más allá de este curso.
->
-> </details>
-{: .tip }
-
-## 2.4 Los seis operadores lógicos
-
-### Negación ($\neg p$)
-{: .no_toc }
-
-Invierte el valor de verdad de una proposición.
+Las tablas muestran cada combinación. Las filas van de F a V, en el orden FF, FV, VF, VV. En computación se escribe 1 por V y 0 por F; con esa notación, las filas son 00, 01, 10 y 11: contar en binario.
 
 | $p$ | $\neg p$ |
 |:---:|:---:|
-| V | F |
 | F | V |
-
-### Conjunción ($p \land q$)
-{: .no_toc }
-
-Verdadera únicamente cuando ambas proposiciones son verdaderas.
+| V | F |
 
 | $p$ | $q$ | $p \land q$ |
 |:---:|:---:|:---:|
-| V | V | V |
-| V | F | F |
-| F | V | F |
 | F | F | F |
-
-> **Regla corta**: basta una falsedad para que toda la conjunción sea $F$.
-
-### Disyunción ($p \lor q$)
-{: .no_toc }
-
-Verdadera cuando al menos una de las proposiciones es verdadera.
-
-> En lógica, "o" es inclusivo — no el "o... o..." exclusivo que a veces implica el lenguaje cotidiano. $p \lor q$ es verdadera incluso cuando ambas proposiciones lo son.
-{: .note }
+| F | V | F |
+| V | F | F |
+| V | V | V |
 
 | $p$ | $q$ | $p \lor q$ |
 |:---:|:---:|:---:|
-| V | V | V |
-| V | F | V |
-| F | V | V |
 | F | F | F |
-
-> **Regla corta**: basta una verdad para que toda la disyunción sea $V$.
-
-### Disyunción exclusiva ($p \oplus q$)
-{: .no_toc }
-
-Verdadera cuando las dos proposiciones tienen valores diferentes.
+| F | V | V |
+| V | F | V |
+| V | V | V |
 
 | $p$ | $q$ | $p \oplus q$ |
 |:---:|:---:|:---:|
-| V | V | F |
-| V | F | V |
-| F | V | V |
 | F | F | F |
-
-> **Regla corta**: valores diferentes dan $V$.
-
-> **Compruebe su comprensión**
->
-> Sean $p=V$ y $q=F$. Evalúe $\neg p \lor q$ y $p \oplus \neg q$.
->
-> <details markdown="1"><summary>Ver respuesta</summary>
->
-> $\neg p \lor q = F \lor F = F$. $\;\; p \oplus \neg q = V \oplus V = F$.
->
-> </details>
-{: .tip }
-
-### Condicional ($p \rightarrow q$)
-{: .no_toc }
-
-Se lee "Antecedente $\rightarrow$ Consecuente". Según el contexto, también se conoce como Hipótesis $\rightarrow$ Tesis (en demostraciones) o Premisa $\rightarrow$ Conclusión (en argumentos).
-
-| $p$ | $q$ | $p \rightarrow q$ |
-|:---:|:---:|:---:|
-| V | V | V |
-| V | F | **F** |
 | F | V | V |
-| F | F | V |
+| V | F | V |
+| V | V | F |
 
-> **Regla de oro**: el condicional solo es falso cuando el antecedente es verdadero y el consecuente es falso ($V \rightarrow F = F$). En cualquier otro caso es verdadero, incluso cuando el antecedente es falso.
->
-> **Dicho en palabras**: una implicación es verdadera exactamente cuando el antecedente es falso, o el consecuente es verdadero.
-{: .important }
+La negación se aplica solo a lo que tiene inmediatamente a su derecha: $\neg p \land q$ es $(\neg p) \land q$. Para negar toda la conjunción se escribe $\neg (p \land q)$.
 
-**Ejemplo**: considere la afirmación *"Si Uribe gana las elecciones, entonces habrá paz"* ($W \rightarrow P$). En un escenario donde efectivamente gana ($W=V$) pero no hay paz ($P=F$): $W \rightarrow P = V \rightarrow F = F$, la implicación resulta falsa, porque se prometió algo que no se cumplió. En un escenario donde no gana ($W=F$) y tampoco hay paz ($P=F$): $W \rightarrow P = F \rightarrow F = V$, la implicación es verdadera, porque nunca se activó la condición que la haría exigible.
+**Ejemplo resuelto (cálculo) — conjunciones con valores conocidos.** Sean $P$: «Zidane jugó en el Real Madrid» (V), $Q$: «Zidane es francés» (V) y $R$: «Zidane es colombiano» (F).
 
-> **Errores conceptuales frecuentes con el condicional**
->
-> **1. Confundir el condicional con una relación de causa y efecto.** Considere $p$ = "Llueve" y $q$ = "La calle está mojada", con $p \rightarrow q$. Esto no significa que la lluvia sea la *causa* de que la calle esté mojada — solo describe una relación entre valores de verdad. La calle podría estar mojada por otra razón (un carro tanque de agua, por ejemplo) y la proposición $p \rightarrow q$ seguiría siendo verdadera si, cada vez que llueve, la calle también está mojada. El condicional no explica *por qué* ocurre algo; solo compara si dos hechos son consistentes entre sí.
->
-> **2. Confundir $p \rightarrow q$ con su recíproco $q \rightarrow p$.** Estas dos expresiones **no** son equivalentes. Con el ejemplo anterior: $p \rightarrow q$ ("Si llueve, la calle está mojada") puede ser verdadera, mientras que $q \rightarrow p$ ("Si la calle está mojada, entonces llovió") puede ser falsa al mismo tiempo — la calle pudo mojarse por otra causa. Antes de dar por hecho que una implicación funciona "en ambos sentidos", verifique con una tabla de verdad si realmente es así; en general, no lo es.
+- $P \land Q$: $V \land V = V$.
+- $P \land R$: $V \land F = F$. Basta una parte falsa.
+- $P \land \neg R$: primero $\neg R = V$; luego $V \land V = V$.
+
+**Ejemplo resuelto (justificación) — «o» frente a «o…, pero no ambos».** Sean $e$: «Anselmo estudia» y $t$: «Anselmo trabaja». «Anselmo estudia o trabaja» se traduce $e \lor t$. «Me gusta el pan o la torta, pero no ambos» se traduce $P \oplus T$, con $P$: «me gusta el pan» y $T$: «me gusta la torta». Las dos fórmulas difieren en un solo caso: cuando las dos partes son verdaderas. Si Anselmo estudia y trabaja, $e \lor t = V \lor V = V$: la frase es verdadera. Si me gustan los dos, $P \oplus T = V \oplus V = F$: la frase es falsa, porque dijo «pero no ambos». Ese caso es el testigo de que no son el mismo operador.
+
+**Ejemplo resuelto (modelado) — las dos lecturas con los datos de Diego.** El usuario es administrador ($a = V$), no es supervisor ($s = F$) y el pedido supera el tope ($t = V$), así que $\neg t = F$.
+
+- Lectura de Beto: $a \lor (s \land \neg t) = V \lor (F \land F) = V \lor F = V$. Puede aprobar.
+- Lectura de Carla: $(a \lor s) \land \neg t = (V \lor F) \land F = V \land F = F$. No puede.
+
+Las dos lecturas son dos fórmulas distintas, y con estos datos dan valores distintos. Es lo que vio Diego.
+
+**Su turno.** Sean $h$: «hace calor» (V) y $s$: «el día está soleado» (F). Halle el valor de $\neg h \land s$ y de $\neg h \land \neg s$.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+Primero las negaciones: $\neg h = F$ y $\neg s = V$. Luego $\neg h \land s = F \land F = F$ y $\neg h \land \neg s = F \land V = F$. Las dos son falsas, porque en las dos la primera parte, $\neg h$, es falsa.
+
+</details>
+
+> **Error común — negar con un contrario.** Con $B$: «Batman es un villano» (F), su negación no es «Batman es un héroe», sino «Batman no es un villano». Un personaje que no es héroe ni villano lo muestra: para él, «es un villano» y «es un héroe» son falsas las dos, y la negación de una proposición falsa tiene que ser verdadera. «Héroe» es un contrario de «villano»: no pueden ser verdaderas a la vez, pero sí falsas a la vez.
 {: .warning }
 
-### Bicondicional ($p \leftrightarrow q$)
-{: .no_toc }
+> **Duda frecuente — ¿«el número es par o impar» se traduce con $\lor$ o con $\oplus$?** Las dos traducciones son correctas. Un entero no puede ser par e impar a la vez, así que el único caso en que $\lor$ y $\oplus$ difieren, las dos partes verdaderas, no ocurre: en todos los casos posibles dan el mismo valor. El curso escribe $\lor$ por una regla de traducción: $\oplus$ solo cuando la frase dice «pero no ambos».
+{: .note }
 
-Verdadero cuando ambas proposiciones comparten el mismo valor de verdad.
+---
+
+# Parte III — Condicional y bicondicional
+
+La regla del caso dice «puede aprobar **si** se cumple la condición». Es un contrato: promete algo cuando la condición se cumple. Falta saber qué afirma cuando la condición no se cumple, y en qué se diferencia de «si y solo si».
+
+> **Condicional y bicondicional.**
+>
+> - El **condicional** $p \to q$ («si $p$, entonces $q$») es falso solo cuando $p$ es verdadera y $q$ es falsa. $p$ es el **antecedente** y $q$ el **consecuente**. También se lee «$q$ si $p$» y «$p$ solo si $q$».
+> - El **bicondicional** $p \leftrightarrow q$ («$p$ si y solo si $q$») es verdadero cuando $p$ y $q$ tienen el mismo valor.
+{: .important }
+
+| $p$ | $q$ | $p \to q$ |
+|:---:|:---:|:---:|
+| F | F | V |
+| F | V | V |
+| V | F | F |
+| V | V | V |
 
 | $p$ | $q$ | $p \leftrightarrow q$ |
 |:---:|:---:|:---:|
-| V | V | V |
-| V | F | F |
-| F | V | F |
 | F | F | V |
+| F | V | F |
+| V | F | F |
+| V | V | V |
 
-> **Compruebe su comprensión**
->
-> Sean $p=F$, $q=V$, $r=F$. Evalúe $(p \rightarrow q) \leftrightarrow r$.
->
-> <details markdown="1"><summary>Ver respuesta</summary>
->
-> $p \rightarrow q = F \rightarrow V = V$. $\;\; V \leftrightarrow r = V \leftrightarrow F = F$.
->
-> </details>
-{: .tip }
+«$p$ solo si $q$» dice que $p$ no ocurre sin $q$: si $p$ es verdadera, $q$ tiene que serlo. Eso es $p \to q$. No es $q \to p$: con $p = V$ y $q = F$, la frase se incumple y $p \to q = V \to F = F$, mientras que $q \to p = F \to V = V$. En cambio, «como», «ya que» y «porque» afirman las dos partes, y se traducen $\land$: «Como llovió, se canceló el partido» afirma que llovió y que se canceló.
 
-> **Conexión con Lógica y Representación I**: este semestre, en el curso correquisito, usted trabaja en Python con estos mismos operadores, con otro nombre: la conjunción se escribe `and`, la disyunción `or`, la negación `not`. Por ejemplo, la expresión $(p \land \neg q) \lor r$ se vería así en Python:
->
-> ```python
-> if (p and not q) or r:
->     ...
-> ```
->
-> Es la misma estructura lógica, solo con otra notación — dominar una ayuda a dominar la otra. Más adelante, cuando trabaje con condicionales anidados en Lógica y Representación I (un `if` dentro de otro `if`), estará aplicando exactamente la jerarquía de operadores que se estudia en la Parte III de este documento.
-{: .note }
+**Ejemplo resuelto (cálculo) — con números.** Sean $P$: «$7 > 10$» (F) y $Q$: «$-8 > -16$» (V).
 
----
+- «$7 > 10$ si y solo si $-8 > -16$»: $P \leftrightarrow Q = F \leftrightarrow V = F$.
+- «Si $7 > 10$, entonces $-8 > -16$»: $P \to Q = F \to V = V$.
+- «Si $-8 > -16$, entonces $7 > 10$»: $Q \to P = V \to F = F$.
 
-# Parte III — Jerarquía de Operadores
+**Qué conviene observar.** $P \to Q$ y $Q \to P$ dan valores distintos con los mismos datos: invertir un condicional cambia lo que afirma.
 
-## 3.1 Tabla de prioridad y asociatividad
+**Ejemplo resuelto (modelado) — «si», «solo si» y «como».**
 
-Cuando una expresión compuesta no tiene suficientes signos de agrupación, se aplica un orden de precedencia fijo para evitar ambigüedad.
+- «Si tiene una contraseña vigente, entonces puede iniciar sesión en la red.» Con $c$: «tiene una contraseña vigente» e $i$: «puede iniciar sesión en la red»: $c \to i$.
+- «John batirá el récord mundial de la milla solo si corre la milla en menos de cuatro minutos.» Con $r$: «John batirá el récord» y $m$: «John corre la milla en menos de cuatro minutos»: $r \to m$. Correr en menos de cuatro minutos es necesario, no suficiente.
+- «Como Jacob le dio un plato de cabrito a su padre, obtuvo la bendición.» Con $L$: «Jacob le dio un plato de cabrito a su padre» y $B$: «Jacob obtuvo la bendición»: $L \land B$. La fórmula conserva lo que se afirma y pierde la causa.
 
-| Prioridad | Símbolo | Asociatividad | Ejemplo con paréntesis |
-|:---:|:---:|:---:|---|
-| 1 (más alta) | $\neg$ | No aplica (unitario) | $\neg p \land q \mapsto (\neg p) \land q$ |
-| 2 | $\land$ | Izquierda | $p \land q \land r \mapsto (p \land q) \land r$ |
-| 3 | $\lor$ | Izquierda | $p \lor q \lor r \mapsto (p \lor q) \lor r$ |
-| 4 | $\oplus$ | Izquierda | $p \oplus q \oplus r \mapsto (p \oplus q) \oplus r$ |
-| 5 | $\rightarrow$ | Derecha | $p \rightarrow q \rightarrow r \mapsto p \rightarrow (q \rightarrow r)$ |
-| 6 (más baja) | $\leftrightarrow$ | Derecha | $p \leftrightarrow q \leftrightarrow r \mapsto p \leftrightarrow (q \leftrightarrow r)$ |
+**Ejemplo resuelto (modelado) — «si» frente a «si y solo si» en una regla.** La plataforma tiene esta regla: «Un pedido tiene envío gratis si es nacional y el cliente no tiene deudas». Con $n$: «el pedido es nacional», $d$: «el cliente tiene deudas» y $e$: «el pedido tiene envío gratis», la regla es $(n \land \neg d) \to e$. Llega un pedido nacional de un cliente con deudas: $n = V$, $d = V$.
 
-## 3.2 Método de evaluación paso a paso
+Paso 1: la condición vale $n \land \neg d = V \land F = F$.
 
-Para evaluar una expresión con valores dados: (1) sustituya cada variable por su valor; (2) resuelva primero las negaciones; (3) continúe según el orden de precedencia de la tabla anterior, resolviendo de adentro hacia afuera cuando existan paréntesis anidados.
+Paso 2: con «si», la regla es $F \to e$, que es verdadera con $e = V$ y con $e = F$. La regla se cumple en los dos casos: *no se puede saber* si el pedido tiene envío gratis. La regla no dice qué pasa cuando la condición falla; otra promoción podría dárselo.
 
-**Ejemplo**: dados $p=V$, $q=F$, $r=V$, evalúe $\neg p \lor q \rightarrow r$.
+Paso 3: si la política dice «tiene envío gratis **si y solo si** es nacional y el cliente no tiene deudas», la regla es $e \leftrightarrow (n \land \neg d)$, es decir, $e \leftrightarrow F$. Solo $e = F$ la cumple: el pedido no tiene envío gratis.
 
-$\neg p = F$. $\neg p \lor q = F \lor F = F$. $F \rightarrow r = F \rightarrow V = V$. Resultado: $V$.
-
-> **Compruebe su comprensión**
->
-> Agregue los paréntesis correspondientes, según la jerarquía, a la expresión $p \lor q \land \neg r \rightarrow s$.
->
-> <details markdown="1"><summary>Ver respuesta</summary>
-> 
-> Primero $\neg r$; luego $\land$: $q \land (\neg r)$; luego $\lor$: $p \lor (q \land \neg r)$; luego $\rightarrow$: $\big(p \lor (q \land \neg r)\big) \rightarrow s$.
-> 
-> </details>
-{: .tip }
-
----
-
-# 📘 Ejercicios resueltos
-
-A continuación se presentan los ejercicios resueltos correspondientes a los temas de las Partes I, II y III. Cada uno explica el razonamiento detrás de cada paso — no solo el resultado — para que pueda seguirlos como si estuviera junto a usted resolviéndolos.
-
-### Bloque A — Traducción a lenguaje formal
-{: .no_toc }
-
-**1. "Juan es estudiante de matemáticas pero no de ciencias de la computación."**
-
-**Paso 1 — Identificar el conector principal.** La palabra "pero" cumple aquí la misma función lógica que "y": une dos afirmaciones sin alterar la estructura. El enunciado afirma dos cosas sobre Juan — que sí es estudiante de matemáticas, y que no es estudiante de ciencias de la computación —, así que es una conjunción.
-
-**Paso 2 — Definir variables.**
-- $p$: Juan es estudiante de matemáticas.
-- $q$: Juan es estudiante de ciencias de la computación.
-
-**Paso 3 — Ensamblar la fórmula.** La segunda proposición aparece negada ("no... de ciencias de la computación").
-
-$$
-p \land \neg q
-$$
-
-**2. "Ni hace calor ni está soleado."**
-
-**Paso 1 — Identificar el conector principal.** La construcción "ni... ni..." niega ambas proposiciones a la vez y las une — equivale a decir "no hace calor y no está soleado".
-
-**Paso 2 — Definir variables.**
-- $h$: Hace calor.
-- $s$: Está soleado.
-
-**Paso 3 — Ensamblar la fórmula.**
-
-$$
-\neg h \land \neg s
-$$
-
-**3. "Este número es par o este número es impar."**
-
-**Paso 1 — Identificar el conector principal.** "O" indica disyunción.
-
-**Paso 2 — Definir variables.**
-- $p$: El número es par.
-- $q$: El número es impar.
-
-**Paso 3 — Ensamblar la fórmula.**
-
-$$
-p \lor q
-$$
-
-> **Error conceptual frecuente**: un entero no puede ser par e impar a la vez —son mutuamente excluyentes— lo que podría sugerir que aquí correspondería usar $\oplus$ en vez de $\lor$. Sin embargo, la convención de traducción es distinta: el "o" del lenguaje natural se traduce como disyunción inclusiva ($\lor$) salvo que el enunciado indique explícitamente exclusividad (por ejemplo, con la construcción "o... o..., pero no ambos"). La traducción $p \lor q$ es correcta como *traducción literal* del enunciado; que $p$ y $q$ no puedan ser verdaderas simultáneamente en este caso particular es una propiedad de los números (mutuamente excluyentes), no algo que cambie la regla de traducción del conector "o".
-{: .warning }
-
-**4. "Si tiene una contraseña vigente, entonces puede iniciar sesión en la red."**
-
-**Paso 1 — Identificar el conector principal.** La estructura "Si... entonces..." es la forma más directa del condicional: lo que sigue a "Si" es el antecedente, lo que sigue a "entonces" es el consecuente.
-
-**Paso 2 — Definir variables.**
-- $p$: Tiene una contraseña vigente.
-- $q$: Puede iniciar sesión en la red.
-
-**Paso 3 — Ensamblar la fórmula.**
-
-$$
-p \rightarrow q
-$$
-
-**5. "John batirá el récord mundial de la milla solo si corre la milla en menos de cuatro minutos."**
-
-**Paso 1 — Identificar el conector principal.** La construcción "$p$ solo si $q$" es una trampa frecuente: no significa $q \rightarrow p$, aunque $q$ aparezca primero en la idea cronológicamente. "Solo si" siempre introduce la condición **necesaria** — es decir, el consecuente — por lo que la fórmula correcta es $p \rightarrow q$.
-
-**Paso 2 — Definir variables.**
-- $p$: John batirá el récord mundial de la milla.
-- $q$: Corre la milla en menos de cuatro minutos.
-
-**Paso 3 — Ensamblar la fórmula.**
-
-$$
-p \rightarrow q
-$$
-
-**6. "Este entero es par si, y solo si, es igual al doble de algún entero."**
-
-**Paso 1 — Identificar el conector principal.** "Si, y solo si" es la marca textual del bicondicional.
-
-**Paso 2 — Definir variables.**
-- $p$: Este entero es par.
-- $q$: Es igual al doble de algún entero.
-
-**Paso 3 — Ensamblar la fórmula.**
-
-$$
-p \leftrightarrow q
-$$
-
-**7. "Si el pianista toca el concierto, entonces la gente vendrá si los precios no son demasiado altos."**
-
-**Paso 1 — Identificar la estructura.** Hay dos condicionales anidados. El "Si... entonces..." externo tiene como antecedente "el pianista toca el concierto" y como consecuente toda la cláusula "la gente vendrá si los precios no son demasiado altos" — que es, a su vez, otro condicional.
-
-**Paso 2 — Definir variables.**
-- $p$: El pianista toca el concierto.
-- $q$: La gente vendrá.
-- $r$: Los precios son demasiado altos.
-
-**Paso 3 — Traducir la cláusula interna.** "La gente vendrá si los precios no son demasiado altos" tiene la forma "$q$ si $\neg r$", que equivale a $\neg r \rightarrow q$.
-
-**Paso 4 — Ensamblar la fórmula completa.**
-
-$$
-p \rightarrow (\neg r \rightarrow q)
-$$
-
-> **Antes de continuar, pregúntese**: ¿por qué la cláusula interna se tradujo como $\neg r \rightarrow q$ y no como $r \rightarrow q$?
->
-> <details markdown="1"><summary>Ver respuesta</summary>
-> 
-> Porque el enunciado dice "si los precios <b>no</b> son demasiado altos", es decir, la condición que activa "la gente vendrá" es la negación de $r$, no $r$ directamente.
-> 
-> </details>
-{: .tip }
-
-### Bloque B — Evaluación con axiomas de verdad
-{: .no_toc }
-
-**8.** Sea $h$ una proposición verdadera ("Hace calor") y $s$ una proposición falsa ("El día está soleado"). Determine $\neg h \land s$ y $\neg h \land \neg s$.
-
-**Paso 1 — Sustituir los valores conocidos.** $h=V$, $s=F$.
-
-**Paso 2 — Evaluar $\neg h \land s$.**
-
-$$
-\begin{aligned}
-\neg h \land s &= \neg V \land F \\
-&= F \land F \\
-&= \mathbf{F}
-\end{aligned}
-$$
-
-**Paso 3 — Evaluar $\neg h \land \neg s$.**
-
-$$
-\begin{aligned}
-\neg h \land \neg s &= F \land \neg F \\
-&= F \land V \\
-&= \mathbf{F}
-\end{aligned}
-$$
-
-**9.** Determine el valor de verdad de $p \lor q \land \neg(p \land q)$ para dos asignaciones distintas de $p$ y $q$.
-
-**Paso 1 — Decidir el orden (aplica a ambos casos).** La expresión tiene tres operadores: $\lor$, $\land$ y $\neg$. Antes de sustituir cualquier valor, conviene preguntarse: ¿cuál se resuelve primero? Por la tabla de jerarquía, $\neg$ tiene prioridad 1, $\land$ prioridad 2, y $\lor$ prioridad 3 — la más baja de las tres. Eso significa que el $\lor$ es el operador *principal*: todo lo que está a su derecha se resuelve primero, como si tuviera un paréntesis invisible.
-
-$$
-p \lor q \land \neg(p \land q) \equiv p \lor \Big(q \land \neg(p \land q)\Big)
-$$
-
-**Caso 1: $p=V, q=V$**
-
-**Paso 2 — Resolver el paréntesis explícito.**
-
-$$
-\begin{aligned}
-p \land q &= V \land V \\
-&= V
-\end{aligned}
-$$
-
-**Paso 3 — Aplicar la negación.**
-
-$$
-\begin{aligned}
-\neg(p \land q) &= \neg V \\
-&= F
-\end{aligned}
-$$
-
-**Paso 4 — Resolver la conjunción interna.**
-
-$$
-\begin{aligned}
-q \land \neg(p \land q) &= V \land F \\
-&= F
-\end{aligned}
-$$
-
-**Paso 5 — Resolver la disyunción principal.**
-
-$$
-\begin{aligned}
-p \lor F &= V \lor F \\
-&= \mathbf{V}
-\end{aligned}
-$$
-
-**Caso 2: $p=V, q=F$** — mismo procedimiento del Paso 1, ahora con $q=F$.
-
-$$
-\begin{aligned}
-p \land q &= V \land F \\
-&= F
-\end{aligned}
-\qquad
-\begin{aligned}
-\neg(p \land q) &= \neg F \\
-&= V
-\end{aligned}
-$$
-
-$$
-\begin{aligned}
-q \land \neg(p \land q) &= F \land V \\
-&= F
-\end{aligned}
-\qquad
-\begin{aligned}
-p \lor F &= V \lor F \\
-&= \mathbf{V}
-\end{aligned}
-$$
-
-### Bloque C — Deducción con jerarquía
-{: .no_toc }
-
-**10.** Sean $P, Q, R$ proposiciones.
-
-**(a)** Si $R \lor P$ y $Q \land P$ son falsas, y $P$ es falsa, ¿qué puede afirmarse de $Q$ y $R$?
-
-**Paso 1 — Sustituir lo conocido.** $P=F$.
-
-**Paso 2 — Analizar $R \lor P$.**
-
-$$
-\begin{aligned}
-R \lor P &= R \lor F \\
-&= R
-\end{aligned}
-$$
-
-Como esta expresión debe ser falsa (dato del problema) y acabamos de mostrar que es equivalente a $R$ mismo, se concluye que $\mathbf{R=F}$.
-
-**Paso 3 — Analizar $Q \land P$.**
-
-$$
-\begin{aligned}
-Q \land P &= Q \land F \\
-&= F
-\end{aligned}
-$$
-
-Esta conjunción es falsa **sin importar el valor de $Q$** — la regla de dominación de la conjunción con $F$ ya garantiza el resultado antes de conocer $Q$. Por lo tanto, esta condición no aporta ninguna información adicional.
-
-**Conclusión**: $R=F$; **el valor de $Q$ queda indeterminado.**
-
-**(b)** Si $Q \rightarrow R \rightarrow P \land Q \lor R$ es falsa, ¿qué puede afirmarse de $P, Q, R$?
-
-**Paso 1 — Agrupar por jerarquía.** El condicional asocia a la derecha, así que el segundo $\rightarrow$ se agrupa primero.
-
-$$
-Q \rightarrow R \rightarrow (P \land Q) \lor R \equiv     Q \rightarrow \Big(R \rightarrow \big((P\land Q)\lor R\big)\Big)
-$$
-
-**Paso 2 — Plantear qué se necesitaría para que sea falsa.** Un condicional externo $Q\rightarrow(\ldots)$ es falso únicamente si $Q=V$ y la parte interna es falsa; a su vez, esa parte interna, $R\rightarrow(\ldots)$, es falsa únicamente si $R=V$ y $(P\land Q)\lor R$ es falso. Es decir, necesitaríamos que $R=V$ y, al mismo tiempo, $(P\land Q)\lor R = F$.
-
-**Paso 3 — Verificar si eso es posible.**
-
-$$
-\begin{aligned}
-(P\land Q)\lor R &= (P\land Q) \lor V \\
-&= \mathbf{V}
-\end{aligned}
-$$
-
-(por la regla de dominación de la disyunción: basta que uno de los dos lados sea $V$). Esto **contradice** lo que el Paso 2 exigía — que esa misma expresión fuera $F$.
-
-**Conclusión**: no existe ninguna combinación de $P, Q, R$ que haga falsa la expresión completa — es **siempre verdadera**, sin importar sus valores.
-
-> **Antes de continuar, pregúntese**: ¿por qué fue necesario descartar la posibilidad de que la expresión fuera falsa mediante un razonamiento completo, en lugar de probar un solo caso?
->
-> <details markdown="1"><summary>Ver respuesta</summary>
->
-> Porque evaluar un único caso solo demuestra que la expresión <i>puede</i> ser verdadera en esa situación particular; no demuestra que sea imposible que sea falsa. Para afirmar que una expresión es siempre verdadera se necesita mostrar que <b>ninguna</b> combinación de valores la hace falsa — ya sea revisando todos los casos posibles, o mediante un argumento por contradicción como el que se usó aquí.
->
-> </details>
-{: .tip }
-
-### Problema guiado
-{: .no_toc }
-
-> Complete los pasos que faltan.
->
-> Sean $p=V$, $q=F$. Evalúe $(p \lor q) \rightarrow \neg p$.
->
-> **Paso 1 — Resolver el lado izquierdo del condicional.**
->
-> $$
-> \begin{aligned}
-> p \lor q &= V \lor F \\
-> &= V
-> \end{aligned}
-> $$
->
-> **Paso 2 — Resolver el lado derecho.**
->
-> $$
-> \begin{aligned}
-> \neg p &= \square
-> \end{aligned}
-> $$
->
-> **Paso 3 — Resolver el condicional completo.**
->
-> $$
-> \begin{aligned}
-> (p \lor q) \rightarrow \neg p &= V \rightarrow \square \\
-> &= \square
-> \end{aligned}
-> $$
->
-> <details markdown="1"> 
-> <summary>
-> Ver respuesta
-> </summary>
->
-> $$
-> \begin{aligned}
-> \neg p &= F
-> \end{aligned}
-> \qquad
-> \begin{aligned}
-> V \rightarrow F &= \mathbf{F}
-> \end{aligned}
-> $$
->
-> </details>
-{: .tip }
-
----
-
-# 📋 Expediente Discovery One — Fase 1
-
-*Se retoma el caso planteado al inicio del documento, aplicando los conceptos de las Partes II y III.*
-
-**Datos disponibles**:
-- $H$: "HAL reporta un fallo en la unidad AE-35" (dato del caso: $H=V$, HAL efectivamente emitió este reporte).
-- $D$: "La inspección física detecta un fallo real en la unidad" (dato del caso: $D=F$, Bowman no encontró ningún fallo).
-
-**Pieza 1 — Negación**. La inspección de Bowman establece que $D$ es falsa. Aplicando negación, $\neg D$ = "la inspección no detecta ningún fallo" es verdadera ($\neg D = V$).
-
-**Pieza 2 — Conjunción**. Suponga que el protocolo de la misión establece: *"El fallo se declara confirmado si HAL lo reporta y la inspección lo detecta"*, es decir $C = H \land D$. Evaluando: $C = V \land F = \mathbf{F}$. Según el protocolo, el fallo **no** queda confirmado.
-
-**Pieza 3 — Condicional**. Suponga además la regla de seguridad: *"Si el fallo es confirmado, entonces se notifica a Tierra con prioridad alta"*, es decir $C \rightarrow N$. Dado que $C = F$ (Pieza 2), el condicional $C \rightarrow N$ es verdadero sin importar el valor de $N$, por la regla de oro del condicional (antecedente falso implica condicional verdadero). La regla de seguridad no fue violada, independientemente de si la notificación se envió o no.
-
-**Pieza 4 — Expresión compuesta y jerarquía**. Se define la condición de anomalía como $A = H \land \neg D \land \neg C$ (HAL reporta el fallo, la inspección no lo detecta, y el fallo no está confirmado por protocolo). Evaluando con los datos disponibles: $A = V \land V \land \neg F = V \land V \land V = \mathbf{V}$.
-
-La condición de anomalía se cumple: existe una discrepancia lógica real entre lo que HAL reporta y lo que el resto del sistema puede corroborar.
-
----
-
-# 📋 Expediente Discovery One — Cierre de esta sesión
-
-*Se retoma el análisis de la Fase 1.*
-
-En la Fase 1 se evaluó la condición de anomalía $A = H \land \neg D \land \neg C$ (con $C = H \land D$) únicamente **para el caso observado**: $H=V$ (HAL reportó el fallo) y $D=F$ (Bowman no lo detectó). El resultado, $A=V$, confirma que en este caso puntual existe una discrepancia lógica.
-
-Pero esto deja una pregunta sin responder: **¿qué tan robusto es este resultado?** Axiomas y jerarquía permiten evaluar una expresión para una asignación específica de valores, pero no permiten, por sí solos, confirmar qué ocurriría si $H$ o $D$ tomaran otros valores — por ejemplo, si en otro momento de la misión HAL *no* hubiera reportado el fallo, o si la inspección física *sí* lo hubiera detectado. Sin una manera sistemática de revisar **todas** las combinaciones posibles, no es posible afirmar si el escenario observado es la única situación en la que se produce una anomalía, o si existen otras.
-
-**Cierre parcial**: por ahora, se puede afirmar que el caso puntual reportado sí constituye, formalmente, una anomalía. Queda pendiente el análisis exhaustivo — la herramienta para resolverlo, las **tablas de verdad**, es el tema de la siguiente sesión, donde se retomará este mismo caso hasta llegar a un veredicto definitivo.
-
----
-
-# Parte IV — Ejercicios propuestos
-
-A continuación se presentan ejercicios de autoevaluación. Se recomienda resolverlos antes de consultar el solucionario al final del documento.
-
-### Traducción a lenguaje formal
-{: .no_toc }
-
-**E1.** "El motor se apaga si la temperatura supera los 90 grados."
-
-**E2.** "No es cierto que el escudo esté activo y la energía esté baja."
-
-**E3.** "El piloto automático se activa si y solo si no hay entrada manual."
-
-### Evaluación con axiomas y jerarquía
-{: .no_toc }
-
-**E4.** Sean $p=V, q=F, r=V$. Evalúe $(p\land q)\lor\neg r$.
-
-**E5.** Sean $p=F, q=V, r=F$. Evalúe $p\rightarrow(q\leftrightarrow r)$.
-
-**E6.** Sean $A=V, B=V, C=F$. Evalúe $\neg A \lor B \land C \rightarrow A$.
-
-### Casos aplicados
-{: .no_toc }
-
-**E7.** "El acceso a la sala de máquinas se concede si el usuario es un oficial autorizado, o si hay una emergencia declarada y el usuario tiene entrenamiento básico." Formalice la condición de acceso ($o$: es oficial autorizado; $e$: hay emergencia declarada; $t$: tiene entrenamiento básico) y evalúe el caso: el usuario no es oficial, sí hay emergencia declarada, no tiene entrenamiento básico. ¿Se concede el acceso?
-
-**E8.** "El sistema entra en modo seguro si y solo si detecta una falla crítica y no está en modo de mantenimiento." Formalice la condición ($f$: detecta falla crítica; $m$: está en modo de mantenimiento) y evalúe el caso: sí detecta falla crítica, sí está en modo de mantenimiento. ¿Se activa el modo seguro?
-
----
-
-## Resultados de aprendizaje
-
-Al finalizar este documento, usted debería ser capaz de:
-
-- Reconocer una proposición y distinguirla de otros tipos de enunciados, aplicando el axioma de bivalencia.
-- Traducir enunciados de lenguaje natural a lenguaje formal, y viceversa.
-- Determinar el valor de verdad de una proposición compuesta aplicando los axiomas de verdad de los seis operadores lógicos.
-- Evaluar expresiones lógicas complejas respetando el orden de precedencia y asociatividad de los operadores.
-- Reconocer y evitar los errores conceptuales más frecuentes al interpretar el operador condicional (causalidad y confusión con el recíproco).
-
----
-
-## Ficha de bolsillo
-
-| Operador | Símbolo | Regla de oro |
-|---|:---:|---|
-| Negación | $\neg p$ | Invierte el valor. |
-| Conjunción | $p\land q$ | Basta una falsedad para que todo sea $F$. |
-| Disyunción | $p\lor q$ | Basta una verdad para que todo sea $V$. |
-| Disyunción exclusiva | $p\oplus q$ | Valores diferentes dan $V$. |
-| Condicional | $p\rightarrow q$ | Solo es $F$ cuando $V\rightarrow F$. |
-| Bicondicional | $p\leftrightarrow q$ | $V$ cuando ambos coinciden. |
-
-**Jerarquía** (de mayor a menor prioridad): $\neg \;>\; \land \;>\; \lor \;>\; \oplus \;>\; \rightarrow \;>\; \leftrightarrow$
-($\land, \lor, \oplus$ asocian a la izquierda; $\rightarrow, \leftrightarrow$ asocian a la derecha)
-
-**Proceso de traducción, 3 pasos**: identificar conectores → definir variables → ensamblar fórmula.
-
----
-
-## Referencias y material para profundizar
-
-Las siguientes fuentes son las que respaldan el contenido de este documento y del curso en general. Se incluye una breve nota sobre cada una para que usted pueda elegir según su nivel e idioma preferido.
-
-### Notas del curso
-{: .no_toc }
-
-- **Sitio de notas de clase de Matemáticas Discretas 1**: [discretas1-udea.github.io/discretas1-udea-20271](https://discretas1-udea.github.io/discretas1-udea-20271/). Sitio oficial del curso, actualmente **en construcción**: no todas las sesiones están publicadas todavía, y el contenido disponible puede cambiar a medida que avanza el semestre.
-
-### Libros de texto del curso
-{: .no_toc }
-
-- **Rosen, K. H.** *Discrete Mathematics and Its Applications* (8ª ed.). McGraw-Hill. Capítulo 1: "The Foundations: Logic and Proofs". Es el texto de referencia principal del curso; cubre exactamente los temas de este documento con muchos ejercicios adicionales.
-- **Liben-Nowell, D.** *Connecting Discrete Mathematics and Computer Science*. Cambridge University Press. Presenta los mismos conceptos con un enfoque más aplicado a ciencias de la computación, útil para ver la conexión directa con programación.
-
-### Material web de universidades
-{: .no_toc }
-
-- **MIT OpenCourseWare — 6.042J, Mathematics for Computer Science**: [ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/). Curso completo y gratuito del MIT; la unidad "1.4 Logic & Propositions" incluye diapositivas y apuntes en PDF sobre operadores proposicionales y tablas de verdad. En inglés.
-- **Stanford CS103 — Mathematical Foundations of Computing, Lección 3: Propositional Logic**: [web.stanford.edu/class/archive/cs/cs103/cs103.1234/lectures/03](https://web.stanford.edu/class/archive/cs/cs103/cs103.1234/lectures/03/). Explica los mismos operadores y la traducción de lenguaje natural a lógica formal, con ejemplos adicionales de traducción. En inglés.
-- **Universidad EAFIT — Lógica proposicional (documento de referencia en español)**: [repository.eafit.edu.co](https://repository.eafit.edu.co/server/api/core/bitstreams/80f3bcca-f425-4529-befa-f3942c57f902/content). Documento en español con un desarrollo formal similar al del curso; útil si se prefiere consultar en español antes de pasar a las fuentes en inglés.
-
-> Si el acceso a internet es limitado, no es necesario consultar estas fuentes para completar el curso — el contenido de este documento y de las clases es suficiente. Están aquí únicamente para quien desee profundizar por su cuenta.
-{: .note }
-
----
-
-## Solucionario — Parte IV
+**Su turno.** La regla es «Un estudiante se gradúa solo si aprueba el trabajo de grado». (a) Tradúzcala. (b) La regla se cumple y Eva se graduó: ¿aprobó el trabajo de grado? (c) La regla se cumple y Luis aprobó el trabajo de grado: ¿se graduó?
 
 <details markdown="1">
-<summary><b>Presione aquí para ver las respuestas</b></summary>
+<summary>Ver la respuesta</summary>
 
-**E1.** $t \rightarrow m$ (t: la temperatura supera los 90 grados; m: el motor se apaga)
-
-**E2.** $\neg(e \land b)$ (e: el escudo está activo; b: la energía está baja)
-
-**E3.** $a \leftrightarrow \neg m$ (a: el piloto automático se activa; m: hay entrada manual)
-
-**E4.** $(p\land q)\lor\neg r = (V\land F)\lor\neg V = F\lor F = \mathbf{F}$
-
-**E5.** $p\rightarrow(q\leftrightarrow r) = F \rightarrow (V\leftrightarrow F) = F\rightarrow F = \mathbf{V}$
-
-**E6.** $\neg A\lor B\land C \rightarrow A$, agrupado como $(\neg A \lor (B\land C))\rightarrow A$: $\neg A=F$; $B\land C = V\land F=F$; $F\lor F=F$; $F\rightarrow A = F\rightarrow V = \mathbf{V}$
-
-**E7.** $o \lor (e\land t)$. Evaluado con $o=F, e=V, t=F$: $F\lor(V\land F) = F\lor F = \mathbf{F}$. **No se concede el acceso.**
-
-**E8.** $f \land \neg m$. Evaluado con $f=V, m=V$: $V\land\neg V = V\land F = \mathbf{F}$. **No se activa el modo seguro.**
+(a) Con $g$: «el estudiante se gradúa» y $t$: «aprueba el trabajo de grado», la regla es $g \to t$. (b) Sí. Con $g = V$, la regla es $V \to t$, que solo es verdadera con $t = V$. (c) No se puede saber. Con $t = V$, la regla es $g \to V$, que es verdadera con $g = V$ y con $g = F$: aprobar el trabajo de grado es necesario, pero la regla no dice que baste.
 
 </details>
+
+> **Error común — leer el condicional al revés o como una causa.** Tres formas del mismo error:
+>
+> 1. Tomar $p \to q$ por $q \to p$. «Si $7 > 10$, entonces $-8 > -16$» es verdadera y su recíproco es falso.
+> 2. Traducir «$p$ solo si $q$» como $q \to p$. «Solo si» presenta el consecuente: lo necesario.
+> 3. Leer $p \to q$ como «$p$ causa $q$». El condicional solo compara valores de verdad: «Si $7 > 10$, entonces $-8 > -16$» es verdadera, y una desigualdad no causa la otra.
+{: .warning }
+
+> **Error común — traducir «como» por $\to$.** «Como Jacob le dio un plato de cabrito a su padre, obtuvo la bendición» afirma las dos cosas. Si ninguna fuera cierta ($L = F$, $B = F$), la frase sería falsa: $L \land B = F \land F = F$. Pero $L \to B = F \to F = V$: el condicional diría que la frase es verdadera. Se escribe $L \land B$.
+{: .warning }
+
+> **Duda frecuente — ¿por qué $p \to q$ es verdadero si el antecedente es falso?** Porque el contrato solo obliga cuando se cumple la condición. «Si hay una falla, se envía un aviso» no se incumple cuando no hay falla, se envíe o no un aviso. Lo único que la incumple es una falla sin aviso: $V \to F$.
+{: .note }
+
+> **Duda frecuente — ¿$\leftrightarrow$ es lo mismo que $\equiv$?** No. $p \leftrightarrow q$ es una proposición compuesta: con unos valores es verdadera y con otros, falsa. El signo $\equiv$, que se define en [Equivalencias y álgebra de proposiciones]({{ '/lessons/mod1/clase3/' | relative_url }}), compara dos fórmulas y dice que tienen el mismo valor en todas las combinaciones. Que $p \leftrightarrow q$ sea verdadera con $p = F$, $q = F$ no dice nada de las otras combinaciones. Por eso, en esta lección un valor se escribe «$p \land q$ es falsa» o «$V \land F = F$», nunca «$p \land q \equiv F$». La tabla de [Notación del curso]({{ '/resources/notacion/' | relative_url }}) separa los dos signos.
+{: .note }
+
+---
+
+# Parte IV — Jerarquía, evaluación y deducción
+
+Beto escribió su condición sin paréntesis: `a or s and not t`. Para que una fórmula sin todos sus paréntesis se lea de una sola manera, hace falta una convención que diga qué operador se aplica primero.
+
+> **Jerarquía y asociatividad.** La **jerarquía** es el orden en que se aplican los operadores cuando faltan paréntesis: primero $\neg$, luego $\land$, $\lor$, $\oplus$, $\to$ y, de último, $\leftrightarrow$. La **asociatividad** dice cómo se agrupa una cadena del mismo operador: $\land$, $\lor$ y $\oplus$ se agrupan de izquierda a derecha; $\to$ y $\leftrightarrow$, de derecha a izquierda.
+>
+> $$p \to q \to r \quad \text{se agrupa como} \quad p \to (q \to r)$$
+>
+> Es la convención de este curso. Los paréntesis siempre mandan sobre ella.
+{: .important }
+
+| Prioridad | Operador | Ejemplo |
+|:---|:---|:---|
+| 1 (la más alta) | negación ($\neg$) | $\neg p \land q$ se agrupa como $(\neg p) \land q$ |
+| 2 | conjunción ($\land$) | $p \lor q \land r$ se agrupa como $p \lor (q \land r)$ |
+| 3 | disyunción ($\lor$) | $p \lor q \oplus r$ se agrupa como $(p \lor q) \oplus r$ |
+| 4 | disyunción exclusiva ($\oplus$) | $p \oplus q \to r$ se agrupa como $(p \oplus q) \to r$ |
+| 5 | condicional ($\to$), de derecha a izquierda | $p \to q \to r$ se agrupa como $p \to (q \to r)$ |
+| 6 (la más baja) | bicondicional ($\leftrightarrow$) | $p \to q \leftrightarrow r$ se agrupa como $(p \to q) \leftrightarrow r$ |
+
+Rosen ordena $\neg$, $\land$, $\lor$, $\to$ y $\leftrightarrow$ como este curso, pero no ubica $\oplus$ ni fija la asociatividad: recomienda escribir los paréntesis. Por eso, si una fórmula va a salir del curso, escríbalos. En una cadena del mismo operador, agrupar a la izquierda o a la derecha da el mismo valor con $\land$, $\lor$, $\oplus$ y $\leftrightarrow$; con $\to$ no, como muestra el primer Error común de esta Parte. Python tiene su propia jerarquía y pone `^` antes que `not`, `and` y `or`; el Expediente lo muestra.
+
+Para evaluar una fórmula: ponga los paréntesis que dicta la jerarquía, sustituya los valores y resuelva de adentro hacia afuera, empezando por las negaciones.
+
+**Ejemplo resuelto (cálculo) — los paréntesis cambian el valor.** Con $p = V$ y $q = V$:
+
+- $(p \lor q) \land \neg (p \land q) = (V \lor V) \land \neg (V \land V) = V \land \neg V = V \land F = F$.
+- Sin los primeros paréntesis, $p \lor q \land \neg (p \land q)$ se agrupa como $p \lor (q \land \neg (p \land q))$, porque $\land$ va antes que $\lor$: $V \lor (V \land F) = V \lor F = V$.
+
+Con $p = V$ y $q = F$, la primera da $(V \lor F) \land \neg (V \land F) = V \land V = V$. La primera fórmula dice «$p$ o $q$, pero no ambos»; quitarle los paréntesis la convierte en otra.
+
+**Ejemplo resuelto (justificación) — deducir con un valor indeterminado.** Se sabe que $R \lor P$, $Q \land P$ y $P$ son falsas. ¿Qué valores tienen $P$, $Q$ y $R$?
+
+Paso 1: $P = F$, por el dato.
+
+Paso 2: $R \lor P = F$. Una disyunción es falsa solo si sus dos partes lo son: $R = F$.
+
+Paso 3: $Q \land P = Q \land F$, que es falsa con $Q = V$ y con $Q = F$. El dato se cumple con los dos valores: $Q$ *queda indeterminado*.
+
+Comprobación: $(P, Q, R) = (F, V, F)$ y $(F, F, F)$ hacen falsas las tres proposiciones. Son dos testigos de que los datos no fijan $Q$.
+
+**Ejemplo resuelto (modelado) — leer el registro de una alerta.** La plataforma tiene esta regla: «Se envía una alerta si hay un intento fallido de acceso y el sistema no está en mantenimiento». Con $f$: «hay un intento fallido de acceso», $m$: «el sistema está en mantenimiento» y $r$: «se envía una alerta», la regla es $(f \land \neg m) \to r$.
+
+- A las 03:00 la regla se incumplió. Un condicional es falso solo si el antecedente es verdadero y el consecuente falso: $f \land \neg m = V$ y $r = F$. Entonces $f = V$ y $m = F$: hubo un intento fallido, el sistema no estaba en mantenimiento y no se envió la alerta. Es la única combinación posible.
+- A las 04:00 la regla se cumplió, el sistema estaba en mantenimiento ($m = V$) y no se envió alerta ($r = F$). El antecedente vale $f \land F = F$, y $F \to F = V$ con $f = V$ y con $f = F$. El registro no dice si hubo un intento fallido: $f$ queda indeterminado.
+
+**Su turno.** Se sabe que $(Q \to R) \to (P \land Q \lor R)$ es falsa. ¿Qué valores tienen $P$, $Q$ y $R$?
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+El conector principal es el $\to$ de afuera, y un condicional es falso solo así: $Q \to R = V$ y $P \land Q \lor R = F$. Por la jerarquía, $P \land Q \lor R$ es $(P \land Q) \lor R$, y es falsa solo si $R = F$ y $P \land Q = F$. Con $R = F$, $Q \to R = Q \to F$ es verdadera solo si $Q = F$. Queda $P \land Q = P \land F = F$, que se cumple con $P = V$ y con $P = F$. Resultado: $Q = F$, $R = F$, y $P$ *queda indeterminado*. Comprobación: con $(P, Q, R) = (V, F, F)$, $(F \to F) \to ((V \land F) \lor F) = V \to F = F$; con $(F, F, F)$ también da $V \to F = F$.
+
+</details>
+
+> **Error común — agrupar el condicional de izquierda a derecha.** Con $p = F$ y $r = F$, y cualquier valor de $q$: $p \to (q \to r) = F \to (q \to F) = V$, porque el antecedente es falso; en cambio, $(p \to q) \to r = V \to F = F$. Una cadena de $\to$ se agrupa de derecha a izquierda. Tampoco se lee la fórmula de izquierda a derecha sin mirar la jerarquía: en $p \lor q \land r$, la $\land$ va primero aunque esté a la derecha.
+{: .warning }
+
+> **Error común — deducir de más.** Si los datos se cumplen con $Q = V$ y con $Q = F$, $Q$ queda indeterminado: no es falsa porque «nada obligó a que fuera verdadera». Antes de dar un valor, compruebe el otro: si también cumple todos los datos, la respuesta es «no se puede saber», con sus dos testigos.
+{: .warning }
+
+---
+
+# 🗂️ Expediente Registro — la regla de aprobación
+
+*Este bloque aplica —no explica— lo visto en la lección.*
+
+Con el diccionario de la Parte I, $a$: «el usuario es administrador», $s$: «el usuario es supervisor» y $t$: «el pedido supera el tope».
+
+**Pregunta 1: por qué hubo dos reglas.** La frase del cliente tiene un «o» y una «y» sin paréntesis, y no dice cuál es el conector principal. Beto escribió `a or s and not t`. Por la jerarquía, sin paréntesis $a \lor s \land \neg t$ se agrupa como $a \lor (s \land \neg t)$, y Python lo agrupa igual, porque `and` va antes que `or`. Carla escribió $(a \lor s) \land \neg t$. Con los datos de Diego, la de Beto vale V y la de Carla, F (Parte II). La jerarquía dice cómo se lee lo que Beto escribió, no lo que el cliente quiso. El equipo le pregunta, y el cliente confirma que el tope vale para los dos roles: la condición es $c = (a \lor s) \land \neg t$, con los paréntesis escritos.
+
+**Pregunta 2: qué pasa si no se cumple la condición.** Con $p$: «el usuario puede aprobar el pedido», la regla del cliente es $c \to p$. Una usuaria que no es administradora ni supervisora tiene $a = F$ y $s = F$, así que $c = F$, y $F \to p$ es verdadera con $p = V$ y con $p = F$. Con «si», la regla no le prohíbe aprobar (Parte III). Un control de acceso necesita, además, que solo se pueda aprobar cuando se cumple la condición: $p \to c$. Con la regla $c \to p$, las dos juntas son $p \leftrightarrow c$, y con $c = F$ solo $p = F$ la cumple. El equipo escribe la regla definitiva con «si y solo si».
+
+> **Conexión con computación — las dos lecturas en Python.** El código evalúa las dos condiciones con los datos de Diego y comprueba lo que dice cada regla cuando la condición es falsa. En Python, $\to$ no existe: $c \to p$ se escribe `(not c) or p`, y $p \leftrightarrow c$, `p == c` con dos valores booleanos.
+>
+> ```python
+> # Datos de Diego: administrador (a), no supervisor (s),
+> # pedido sobre el tope (t)
+> a, s, t = True, False, True
+> beto = a or s and not t        # Python hace and antes que or
+> carla = (a or s) and not t
+> assert beto == True
+> assert carla == False
+>
+> # Usuaria sin rol, pedido bajo el tope
+> a, s, t = False, False, False
+> c = (a or s) and not t         # la condicion es falsa
+> for p in (True, False):        # p: puede aprobar
+>     # con "si", c -> p se cumple con los dos valores de p
+>     assert ((not c) or p) == True
+> # con "si y solo si", p == c se cumple solo con p = False
+> assert (True == c) == False
+> assert (False == c) == True
+> ```
+>
+> Cuidado con `^`, que en Python es $\oplus$ sobre booleanos: Python lo aplica antes que `not`, `and` y `or`. `p or q ^ r` es `p or (q ^ r)`, al revés que el curso, y `not p ^ q` es `not (p ^ q)`. Tampoco `p == q == r` es una cadena de $\leftrightarrow$: Python la lee como `p == q and q == r`. Con `^` y `==`, escriba los paréntesis.
+{: .tip }
+
+Con los datos de Diego, las dos lecturas difieren. ¿Difieren en otras combinaciones de $a$, $s$ y $t$? Son 8 combinaciones, y revisarlas todas en orden es el trabajo de la tabla de verdad, en [la lección siguiente]({{ '/lessons/mod1/clase2/' | relative_url }}).
+
+---
+
+## Resumen de bolsillo
+
+| Concepto | Cuándo se usa | Criterio o fórmula |
+|:---|:---|:---|
+| Proposición | Enunciado declarativo con un solo valor | Verdadera o falsa, nunca las dos; una pregunta o un enunciado abierto no lo es |
+| Simple o compuesta | Simple: no se separa en proposiciones más pequeñas. Compuesta: se forma con palabras como «no», «y», «pero», «como», «o», «si…», «si y solo si» | Una «y» que no se reparte puede dejarla simple |
+| Negación | «no», «no es cierto que»: niega la proposición a la que se aplica, no la cambia por un contrario | $\neg p$ es V exactamente cuando $p$ es F |
+| Conjunción | «y», «pero», «ni… ni» (con dos negaciones), «como» | $p \land q$ es V exactamente cuando las dos son V |
+| Disyunción | «o»; incluye el caso en que las dos son V | $p \lor q$ es F exactamente cuando las dos son F |
+| Disyunción exclusiva | «o…, pero no ambos» | $p \oplus q$ es V exactamente cuando una sola es V |
+| Condicional | «si $p$, entonces $q$», «$q$ si $p$», «$p$ solo si $q$» | $p \to q$ es F exactamente cuando $p = V$ y $q = F$ |
+| Bicondicional | «si y solo si» | $p \leftrightarrow q$ es V exactamente cuando $p$ y $q$ tienen el mismo valor |
+| Jerarquía | Fórmulas sin todos sus paréntesis | $\neg$, $\land$, $\lor$, $\oplus$, $\to$, $\leftrightarrow$; $\land$, $\lor$ y $\oplus$ de izquierda a derecha; $\to$ y $\leftrightarrow$ de derecha a izquierda |
+| Deducción | Hallar valores a partir de datos | Si los dos valores cumplen los datos, la variable queda indeterminada |
+
+## Ejercicios propuestos
+
+Los ejercicios van agrupados por la Parte que practican, y cada uno dice si pide un cálculo, una justificación o un modelado; los marcados «reto» son más exigentes. Las respuestas están en el solucionario, justo debajo, con la solución completa de los de justificación. Cuando termine, pase a la [Autoevaluación]({{ '/lessons/mod1/clase1_autoevaluacion/' | relative_url }}).
+
+**Parte I — Proposiciones y lenguaje formal**
+
+**P1.** *(justificación)* Diga si cada enunciado es una proposición simple, una compuesta o no es proposición, y justifique: (a) «12 es divisible entre 3 y entre 4.» (b) «Las rectas $r$ y $s$ son paralelas.» (c) «$y - 3 > 0$.» (d) «No es cierto que 9 sea primo.»
+
+**P2.** *(modelado)* Traduzca con su diccionario: (a) «El servidor responde, pero la base de datos no.» (b) «Ni el servidor ni la base de datos responden.»
+
+**Parte II — Negación, conjunción y disyunciones**
+
+**P3.** *(cálculo)* Con $p = V$, $q = F$ y $r = F$, halle el valor de (a) $\neg p \lor r$; (b) $p \oplus \neg q$; (c) $\neg (q \lor r) \land p$.
+
+**P4.** *(justificación)* Diego propone «El pedido está rechazado» como la negación de «El pedido está aprobado». ¿Es correcta? Si no, dé un caso que lo muestre y escriba la negación.
+
+**P5.** *(modelado)* Traduzca y diga qué valor toma cada frase cuando sus dos partes son verdaderas: (a) «El usuario entra con contraseña o con llave de seguridad.» (b) «El informe se exporta en CSV o en JSON, pero no en ambos.»
+
+**Parte III — Condicional y bicondicional**
+
+**P6.** *(cálculo)* Con $p = V$, $q = F$ y $r = V$, halle el valor de (a) $p \to q$; (b) $q \to r$; (c) $(p \land r) \leftrightarrow q$; (d) $\neg p \to q$.
+
+**P7.** *(modelado)* Traduzca con su diccionario: (a) «El pedido se cancela si el pago es rechazado.» (b) «Este entero es par si y solo si es igual al doble de algún entero.» (c) «Ya que el pago fue aprobado, el pedido salió de bodega.»
+
+**P8.** *(justificación)* La regla «La cuenta se bloquea si hay tres intentos fallidos» se cumple, y la cuenta de Eva está bloqueada. ¿Se puede concluir que hubo tres intentos fallidos? Justifique con los valores.
+
+**Parte IV — Jerarquía, evaluación y deducción**
+
+**P9.** *(cálculo)* Con $p = F$, $q = V$ y $r = F$, ponga los paréntesis que dicta la jerarquía y halle el valor de (a) $p \lor q \land \neg r \to p$; (b) $p \to q \to r$; (c) $q \oplus r \lor q$.
+
+**P10.** *(justificación)* Se sabe que $(Q \to R) \to P \lor Q \lor R$ es falsa. Halle $P$, $Q$ y $R$, y diga si alguno queda indeterminado.
+
+**P11.** *(modelado)* Traduzca «Si el pianista toca el concierto, entonces la gente vendrá si los precios no son demasiado altos». Luego escriba la fórmula con el menor número de paréntesis que permite la convención del curso.
+
+**P12.** *(justificación · reto)* Ponga los paréntesis de $Q \to R \to P \land Q \lor R$ y demuestre que es verdadera con cualquier valor de $P$, $Q$ y $R$. ¿Por qué no es la misma fórmula de P10 ni la del último Su turno?
+
+<details markdown="1">
+<summary><b>Solucionario — presione aquí para ver las respuestas</b></summary>
+<br>
+
+**P1.** (a) Compuesta: «12 es divisible entre 3» y «12 es divisible entre 4»; la «y» se reparte. (b) Simple: ser paralelas es una relación entre las dos rectas; «la recta $r$ es paralela» no dice lo mismo. (c) No es proposición: es un enunciado abierto, su valor depende de $y$. (d) Compuesta: se forma con «9 es primo» y el «no».
+
+**P2.** Con $p$: «el servidor responde» y $q$: «la base de datos responde»: (a) $p \land \neg q$; (b) $\neg p \land \neg q$.
+
+**P3.** (a) $\neg p \lor r = F \lor F = F$. (b) $p \oplus \neg q = V \oplus V = F$. (c) $\neg (q \lor r) \land p = \neg F \land V = V \land V = V$.
+
+**P4.** No es correcta. Un pedido pendiente no está aprobado ni rechazado: para él, las dos proposiciones son falsas, y la negación de una proposición falsa tiene que ser verdadera. La negación es «El pedido no está aprobado».
+
+**P5.** (a) Con $c$: «entra con contraseña» y $\ell$: «entra con llave de seguridad», $c \lor \ell$; con las dos verdaderas, vale V. (b) Con $v$: «se exporta en CSV» y $j$: «se exporta en JSON», $v \oplus j$; con las dos verdaderas, vale F.
+
+**P6.** (a) $V \to F = F$. (b) $F \to V = V$. (c) $(V \land V) \leftrightarrow F = V \leftrightarrow F = F$. (d) $\neg p \to q = F \to F = V$.
+
+**P7.** (a) Con $c$: «el pedido se cancela» y $r$: «el pago es rechazado», $r \to c$. (b) Con $p$: «el entero es par» y $q$: «es igual al doble de algún entero», $p \leftrightarrow q$. (c) Con $a$: «el pago fue aprobado» y $b$: «el pedido salió de bodega», $a \land b$: «ya que» afirma las dos partes.
+
+**P8.** No. Con $t$: «hay tres intentos fallidos» y $b$: «la cuenta se bloquea», la regla es $t \to b$. Con $b = V$, $t \to V$ es verdadera con $t = V$ y con $t = F$: la cuenta pudo bloquearse por otra razón. Concluir $t$ sería leer el condicional al revés, como $b \to t$.
+
+**P9.** (a) $(p \lor (q \land \neg r)) \to p = (F \lor (V \land V)) \to F = V \to F = F$. (b) $p \to (q \to r) = F \to (V \to F) = V$, porque el antecedente es falso. (c) $\lor$ va antes que $\oplus$: $q \oplus (r \lor q) = V \oplus V = F$. Leída de izquierda a derecha, $(q \oplus r) \lor q = V \lor V = V$, que es otro valor.
+
+**P10.** Por la jerarquía, la fórmula es $(Q \to R) \to (P \lor Q \lor R)$. Para que sea falsa, $Q \to R = V$ y $P \lor Q \lor R = F$. La disyunción es falsa solo si las tres son falsas: $P = Q = R = F$. Comprobación: $Q \to R = F \to F = V$. Ninguna queda indeterminada: la solución es única.
+
+**P11.** Con $p$: «el pianista toca el concierto», $q$: «la gente vendrá» y $r$: «los precios son demasiado altos». La cláusula interna, «la gente vendrá si los precios no son demasiado altos», es $\neg r \to q$, y la frase completa, $p \to (\neg r \to q)$. Como $\to$ se agrupa de derecha a izquierda, se puede escribir $p \to \neg r \to q$.
+
+**P12.** Por la jerarquía, primero $\land$, luego $\lor$, y los $\to$ de derecha a izquierda: $Q \to (R \to ((P \land Q) \lor R))$. Para que fuera falsa, el antecedente $Q$ tendría que ser V y el consecuente, $R \to ((P \land Q) \lor R)$, F. Ese consecuente es falso solo si $R = V$ y $(P \land Q) \lor R = F$; pero con $R = V$, $(P \land Q) \lor R = V$. Es imposible: la fórmula es verdadera con cualquier valor. No es la de P10, $(Q \to R) \to (P \lor Q \lor R)$, ni la del Su turno, $(Q \to R) \to ((P \land Q) \lor R)$: en las dos, los paréntesis de $(Q \to R)$ cambian la agrupación, y sin ellos el $\to$ se agrupa a la derecha. De P10 difiere, además, en $P \lor Q$ por $P \land Q$.
+
+</details>
+
+## Referencias
+{: .no_toc }
+
+- **Rosen, K. H.** *Discrete Mathematics and Its Applications* (8.ª ed.). McGraw-Hill, 2018. Capítulo 1, sección 1.1: *"Propositional Logic"*, apartados *"Propositions"* (proposición, enunciados que no lo son, negación, conjunción, disyunción y disyunción exclusiva), *"Conditional Statements"* (condicional, sus lecturas, entre ellas *"p only if q"*, y bicondicional), *"Precedence of Logical Operators"* (la tabla de prioridad, sin $\oplus$) y *"Logic and Bit Operations"* (1 por verdadero y 0 por falso). Los ejercicios de la sección incluyen la paradoja del mentiroso.
+
+Si el acceso a internet es limitado, no necesita consultar estas fuentes: el contenido de este documento es suficiente.
+
+---
+
+*Declaración de uso de IA: este documento se elaboró con asistencia de modelos de IA (Claude y Gemini) a partir de las notas de clase del curso, con revisión humana del profesor. Los resultados matemáticos se verificaron con scripts de Python.*

@@ -308,7 +308,7 @@ $t\land\neg t$ es siempre falso (es la misma estructura que $P\land\neg P$). Una
 
 ## Serie 3 — Entrenamiento cruzado
 
-*Mezcla con [Clase 1 — Proposición, Lenguaje Formal, Axiomas de Verdad y Jerarquía de Operadores]({{ '/lessons/mod1/clase1/' | relative_url }}), secciones 1.1-1.2 (traducción de lenguaje natural a fórmula). Cada ítem retoma ese proceso de traducción y lo extiende con la herramienta nueva de esta sesión: en vez de evaluar un solo caso, se construye la tabla de verdad completa.*
+*Mezcla con [1.1 Proposiciones, lenguaje formal y jerarquía de operadores]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte I (traducción de lenguaje natural a fórmula). Cada ítem retoma ese proceso de traducción y lo extiende con la herramienta nueva de esta sesión: en vez de evaluar un solo caso, se construye la tabla de verdad completa.*
 
 **Ítem 16**
 

@@ -20,7 +20,7 @@ has_children: true
 
 ## Contexto de apoyo — Continuación del caso
 
-Este documento continúa directamente el caso trabajado en la sesión anterior: [El Incidente del Discovery One — Proposición, Lenguaje Formal, Axiomas de Verdad y Jerarquía de Operadores](../clase_01/clase1.md). Si no ha leído esa sesión, se recomienda hacerlo antes de continuar; aquí no se repite el contexto completo de la misión.
+Este documento usa como hilo el caso de la nave *Discovery One*; el recordatorio de abajo da el contexto necesario. Los conceptos que usa están en [1.1 Proposiciones, lenguaje formal y jerarquía de operadores]({{ '/lessons/mod1/clase1/' | relative_url }}).
 
 **Recordatorio mínimo**: la nave *Discovery One*, en ruta a Júpiter, tiene a bordo la computadora **HAL 9000**. HAL reportó un fallo en la unidad AE-35 (el componente que alinea la antena con la Tierra) que Bowman no pudo confirmar con una inspección física.
 
@@ -44,7 +44,7 @@ Este documento continúa lo trabajado en la clase anterior. Antes de avanzar, ve
 - Agrupar y evaluar una expresión con varios operadores respetando la jerarquía (prioridad y asociatividad).
 - Traducir un enunciado de lenguaje natural a una expresión lógica.
 
-Si alguno de estos puntos no le resulta claro, repáselo antes de continuar en: [Clase 01 — Fundamentos de Lógica Proposicional]({{ '/lessons/mod1/clase1/' | relative_url }}) (Partes II a IV: axiomas de verdad y jerarquía de operadores).
+Si alguno de estos puntos no le resulta claro, repáselo antes de continuar en: [1.1 Proposiciones, lenguaje formal y jerarquía de operadores]({{ '/lessons/mod1/clase1/' | relative_url }}) (Partes II y III: axiomas de verdad; Parte IV: jerarquía y evaluación).
 
 ## Tabla de Contenidos
 {: .no_toc .text-delta }
