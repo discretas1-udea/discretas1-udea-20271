@@ -382,4 +382,4 @@ Al finalizar este documento, usted debería ser capaz de:
 
 ---
 
-*Declaración de uso de IA: este documento se elaboró con asistencia de modelos de IA (Claude y Gemini) a partir de las notas de clase del curso, con revisión humana del profesor. Los resultados matemáticos se verificaron con scripts de Python.*
+*Declaración de uso de IA: este documento se elaboró con asistencia de modelos de IA (Claude y Gemini) a partir de las notas de clase del curso. La revisión del profesor está pendiente y se hará al completar los cuatro módulos. Los resultados matemáticos se verificaron con scripts de Python.*

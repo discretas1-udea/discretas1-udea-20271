@@ -239,4 +239,4 @@ Para repasar, use el **Resumen de bolsillo** de la [Clase 14]({{ '/lessons/mod3/
 
 ---
 
-*Declaración de uso de IA: esta autoevaluación se elaboró con asistencia de modelos de IA (Claude y Gemini) a partir de las notas de clase del curso, con revisión humana del profesor. Las respuestas se verificaron con scripts de Python.*
+*Declaración de uso de IA: esta autoevaluación se elaboró con asistencia de modelos de IA (Claude y Gemini) a partir de las notas de clase del curso. La revisión del profesor está pendiente y se hará al completar los cuatro módulos. Las respuestas se verificaron con scripts de Python.*

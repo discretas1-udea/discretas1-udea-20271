@@ -200,4 +200,4 @@ Si falló dos o más ítems de un mismo objetivo, repase la parte indicada antes
 
 ---
 
-*Declaración de uso de IA: esta autoevaluación se elaboró con asistencia de modelos de IA (Claude y Gemini), con revisión humana del profesor. Las claves se verificaron con scripts de Python.*
+*Declaración de uso de IA: esta autoevaluación se elaboró con asistencia de modelos de IA (Claude y Gemini). La revisión del profesor está pendiente y se hará al completar los cuatro módulos. Las claves se verificaron con scripts de Python.*
