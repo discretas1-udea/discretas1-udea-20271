@@ -318,7 +318,7 @@ Para evaluar una fórmula: ponga los paréntesis que dicta la jerarquía, sustit
 
 **Ejemplo resuelto (cálculo) — los paréntesis cambian el valor.** Con $p = V$ y $q = V$:
 
-- $(p \lor q) \land \neg (p \land q) = (V \lor V) \land \neg (V \land V) = V \land \neg V = V \land F = F$.
+- $(p \lor q) \land \neg (p \land q) = (V \lor V) \land \neg (V \land V)$, que da $V \land \neg V = V \land F = F$.
 - Sin los primeros paréntesis, $p \lor q \land \neg (p \land q)$ se agrupa como $p \lor (q \land \neg (p \land q))$, porque $\land$ va antes que $\lor$: $V \lor (V \land F) = V \lor F = V$.
 
 Con $p = V$ y $q = F$, la primera da $(V \lor F) \land \neg (V \land F) = V \land V = V$. La primera fórmula dice «$p$ o $q$, pero no ambos»; quitarle los paréntesis la convierte en otra.
@@ -465,7 +465,7 @@ Los ejercicios van agrupados por la Parte que practican, y cada uno dice si pide
 
 **P8.** No. Con $t$: «hay tres intentos fallidos» y $b$: «la cuenta se bloquea», la regla es $t \to b$. Con $b = V$, $t \to V$ es verdadera con $t = V$ y con $t = F$: la cuenta pudo bloquearse por otra razón. Concluir $t$ sería leer el condicional al revés, como $b \to t$.
 
-**P9.** (a) $(p \lor (q \land \neg r)) \to p = (F \lor (V \land V)) \to F = V \to F = F$. (b) $p \to (q \to r) = F \to (V \to F) = V$, porque el antecedente es falso. (c) $\lor$ va antes que $\oplus$: $q \oplus (r \lor q) = V \oplus V = F$. Leída de izquierda a derecha, $(q \oplus r) \lor q = V \lor V = V$, que es otro valor.
+**P9.** (a) $(p \lor (q \land \neg r)) \to p = (F \lor (V \land V)) \to F$, es decir, $V \to F = F$. (b) $p \to (q \to r) = F \to (V \to F) = V$, porque el antecedente es falso. (c) $\lor$ va antes que $\oplus$: $q \oplus (r \lor q) = V \oplus V = F$. Leída de izquierda a derecha, $(q \oplus r) \lor q = V \lor V = V$, que es otro valor.
 
 **P10.** Por la jerarquía, la fórmula es $(Q \to R) \to (P \lor Q \lor R)$. Para que sea falsa, $Q \to R = V$ y $P \lor Q \lor R = F$. La disyunción es falsa solo si las tres son falsas: $P = Q = R = F$. Comprobación: $Q \to R = F \to F = V$. Ninguna queda indeterminada: la solución es única.
 
