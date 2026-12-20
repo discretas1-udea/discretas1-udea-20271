@@ -194,4 +194,5 @@ Just the Docs wraps every table in a horizontally scrolling container. A table w
 
 - If a table needs formulas, keep it to three columns or fewer, and put the formula in the last column. When there are more aspects to compare, add rows instead of columns (one row per statement), or split it into two tables.
 - A matrix or a multi-line formula never goes inside a table cell (rule 15).
+- **Exception: truth tables.** The theme gives every cell `min-width: 7.5rem` (about 107 px at 390 px, 122 px at 1280), so any table of 4 or more columns overflows on a phone, with or without formulas (measured 2026-12-16 on `lessons/mod1/clase2.md`). A truth table whose body holds only 0, 1, V, F or `___` (bold allowed) may have more than three columns and formulas in its header if the line right after the table is `{: .tabla-verdad }`: the class in `_sass/custom/custom.scss` drops the minimum width and narrows the padding. It must still be measured at 390 px; a header that wraps badly is split into a legend in the prose (①, ②…).
 - Routine check: on the published page at 1280 px, every table with `$` in its cells ends inside the text column, with no horizontal scrollbar.

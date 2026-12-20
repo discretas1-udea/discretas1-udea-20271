@@ -49,3 +49,12 @@ summary {
     }
   }
 }
+
+// Tablas de verdad: columnas estrechas (el tema pone min-width: 7.5rem a cada celda)
+.main-content table.tabla-verdad {
+  th,
+  td {
+    min-width: 0;
+    padding: 0.25rem 0.5rem;
+  }
+}
