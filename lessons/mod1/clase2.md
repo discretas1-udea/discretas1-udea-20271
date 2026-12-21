@@ -534,7 +534,7 @@ Esto no es un detalle menor. Si $A$ hubiera resultado ser una tautología, la al
 > ```
 {: .tip }
 
-Las herramientas empleadas hasta ahora tienen, sin embargo, un límite práctico: una tabla de verdad tiene $2^n$ filas. Una expresión con 5 variables ya requiere 32 filas; una con 10 variables requeriría 1024. Construir la tabla completa deja de ser una opción práctica mucho antes de eso. ¿Hay una forma de comparar y transformar fórmulas sin construir la tabla completa cada vez? Esa es la pregunta de la lección siguiente, [1.3 Equivalencias y álgebra de proposiciones]({{ '/lessons/mod1/clase3/' | relative_url }}).
+Las herramientas empleadas hasta ahora tienen, sin embargo, un límite práctico: una tabla de verdad tiene $2^n$ filas. Una expresión con 5 variables ya requiere 32 filas; una con 10 variables requeriría 1024. Construir la tabla completa deja de ser una opción práctica mucho antes de eso. ¿Cuándo dicen lo mismo dos fórmulas, y se puede saber sin construir la tabla completa? La primera es la pregunta de la lección siguiente, [1.3 Equivalencia lógica y variantes del condicional]({{ '/lessons/mod1/clase3/' | relative_url }}); la segunda, la de la lección 1.4.
 
 ---
 

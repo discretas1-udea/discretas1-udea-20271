@@ -21,7 +21,7 @@ has_children: true
 
 ## El caso — donde lo dejamos
 
-Con las herramientas de la sesión anterior, Holmes descartó a Lady Constance, encontró que las declaraciones del Coronel Whitmore y de la Srta. Hart son negaciones exactas la una de la otra, y estableció que ni el acceso a una llave ($L$) ni haberse ausentado del salón ($F$) son, por separado, prueba suficiente de culpabilidad ($R$) — apenas son condiciones necesarias. El caso quedó acotado a dos sospechosos: el Sr. Finch y el Coronel Whitmore. *"Tengo las piezas"*, dijo Holmes, *"pero todavía no la ecuación que las una."*
+Con las herramientas de la sesión anterior, Holmes descartó a Lady Constance, encontró que las declaraciones del Coronel Whitmore y de la Srta. Hart son negaciones exactas la una de la otra, y estableció que ni el acceso a una llave ($L$) ni haberse ausentado del salón ($F$) son, por separado, prueba suficiente de culpabilidad ($R$) — apenas son condiciones necesarias. Holmes centró sus sospechas en el Sr. Finch y el Coronel Whitmore. *"Tengo las piezas"*, dijo Holmes, *"pero todavía no la ecuación que las una."*
 
 Esta sesión le da esa ecuación: un conjunto de leyes que permiten combinar y simplificar todas las condiciones lógicas recogidas hasta ahora en una sola expresión, sin construir una tabla de verdad gigantesca para hacerlo.
 
@@ -138,7 +138,7 @@ Cada $\equiv$ de la cadena debe estar justificado por una ley concreta — nunca
 
 # Parte II — Inventario de Leyes del Álgebra de Proposiciones
 
-La siguiente tabla es la **fuente de verdad** del curso para justificar pasos en talleres y exámenes. Ya conocía nueve de estas leyes desde la sesión anterior (donde se presentaron como "adelanto"); ahora se añaden tres más que formalizan lo que ya usó allí de forma intuitiva: Implicación, Contrarrecíproco y Equivalencia.
+La siguiente tabla es la **fuente de verdad** del curso para justificar pasos en talleres y exámenes. De la lección 1.3 ya conoce, demostradas con tablas de verdad, la Doble negación, las Leyes de De Morgan, la Implicación y el Contrarrecíproco; las demás se demuestran del mismo modo.
 
 | Nombre | Forma con $\land$ | Forma con $\lor$ |
 |---|:---:|:---:|
@@ -343,7 +343,7 @@ Entonces $\neg(M\rightarrow P)\equiv M\land\neg P$ — una **conjunción**, no u
 
 En la primera fila ($M=0,P=0$) las columnas difieren: $0\neq 1$. Basta ese único contraejemplo para descartar la equivalencia.
 
-**Resultado: la afirmación es Falsa.** La negación de un condicional nunca es otro condicional — es la conjunción del antecedente con la negación del consecuente ($\neg(p\rightarrow q)\equiv p\land\neg q$, exactamente lo obtenido en el Paso 2). Es el mismo tipo de error que la falacia de afirmación del consecuente vista la sesión anterior: la intuición sugiere una forma "simétrica", pero las leyes muestran que la estructura real es distinta.
+**Resultado: la afirmación es Falsa.** La negación de un condicional nunca es otro condicional — es la conjunción del antecedente con la negación del consecuente ($\neg(p\rightarrow q)\equiv p\land\neg q$, exactamente lo obtenido en el Paso 2). Es el mismo tipo de error que tomar un condicional por su recíproco ([lección 1.3]({{ '/lessons/mod1/clase3/' | relative_url }}), Parte III): la intuición sugiere una forma "simétrica", pero las leyes muestran que la estructura real es distinta.
 
 ---
 

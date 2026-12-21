@@ -42,7 +42,7 @@ Ni la unión ni la intersección sirven aquí: un usuario y un producto no son e
 | Igualdad de conjuntos | Dos conjuntos son iguales si tienen los mismos elementos; el orden y las repeticiones no cuentan | [Clase 11]({{ '/lessons/mod3/clase11/' | relative_url }}), Parte I |
 | Cardinalidad $\lvert A \rvert$ | Número de elementos distintos de un conjunto finito | [Clase 11]({{ '/lessons/mod3/clase11/' | relative_url }}), Parte VII |
 | Conjunto potencia y cadenas de bits | Si $\lvert A \rvert = n$, $A$ tiene $2^n$ subconjuntos, uno por cada cadena de $n$ bits | [Clase 11]({{ '/lessons/mod3/clase11/' | relative_url }}), Parte VIII |
-| De Morgan | $\neg(p \land q) \equiv \neg p \lor \neg q$ | [Clase 03]({{ '/lessons/mod1/clase3/' | relative_url }}) y [Clase 12]({{ '/lessons/mod3/clase12/' | relative_url }}) |
+| De Morgan | $\neg(p \land q) \equiv \neg p \lor \neg q$ | [Lección 1.3]({{ '/lessons/mod1/clase3/' | relative_url }}), Parte II, y [Clase 12]({{ '/lessons/mod3/clase12/' | relative_url }}) |
 | Intersección y diferencia | $A \cap B$: los elementos que están en ambos; $A - B$: los que están en $A$ pero no en $B$ | [Clase 12]({{ '/lessons/mod3/clase12/' | relative_url }}), Partes I y II |
 | Disyuntos | Dos conjuntos sin elementos comunes: $A \cap B = \varnothing$. Si $A$ y $B$ son disyuntos, $\lvert A \cup B \rvert = \lvert A \rvert + \lvert B \rvert$ | [Clase 11]({{ '/lessons/mod3/clase11/' | relative_url }}), Parte VI; la suma, [Clase 13]({{ '/lessons/mod3/clase13/' | relative_url }}), Parte I |
 | Inclusión–exclusión | $\lvert A \cup B \rvert = \lvert A \rvert + \lvert B \rvert - \lvert A \cap B \rvert$ | [Clase 13]({{ '/lessons/mod3/clase13/' | relative_url }}), Parte I |

@@ -29,7 +29,7 @@ Esta página reúne los símbolos del curso: qué significa cada uno, en qué le
 | Proposiciones en la teoría; al traducir un texto se usan letras propias, con su diccionario | [1.1 Proposiciones, lenguaje formal y jerarquía de operadores]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte I, «El lenguaje formal» | $p, q, r, s$ |
 | Negación, conjunción y disyunción | [1.1 Proposiciones, lenguaje formal y jerarquía de operadores]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte II | $\neg p,\ p \land q,\ p \lor q$ |
 | Disyunción exclusiva, condicional y bicondicional | [1.1 Proposiciones, lenguaje formal y jerarquía de operadores]({{ '/lessons/mod1/clase1/' | relative_url }}), Partes II (la exclusiva) y III | $p \oplus q,\ p \rightarrow q,\ p \leftrightarrow q$ |
-| Equivalencia lógica: las dos fórmulas tienen el mismo valor de verdad en todas las asignaciones | [Equivalencias y Álgebra de Proposiciones]({{ '/lessons/mod1/clase3/' | relative_url }}), Parte I | $P \equiv Q$ |
+| Equivalencia lógica: las dos fórmulas tienen el mismo valor de verdad en todas las asignaciones | [1.3 Equivalencia lógica y variantes del condicional]({{ '/lessons/mod1/clase3/' | relative_url }}), Parte I | $P \equiv Q$ |
 | «Por lo tanto»: la conclusión de un argumento | [Validez e inferencia (tablas vs reglas)]({{ '/lessons/mod1/clase5/' | relative_url }}), Parte I | $\therefore$ |
 
 **Errores que evita esta notación**

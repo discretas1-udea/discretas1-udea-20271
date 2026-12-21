@@ -290,11 +290,11 @@ Tautología ($\equiv V$)
 > Esta serie mezcla el álgebra de proposiciones de esta sesión con tres clases anteriores: **clase3.md** (Contrarrecíproco, Necesidad/Suficiencia), **clase2.md** (tablas de verdad y clasificación) y **clase1.md** (traducción de lenguaje natural a lógica formal).
 {: .note }
 
-**Ítem 15** *(clase3.md, Partes II y III + clase4.md, Parte II)*
-Sea $p$: "el sensor detecta movimiento" y $q$: "se activa la luz exterior". Se sabe que $p$ es condición suficiente para $q$ (clase3.md, Parte III).
+**Ítem 15** *(clase3.md, Partes III y IV + clase4.md, Parte II)*
+Sea $p$: "el sensor detecta movimiento" y $q$: "se activa la luz exterior". Se sabe que $p$ es condición suficiente para $q$ (clase3.md, Parte IV).
 
 (a) Escriba la expresión condicional correspondiente.
-(b) Obtenga su contrarrecíproco (clase3.md, Parte II).
+(b) Obtenga su contrarrecíproco (clase3.md, Parte III).
 (c) Simplifique $\neg(p\rightarrow q)$ aplicando las leyes de esta sesión (clase4.md, Parte II).
 
 > ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
@@ -431,7 +431,7 @@ Conmutatividad · Asociatividad · Distributividad · Idempotencia · Doble nega
 
 **De la Serie 3 — recordatorios de clases anteriores:**
 
-- **Necesidad/Suficiencia** (clase3.md): $p$ suficiente para $q$ ⟺ $p\to q$ verdadero. $p$ necesaria para $q$ ⟺ $q\to p$ verdadero.
+- **Necesidad/Suficiencia** (clase3.md): $p$ es suficiente para $q$ exactamente cuando $p\to q$ es verdadero en todos los casos, y necesaria exactamente cuando $q\to p$ lo es.
 - **Protocolo de 6 pasos para tablas de verdad** (clase2.md): identificar variables → calcular filas ($2^n$) → construir columnas de variables → agregar columnas auxiliares → evaluar respetando jerarquía → validar.
 - **Clasificación** (clase2.md): columna final toda $V$ → Tautología. Toda $F$ → Contradicción. Mezcla de $V$ y $F$ → Contingencia.
 - **Proceso de traducción, 3 pasos** (clase1.md): identificar conectores → definir variables → ensamblar fórmula.
