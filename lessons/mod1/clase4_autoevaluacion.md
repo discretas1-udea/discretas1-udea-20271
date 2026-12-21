@@ -1,23 +1,24 @@
 ---
 layout: default
-title: Autoevaluación 04 - Enfoque axiomático
-parent: Clase 04 - Enfoque axiomático
+title: Autoevaluación 04 - 1.4 Enfoque axiomático
+parent: 1.4 Enfoque axiomático
 nav_order: 1
+math: mathjax
 ---
 
 ![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
 
-# 🕵️ Autoevaluación — El Caso del Broche de Zafiro: La Ecuación de Holmes
+# Autoevaluación — Enfoque axiomático
 {: .no_toc }
-### Leyes del Álgebra de Proposiciones y Demostraciones por Cadena de Equivalencias
+### Matemáticas Discretas 1 · Módulo 1: Lógica Proposicional
 {: .no_toc }
 
-*Matemáticas Discretas 1 · Universidad de Antioquia · Ingeniería de Sistemas*
+*Complemento de práctica de: [1.4 Enfoque axiomático]({{ '/lessons/mod1/clase4/' | relative_url }})*
 
-*Bloque de autoevaluación correspondiente a las notas de clase: [El Caso del Broche de Zafiro — La Ecuación de Holmes]({{ '/lessons/mod1/clase4/' | relative_url }}). Resuélvalo después de haber estudiado ese documento completo.*
+Las leyes son las de la tabla de identidades (Parte II) y las demostraciones van en el formato afirmación–razón (Parte III). Las tablas de verdad usan 1 y 0, con las filas en orden binario ascendente. Escriba su resultado y declare su nivel de confianza; solo entonces revele la respuesta para comparar, como haría con el apéndice de respuestas de un libro de texto.
 
-> **Cómo usar este documento**: resuelva cada ítem completamente a mano, en papel, antes de revelar la respuesta. Escriba su resultado final en el espacio provisto y declare su nivel de confianza — solo entonces revele la respuesta para comparar, como haría con el apéndice de respuestas de un libro de texto. Ningún ítem muestra el desarrollo paso a paso; ese desarrollo debe ser suyo.
-{: .important }
+> **Resuélvala con lápiz y papel, sin IA.** Esta autoevaluación mide lo que usted puede hacer por su cuenta. Si copia los ítems en un chat de IA quizá obtenga respuestas, correctas o no, pero las lagunas seguirán ahí. Si quiere usar la IA, úsela después: para que le explique por qué falló un ítem que ya intentó.
+{: .warning }
 
 ## Tabla de Contenidos
 {: .no_toc .text-delta }
@@ -30,25 +31,11 @@ nav_order: 1
 ## Calentamiento
 
 **Ítem 1**
-En sus propias palabras: ¿por qué el enfoque axiomático evita construir una tabla de verdad completa cuando el número de variables crece? Mencione el problema concreto que motiva esta sesión (Parte I.1 de `clase4.md`).
 
-> ✍️ *Antes de ver la respuesta: escriba aquí su explicación, aunque no esté seguro.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-Porque el número de filas de una tabla de verdad crece como $2^n$: con 4 variables ya son 16 filas, con 6 variables, 64. El enfoque axiomático permite transformar una expresión aplicando leyes ya demostradas, sin construir esa tabla, sin importar cuántas variables tenga.
-
-</details>
-
----
-
-**Ítem 2**
-Simplifique: $a\land a\land b$
+- (a) Una fórmula tiene 6 variables. ¿Cuántas filas tendría su tabla de verdad, y por qué eso hace útil el enfoque axiomático?
+- (b) Nombre la ley y, si tiene dos formas, la columna ($\land$ o $\lor$) que justifican cada equivalencia: $(a \land a) \land b \equiv a \land b$; $\neg(\neg(c \lor d)) \equiv c \lor d$; $(e \lor f) \lor V \equiv V$; $(m \land n) \land V \equiv m \land n$.
+- (c) Un compañero razona: «$\lor$ es una suma, así que $V \lor V$ da 2». ¿Cuánto vale $V \lor V$ y qué ley lo justifica?
+- (d) Factorice $(p \land q) \lor (p \land r)$ y diga qué ley usó y en qué sentido.
 
 > ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
 >
@@ -59,61 +46,15 @@ Simplifique: $a\land a\land b$
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-$a\land b$
+(a) $2^6 = 64$ filas. Una cadena de leyes no depende del número de filas.
 
-</details>
+(b) Idempotencia para el $\land$ (con $P = a$); Doble negación (con $P = c \lor d$); Dominación para el $\lor$ (con $P = e \lor f$); Identidad para el $\land$ (con $P = m \land n$). La tercera no es Idempotencia: el bloque no se repite, se junta con $V$.
 
----
+(c) $V \lor V \equiv V$. Vale la Idempotencia para el $\lor$ con $P = V$, y también la Dominación para el $\lor$ con $P = V$. La analogía con la suma se rompe justo ahí: $1 + 1 = 2$.
 
-**Ítem 3**
-Simplifique: $\neg(\neg(c\lor d))$
+(d) $p \land (q \lor r)$, por la Distributividad para el $\land$ leída de derecha a izquierda (D→I): es factorizar.
 
-> ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-$c\lor d$
-
-</details>
-
----
-
-**Ítem 4**
-Simplifique: $(e\lor f)\lor V$
-
-> ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-$V$
-
-</details>
-
----
-
-**Ítem 5**
-Simplifique: $(m\land n)\land V$
-
-> ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-$m\land n$
+*Si falló (a): 1.4, Parte I. Si falló (b) o (d): 1.4, Parte II. Si falló (c): 1.4, Parte III (Duda frecuente) y Parte II.*
 
 </details>
 
@@ -121,8 +62,14 @@ $m\land n$
 
 ## Serie 1 — Repeticiones básicas
 
-**Ítem 6**
-Aplique Implicación para eliminar la flecha en: $x\rightarrow y$
+**Ítem 2**
+
+Reescriba cada expresión aplicando **una sola ley** de la tabla y nombre la ley (en (b), una ley más).
+
+- (a) $x \rightarrow y$, sin la flecha.
+- (b) El contrarrecíproco de $u \rightarrow \neg v$; después, quite la doble negación.
+- (c) $g \leftrightarrow h$, con dos condicionales.
+- (d) $k \land (k \lor p)$, lo más corta posible.
 
 > ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
 >
@@ -133,32 +80,24 @@ Aplique Implicación para eliminar la flecha en: $x\rightarrow y$
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-$\neg x\lor y$
+(a) $\neg x \lor y$, por la Implicación.
+
+(b) Contrarrecíproco con $P = u$ y $Q = \neg v$: $\neg(\neg v) \rightarrow \neg u$; por la Doble negación, $v \rightarrow \neg u$.
+
+(c) $(g \rightarrow h) \land (h \rightarrow g)$, por la Equivalencia.
+
+(d) $k$, por la Absorción para el $\land$ con $P = k$ y $Q = p$: el bloque de fuera, $k$, aparece idéntico dentro del paréntesis.
+
+*Si falló: 1.4, Parte II.*
 
 </details>
 
----
+**Ítem 3**
 
-**Ítem 7**
-Escriba el contrarrecíproco de $u\rightarrow\neg v$ y simplifíquelo si es posible.
+Simplifique cada expresión con el formato afirmación–razón.
 
-> ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-$v\rightarrow\neg u$
-
-</details>
-
----
-
-**Ítem 8**
-Aplique Equivalencia para reescribir: $g\leftrightarrow h$
+- (a) $\neg r \lor (r \land s)$
+- (b) $\neg(e \lor f) \lor e$
 
 > ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
 >
@@ -169,25 +108,11 @@ Aplique Equivalencia para reescribir: $g\leftrightarrow h$
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-$(g\rightarrow h)\land(h\rightarrow g)$
+(a) $\neg r \lor s$ (que equivale a $r \rightarrow s$). Ruta: Distributividad para el $\lor$, $(\neg r \lor r) \land (\neg r \lor s)$; Complemento para el $\lor$, $V \land (\neg r \lor s)$; Identidad para el $\land$. No es Absorción: el bloque de fuera, $\neg r$, no aparece idéntico dentro.
 
-</details>
+(b) $e \lor \neg f$. Ruta: De Morgan para el $\lor$, $(\neg e \land \neg f) \lor e$; Distributividad para el $\lor$ (con el $e$ adelante), $(e \lor \neg e) \land (e \lor \neg f)$; Complemento para el $\lor$, $V \land (e \lor \neg f)$; Identidad para el $\land$.
 
----
-
-**Ítem 9**
-Simplifique: $k\land(k\lor p)$
-
-> ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-$k$
+*Si falló: 1.4, Parte IV; el formato, Parte III.*
 
 </details>
 
@@ -195,8 +120,9 @@ $k$
 
 ## Serie 2 — Aplicación combinada
 
-**Ítem 10**
-Simplifique: $\neg(a\rightarrow b)\lor b$
+**Ítem 4**
+
+Demuestre con el formato afirmación–razón que $(g \land \neg h) \rightarrow h \;\equiv\; g \rightarrow h$.
 
 > ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
 >
@@ -207,14 +133,29 @@ Simplifique: $\neg(a\rightarrow b)\lor b$
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-$a\lor b$
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $(g \land \neg h) \rightarrow h$ | Lado izquierdo |
+| 2 | $\neg(g \land \neg h) \lor h$ | Implicación en (1) |
+| 3 | $(\neg g \lor \neg(\neg h)) \lor h$ | De Morgan para el $\land$ en (2) |
+| 4 | $(\neg g \lor h) \lor h$ | Doble negación en (3) |
+| 5 | $\neg g \lor (h \lor h)$ | Asociatividad para el $\lor$ (D→I) en (4) |
+| 6 | $\neg g \lor h$ | Idempotencia para el $\lor$ en (5) |
+| 7 | $g \rightarrow h$ | Implicación (D→I) en (6) |
+{: .tabla-razon }
+
+$\therefore\; (g \land \neg h) \rightarrow h \equiv g \rightarrow h$.
+
+Si en el paso 3 escribió $\neg g \lor \neg h$, perdió una negación al sustituir.
+
+*Si falló: 1.4, Parte IV.*
 
 </details>
 
----
+**Ítem 5**
 
-**Ítem 11**
-Simplifique: $\neg(e\lor f)\lor e$
+- (a) Demuestre con el formato afirmación–razón que $(i \land j) \rightarrow i$ es una tautología.
+- (b) Clasifique $\neg(p \rightarrow q) \land q$ (tautología, contradicción o contingencia) con una cadena de leyes.
 
 > ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
 >
@@ -225,32 +166,19 @@ Simplifique: $\neg(e\lor f)\lor e$
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-$e\lor\neg f$
+(a) La cadena termina en $V$: es una **tautología**. Ruta: Implicación, $\neg(i \land j) \lor i$; De Morgan para el $\land$, $(\neg i \lor \neg j) \lor i$; Conmutatividad y Asociatividad para el $\lor$, $\neg j \lor (\neg i \lor i)$; Complemento para el $\lor$, $\neg j \lor V$; Dominación para el $\lor$, $V$.
+
+(b) La cadena termina en $F$: es una **contradicción**. Ruta: Implicación, $\neg(\neg p \lor q) \land q$; De Morgan para el $\lor$ y Doble negación, $(p \land \neg q) \land q$; Asociatividad para el $\land$ (D→I), $p \land (\neg q \land q)$; Complemento para el $\land$, $p \land F$; Dominación para el $\land$, $F$.
+
+*Si falló (a): 1.4, Parte V. Si falló (b): 1.4, Parte VI.*
 
 </details>
 
----
+**Ítem 6**
 
-**Ítem 12**
-Demuestre, usando el formato Afirmación–Razón (Parte III), que $(g\land\neg h)\rightarrow h \;\equiv\; g\rightarrow h$
-
-> ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-Se confirma la equivalencia: $(g\land\neg h)\rightarrow h \equiv g\rightarrow h$
-
-</details>
-
----
-
-**Ítem 13**
-Determine, usando el enfoque axiomático, si $(i\land j)\rightarrow i$ es una tautología, una contradicción o una contingencia.
+- (a) Un compañero escribe $\neg(a \rightarrow b) \equiv \neg b \rightarrow \neg a$. Refútelo con una fila testigo y escriba la negación correcta, sin flechas.
+- (b) ¿Es $(q \land (p \rightarrow q)) \rightarrow p$ una tautología? Simplifíquela y justifique su clasificación.
+- (c) Otro compañero simplifica una fórmula hasta $p \lor \neg q$ y escribe: «No llegué a $V$; entonces es una contradicción». ¿Qué está mal, y qué hace falta para clasificarla?
 
 > ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
 >
@@ -261,25 +189,13 @@ Determine, usando el enfoque axiomático, si $(i\land j)\rightarrow i$ es una ta
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-Tautología ($\equiv V$)
+(a) Con $a = 0$, $b = 0$: $\neg(a \rightarrow b) = 0$ y $\neg b \rightarrow \neg a = 1$. Esa fila basta para refutarla (difieren en las cuatro: $\neg b \rightarrow \neg a$ equivale a $a \rightarrow b$). La negación correcta es $a \land \neg b$: Implicación, De Morgan para el $\lor$ y Doble negación.
 
-</details>
+(b) No. Con la Implicación dentro del paréntesis queda $(q \land (\neg p \lor q)) \rightarrow p$, y la Absorción para el $\land$ reduce $q \land (\neg p \lor q)$ a $q$: la fórmula equivale a $q \rightarrow p$, es decir, $\neg q \lor p$. Es una **contingencia**, con dos testigos: $p = 0$, $q = 1$ da 0, y $p = 1$, $q = 1$ da 1.
 
----
+(c) No llegar a $V$ solo dice que no se demostró una tautología. Demostrar una contradicción con leyes exige llegar a $F$. Como $p \lor \neg q$ ya no se reduce, se clasifica con dos testigos: $p = 0$, $q = 1$ da 0 y $p = 1$, $q = 0$ da 1. Es una **contingencia**.
 
-**Ítem 14**
-Demuestre, usando el formato Afirmación–Razón (Parte III), que $\bigl[(k\rightarrow l)\land(l\rightarrow m)\bigr]\rightarrow(k\rightarrow m)$ es una tautología.
-
-> ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-Tautología ($\equiv V$)
+*Si falló: 1.4, Parte VI.*
 
 </details>
 
@@ -287,15 +203,14 @@ Tautología ($\equiv V$)
 
 ## Serie 3 — Entrenamiento cruzado
 
-> Esta serie mezcla el álgebra de proposiciones de esta sesión con tres clases anteriores: **clase3.md** (Contrarrecíproco, Necesidad/Suficiencia), **clase2.md** (tablas de verdad y clasificación) y **clase1.md** (traducción de lenguaje natural a lógica formal).
-{: .note }
+**Ítem 7**
 
-**Ítem 15** *(clase3.md, Partes III y IV + clase4.md, Parte II)*
-Sea $p$: "el sensor detecta movimiento" y $q$: "se activa la luz exterior". Se sabe que $p$ es condición suficiente para $q$ (clase3.md, Parte IV).
+Sea $p$: «el sensor detecta movimiento» y $q$: «se activa la luz exterior». Se sabe que $p$ es condición suficiente para $q$.
 
-(a) Escriba la expresión condicional correspondiente.
-(b) Obtenga su contrarrecíproco (clase3.md, Parte III).
-(c) Simplifique $\neg(p\rightarrow q)$ aplicando las leyes de esta sesión (clase4.md, Parte II).
+- (a) Escriba el condicional que expresa esa información.
+- (b) Escriba su contrarrecíproco, en símbolos y en palabras.
+- (c) ¿Es el inverso, $\neg p \rightarrow \neg q$, equivalente al condicional de (a)? Si no lo es, dé una fila testigo.
+- (d) Demuestre con **una sola** ley de la tabla, diciendo qué sustitución usa, que el inverso $\neg p \rightarrow \neg q$ equivale al recíproco $q \rightarrow p$.
 
 > ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
 >
@@ -306,32 +221,25 @@ Sea $p$: "el sensor detecta movimiento" y $q$: "se activa la luz exterior". Se s
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-(a) $p\rightarrow q$ &nbsp;&nbsp; (b) $\neg q\rightarrow\neg p$ &nbsp;&nbsp; (c) $p\land\neg q$
+(a) $p \rightarrow q$.
+
+(b) $\neg q \rightarrow \neg p$: «Si la luz exterior no se activa, entonces el sensor no detecta movimiento».
+
+(c) No. Con $p = 0$, $q = 1$: $p \rightarrow q = 1$ y $\neg p \rightarrow \neg q = 0$.
+
+(d) El Contrarrecíproco con $P = q$ y $Q = p$ dice $q \rightarrow p \equiv \neg p \rightarrow \neg q$. Leído de derecha a izquierda (D→I), da $\neg p \rightarrow \neg q \equiv q \rightarrow p$, en un solo paso.
+
+*Si falló (a): 1.3, Parte IV. Si falló (b) o (c): 1.3, Parte III. Si falló (d): 1.4, Parte II (la sustitución).*
 
 </details>
 
----
+**Ítem 8**
 
-**Ítem 16** *(clase2.md, 1.5 y Protocolo de 6 pasos + clase4.md, Parte II)*
-Simplifique $\neg r\lor(r\land s)$ aplicando las leyes del álgebra de proposiciones; clasifique el resultado (tautología, contradicción o contingencia). Luego construya la tabla de verdad completa de la expresión original (Protocolo de 6 pasos, clase2.md) para confirmar su clasificación.
+«El robot no avanza si la batería está baja o el sensor de obstáculos detecta algo.» Use $w$: «la batería está baja», $x$: «el sensor de obstáculos detecta algo» y $t$: «el robot avanza».
 
-> ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-Simplificación: $\neg r\lor s$. Clasificación: **contingencia**.
-
-</details>
-
----
-
-**Ítem 17** *(clase1.md, Parte I + clase4.md, Parte II)*
-Traduzca a lógica proposicional, definiendo las proposiciones simples: "El robot no avanza si la batería está baja o el sensor de obstáculos detecta algo." Luego simplifique la expresión obtenida aplicando las leyes de esta sesión.
+- (a) Traduzca la frase a una fórmula.
+- (b) Exprésela sin $\rightarrow$ y con las negaciones solo sobre letras.
+- (c) Escriba su contrarrecíproco y reescríbalo con las leyes hasta que las negaciones queden solo sobre letras. ¿Qué dice, en palabras?
 
 > ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
 >
@@ -342,7 +250,13 @@ Traduzca a lógica proposicional, definiendo las proposiciones simples: "El robo
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-Traducción: $(w\lor x)\rightarrow\neg t$, con $t$: el robot avanza, $w$: la batería está baja, $x$: el sensor detecta algo. Simplificación: $(\neg w\land\neg x)\lor\neg t$.
+(a) $(w \lor x) \rightarrow \neg t$: «$q$ si $p$» es $p \rightarrow q$, y aquí lo que sigue al «si» es $w \lor x$.
+
+(b) $(\neg w \land \neg x) \lor \neg t$: Implicación, $\neg(w \lor x) \lor \neg t$, y De Morgan para el $\lor$.
+
+(c) Contrarrecíproco: $\neg(\neg t) \rightarrow \neg(w \lor x)$; Doble negación, $t \rightarrow \neg(w \lor x)$; De Morgan para el $\lor$, $t \rightarrow (\neg w \land \neg x)$. En palabras: «Si el robot avanza, la batería no está baja y el sensor no detecta nada». Son dos condiciones necesarias para que avance, reunidas en un solo condicional.
+
+*Si falló (a): 1.1, Parte I. Si falló (b): 1.4, Parte IV. Si falló (c): 1.3, Parte III, y 1.4, Parte IV.*
 
 </details>
 
@@ -350,33 +264,12 @@ Traducción: $(w\lor x)\rightarrow\neg t$, con $t$: el robot avanza, $w$: la bat
 
 ## Reto Final — La Isla de los Caballeros y los Bribones
 
-> En una isla remota viven dos tipos de habitantes: los **caballeros**, que siempre dicen la verdad, y los **bribones**, que siempre mienten. No hay ninguna relación con el Broche de Zafiro — este es un escenario completamente aparte, de lógica recreativa clásica. Cada declaración se resuelve **únicamente con las 13 leyes** del álgebra de proposiciones — nunca con tabla de verdad por fuerza bruta. Truco formal: si $x$ es la proposición "X es caballero" y $S$ es lo que X declaró, entonces la restricción siempre es $x\leftrightarrow S$ (lo que X dice es verdad exactamente cuando X es caballero).
-{: .note }
+**La isla.** En una isla viven dos tipos de habitantes: los **caballeros**, que siempre dicen la verdad, y los **bribones**, que siempre mienten. Es un escenario de lógica recreativa, aparte del Broche de Zafiro, que popularizó el lógico Raymond Smullyan (ver las Referencias de la lección). Cada declaración se resuelve con las leyes de la tabla de identidades, sin tabla de verdad. Si $x$ es «X es caballero» y $S$ es lo que X declaró, la condición es $x \leftrightarrow S$: lo que X dice es verdad exactamente cuando X es caballero.
 
-**Ítem 18**
-En un cruce de caminos se encuentran dos habitantes, A y B. A declara: *"B es un bribón, o yo soy un bribón."*
+**Ítem 9**
 
-Formalice la declaración de A, plantee la restricción $a\leftrightarrow S$ y simplifíquela por completo aplicando las 13 leyes hasta obtener una conclusión sobre quién es caballero y quién es bribón.
-
-> ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-La restricción se simplifica a $a\land\neg b$: **A es caballero y B es bribón.**
-
-</details>
-
----
-
-**Ítem 19**
-Más adelante, un tercer habitante, C, se acerca y declara: *"Yo soy un bribón."*
-
-Formalice la declaración de C, plantee la restricción $c\leftrightarrow S$ y simplifíquela por completo aplicando las 13 leyes. ¿Qué revela el resultado?
+- (a) En un cruce de caminos se encuentran dos habitantes, A y B. A declara: «B es un bribón, o yo soy un bribón». Con $a$: «A es caballero» y $b$: «B es caballero», plantee la condición $a \leftrightarrow S$ y simplifíquela con las leyes hasta saber quién es caballero y quién es bribón.
+- (b) Un tercer habitante, C, declara: «Yo soy un bribón». Plantee la condición $c \leftrightarrow S$ y simplifíquela. ¿Qué revela el resultado?
 
 > ✍️ *Antes de ver la respuesta: resuelva el procedimiento completo a mano y escriba aquí su resultado final, aunque no esté seguro.*
 >
@@ -387,7 +280,11 @@ Formalice la declaración de C, plantee la restricción $c\leftrightarrow S$ y s
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-La restricción se simplifica a $F$: **contradicción**. Ningún habitante, caballero o bribón, podría hacer esta declaración — la situación es lógicamente imposible.
+(a) La condición $a \leftrightarrow (\neg b \lor \neg a)$ se simplifica a $a \land \neg b$: **A es caballero y B es bribón.** Ruta: la Equivalencia da dos condicionales; $a \rightarrow (\neg b \lor \neg a)$ queda $\neg a \lor \neg b$ (Implicación, Asociatividad, Idempotencia) y $(\neg b \lor \neg a) \rightarrow a$ queda $a$ (Implicación, De Morgan, Doble negación, Absorción). Luego $(\neg a \lor \neg b) \land a$ se expande (Distributividad), $a \land \neg a$ da $F$ (Complemento) y la Identidad deja $a \land \neg b$.
+
+(b) La condición $c \leftrightarrow \neg c$ se simplifica a $F$: es una **contradicción**. Con la Equivalencia y la Implicación queda $(\neg c \lor \neg c) \land (\neg(\neg c) \lor c)$, que la Idempotencia y la Doble negación reducen a $\neg c \land c$, y el Complemento, a $F$. Ningún habitante, caballero o bribón, puede hacer esa declaración.
+
+*Si falló: 1.4, Parte II (la Equivalencia), Parte IV (simplificar) y Parte VI.*
 
 </details>
 
@@ -395,110 +292,38 @@ La restricción se simplifica a $F$: **contradicción**. Ningún habitante, caba
 
 ## Cierre — Autodiagnóstico
 
-Antes de revisar el solucionario completo, complete esta tabla contando cuántos ítems de cada serie declaró con cada nivel de confianza (según lo que marcó en cada 🎯).
+Para cada serie, cuente cuántos ítems resolvió bien y marque si falló alguno habiendo declarado confianza alta.
 
-| Serie | Ítems con confianza Alta | Ítems con confianza Media | Ítems con confianza Baja |
-|---|:---:|:---:|:---:|
-| Calentamiento (1–5) | | | |
-| Serie 1 (6–9) | | | |
-| Serie 2 (10–14) | | | |
-| Serie 3 (15–17) | | | |
-| Reto Final (18–19) | | | |
+| Serie (objetivo de la lección) | Ítems y aciertos | ¿Falló alguno con confianza alta? |
+|:---|:---:|:---:|
+| Calentamiento (nombrar leyes y columnas) | 1: ___ de 1 | |
+| Serie 1 (reescribir y simplificar) | 2, 3: ___ de 2 | |
+| Serie 2 (demostrar, clasificar y refutar) | 4, 5, 6: ___ de 3 | |
+| Serie 3 (combinar con las lecciones 1.1 y 1.3) | 7, 8: ___ de 2 | |
+| Reto Final (modelar y simplificar) | 9: ___ de 1 | |
 
-Responda por escrito, antes de mirar el solucionario:
-
-1. ¿En qué serie concentró más ítems de confianza Baja? ¿Qué ley o concepto concreto necesita repasar?
-2. Al revisar el solucionario, ¿algún ítem que marcó con confianza Alta resultó incorrecto? Eso indica un error de base, no de distracción — priorícelo en su repaso.
-3. ¿Le costó más aplicar las leyes de forma aislada (Calentamiento, Serie 1) o encadenarlas en una demostración completa (Serie 2, Reto Final)?
+> **Cómo leer esta tabla.** El dato más importante no es el conteo de aciertos, sino el cruce entre confianza declarada y resultado real. Preste especial atención a:
+>
+> - **Confianza alta + respuesta incorrecta**: es la señal más importante de esta autoevaluación. Indica un vacío conceptual que usted no percibía como tal. Repase la parte indicada en la respuesta antes de seguir.
+> - **Confianza baja + respuesta correcta**: indica que acertó sin estar seguro de por qué; con práctica, debería ganar seguridad ahí.
+> - Si varios ítems de confianza alta e incorrectos se concentraron en una sola serie, priorice repasar esa serie antes del parcial.
 
 ---
 
 ## Hoja de fórmulas y conceptos clave
 
-*Ficha de bolsillo de `clase4.md`, completada con la notación de las clases que entraron en la Serie 3.*
+**Leyes con dos formas**: las nueve de la tabla de la Parte II, con su columna $\land$ y su columna $\lor$. Las más usadas para cerrar: Identidad ($P \land V \equiv P$, $P \lor F \equiv P$), Dominación ($P \land F \equiv F$, $P \lor V \equiv V$) y Complemento ($P \land \neg P \equiv F$, $P \lor \neg P \equiv V$).
 
-**Regla de oro**: si hay una flecha ($\rightarrow,\leftrightarrow$), conviértala primero (Implicación / Equivalencia) — ninguna otra ley opera sobre ella directamente.
+**Leyes con una forma**: Doble negación, $\neg(\neg P) \equiv P$; Implicación, $P \rightarrow Q \equiv \neg P \lor Q$; Contrarrecíproco, $P \rightarrow Q \equiv \neg Q \rightarrow \neg P$; Equivalencia, $P \leftrightarrow Q \equiv (P \rightarrow Q) \land (Q \rightarrow P)$.
 
-**Las 13 leyes** (todas de doble vía — sirven para expandir o para factorizar):
+**Formato afirmación–razón**: una ley por fila; la razón dice la ley, su columna y el paso, y «(D→I)» si se lee de derecha a izquierda. La Conmutatividad y la Asociatividad del $\land$ y del $\lor$ pueden quedar implícitas; sobre $\rightarrow$, nunca.
 
-Conmutatividad · Asociatividad · Distributividad · Idempotencia · Doble negación · De Morgan · Identidad · Dominación · Absorción · Complemento · Implicación ($p\to q\equiv\neg p\lor q$) · Contrarrecíproco ($p\to q\equiv\neg q\to\neg p$) · Equivalencia ($p\leftrightarrow q\equiv(p\to q)\land(q\to p)$).
+**Clasificar**: si la cadena llega a $V$, tautología; si llega a $F$, contradicción; si no llega a ninguna de las dos, la cadena no decide: es contingencia exactamente cuando hay dos filas testigo (una da 1 y otra da 0). Una sola fila testigo refuta una equivalencia. La negación de un condicional: $\neg(P \rightarrow Q) \equiv P \land \neg Q$.
 
-**Distributividad vs. Absorción**: Distributividad *expande* (dos variables distintas dentro y fuera del paréntesis); Absorción *reduce a una variable* (la misma variable dentro y fuera).
-
-**Formato oficial de demostración**: tabla Afirmación–Razón, cada fila justificada por una ley concreta sobre un operador concreto, referenciando el paso anterior.
-
-**Negación de un condicional**: $\neg(p\rightarrow q)\equiv p\land\neg q$ — nunca es otro condicional.
-
-**De la Serie 3 — recordatorios de clases anteriores:**
-
-- **Necesidad/Suficiencia** (clase3.md): $p$ es suficiente para $q$ exactamente cuando $p\to q$ es verdadero en todos los casos, y necesaria exactamente cuando $q\to p$ lo es.
-- **Protocolo de 6 pasos para tablas de verdad** (clase2.md): identificar variables → calcular filas ($2^n$) → construir columnas de variables → agregar columnas auxiliares → evaluar respetando jerarquía → validar.
-- **Clasificación** (clase2.md): columna final toda $V$ → Tautología. Toda $F$ → Contradicción. Mezcla de $V$ y $F$ → Contingencia.
-- **Proceso de traducción, 3 pasos** (clase1.md): identificar conectores → definir variables → ensamblar fórmula.
+**Complemento — de las lecciones 1.1 y 1.3 (para la Serie 3):** «$q$ si $p$» y «$p$ es suficiente para $q$» se escriben $p \rightarrow q$. Original $p \rightarrow q$ $\equiv$ contrarrecíproco $\neg q \rightarrow \neg p$; recíproco $q \rightarrow p$ $\equiv$ inverso $\neg p \rightarrow \neg q$.
 
 ---
 
-## Solucionario completo
+*Declaración de uso de IA: este documento se elaboró con asistencia de modelos de IA (Claude y Gemini) a partir de las notas de clase del curso. La revisión del profesor está pendiente y se hará al completar los cuatro módulos. Los resultados matemáticos se verificaron con scripts de Python.*
 
-<details markdown="1">
-<summary><b>Presione aquí para ver todas las respuestas — Calentamiento</b></summary>
-
-**Ítem 1.** El número de filas crece como $2^n$; el enfoque axiomático no depende de eso.
-
-**Ítem 2.** $a\land b$ (Idempotencia).
-
-**Ítem 3.** $c\lor d$ (Doble negación).
-
-**Ítem 4.** $V$ (Dominación).
-
-**Ítem 5.** $m\land n$ (Identidad).
-
-</details>
-
-<details markdown="1">
-<summary><b>Presione aquí para ver todas las respuestas — Serie 1</b></summary>
-
-**Ítem 6.** $\neg x\lor y$ (Implicación).
-
-**Ítem 7.** $v\rightarrow\neg u$ (Contrarrecíproco).
-
-**Ítem 8.** $(g\rightarrow h)\land(h\rightarrow g)$ (Equivalencia).
-
-**Ítem 9.** $k$ (Absorción).
-
-</details>
-
-<details markdown="1">
-<summary><b>Presione aquí para ver todas las respuestas — Serie 2</b></summary>
-
-**Ítem 10.** $a\lor b$ (Implicación/De Morgan sobre la negación del condicional, luego Distributividad, Complemento e Identidad).
-
-**Ítem 11.** $e\lor\neg f$ (De Morgan, Distributividad, Complemento, Identidad).
-
-**Ítem 12.** Equivalencia confirmada: $(g\land\neg h)\rightarrow h \equiv g\rightarrow h$ (Implicación, De Morgan, Doble negación, Asociatividad, Idempotencia, Implicación inversa).
-
-**Ítem 13.** Tautología ($\equiv V$) (Implicación, De Morgan, Conmutatividad/Asociatividad, Complemento, Dominación).
-
-**Ítem 14.** Tautología ($\equiv V$) — Silogismo Hipotético (Implicación, De Morgan, reagrupación).
-
-</details>
-
-<details markdown="1">
-<summary><b>Presione aquí para ver todas las respuestas — Serie 3</b></summary>
-
-**Ítem 15.** (a) $p\rightarrow q$. (b) $\neg q\rightarrow\neg p$. (c) $p\land\neg q$.
-
-**Ítem 16.** Simplificación: $\neg r\lor s$. Clasificación: contingencia (confirmado con tabla de verdad de 4 filas).
-
-**Ítem 17.** $(w\lor x)\rightarrow\neg t \;\equiv\; (\neg w\land\neg x)\lor\neg t$.
-
-</details>
-
-<details markdown="1">
-<summary><b>Presione aquí para ver todas las respuestas — Reto Final</b></summary>
-
-**Ítem 18.** $a\land\neg b$: A es caballero, B es bribón.
-
-**Ítem 19.** $F$: contradicción. Ningún habitante podría hacer esa declaración.
-
-</details>
+*Las referencias a obras y personajes de la cultura popular se usan con fines pedagógicos; sus derechos pertenecen a sus titulares.*

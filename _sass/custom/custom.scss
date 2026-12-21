@@ -58,3 +58,98 @@ summary {
     padding: 0.25rem 0.5rem;
   }
 }
+// Tablas afirmación–razón (Paso · Afirmación · Razón): el paso estrecho y sin el ancho mínimo del tema;
+// en pantallas angostas cada fila se apila: el número a la izquierda, la afirmación y debajo su razón.
+.main-content table.tabla-razon {
+  th,
+  td {
+    min-width: 0;
+    padding: 0.25rem 0.5rem;
+  }
+
+  th:first-child,
+  td:first-child {
+    width: 2.5rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 31.25rem) {
+    display: block;
+
+    thead,
+    tbody {
+      display: block;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    th:first-child,
+    td:first-child {
+      grid-row: span 2;
+      width: auto;
+      padding-left: 0.25rem;
+      padding-right: 0.25rem;
+    }
+
+    th:nth-child(2),
+    td:nth-child(2) {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    th:nth-child(3),
+    td:nth-child(3) {
+      grid-column: 2;
+      padding-top: 0.1rem;
+      font-size: 0.875em;
+    }
+  }
+}
+// Tabla de leyes (Nombre · y (∧) · o (∨)): sin el ancho mínimo del tema; en pantallas angostas cada fila se apila:
+// el nombre arriba y debajo las dos formas, cada una con su columna como etiqueta.
+.main-content table.tabla-leyes {
+  th,
+  td {
+    min-width: 0;
+    padding: 0.25rem 0.5rem;
+  }
+
+  @media (max-width: 31.25rem) {
+    display: block;
+
+    thead {
+      display: none;
+    }
+
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    td:first-child {
+      font-weight: bold;
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    td:nth-child(2) {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    td:nth-child(2)::before {
+      content: "y (\2227): ";
+      font-size: 0.875em;
+    }
+
+    td:nth-child(3)::before {
+      content: "o (\2228): ";
+      font-size: 0.875em;
+    }
+  }
+}

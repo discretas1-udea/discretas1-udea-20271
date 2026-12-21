@@ -578,7 +578,7 @@ Holmes centra sus sospechas en el Sr. Finch y el Coronel Whitmore, aunque los av
 > ```
 {: .tip }
 
-**¿Es práctico?** Las tablas demuestran cualquier equivalencia, pero crecen rápido: las cinco variables del caso ($F$, $L$, $S$, $E$, $R$) ya piden $2^5 = 32$ filas; con 6, 64; con 10, 1.024. Las equivalencias sirven para demostrar y simplificar fórmulas, y más adelante para decidir si un argumento es válido; falta una forma de usarlas sin construir la tabla. *«Tengo las piezas, pero todavía no la ecuación que las una»*, dice Holmes, guardando su libreta. Esa ecuación, y el nombre del culpable, se construyen en la [lección 1.4]({{ '/lessons/mod1/clase4/' | relative_url }}).
+**¿Es práctico?** Las tablas demuestran cualquier equivalencia, pero crecen rápido: las cinco variables del caso ($F$, $L$, $S$, $E$, $R$) ya piden $2^5 = 32$ filas; con 6, 64; con 10, 1.024. Las equivalencias sirven para demostrar y simplificar fórmulas, y más adelante para decidir si un argumento es válido; falta una forma de usarlas sin construir la tabla. *«Tengo las piezas, pero todavía no la ecuación que las una»*, dice Holmes, guardando su libreta. Esa ecuación se construye en la [lección 1.4]({{ '/lessons/mod1/clase4/' | relative_url }}); el nombre del culpable, en la [lección 1.5]({{ '/lessons/mod1/clase5/' | relative_url }}).
 
 ---
 

@@ -149,7 +149,7 @@ La forma condicional es clave: convierte todo el argumento en **una sola proposi
 
 $$(P_1\land P_2\land\cdots\land P_n)\rightarrow Q$$
 
-Y aquí está el puente con lo que ya sabe: **el argumento es válido si, y solo si, esta proposición es una tautología**. Validar un argumento se reduce a comprobar una tautología — algo que ya domina desde la Clase 3.
+Y aquí está el puente con lo que ya sabe: **el argumento es válido si, y solo si, esta proposición es una tautología**. Validar un argumento se reduce a comprobar una tautología — algo que ya domina desde la lección 1.2.
 
 ## I.4 Identificar premisas y conclusión en lenguaje natural
 
