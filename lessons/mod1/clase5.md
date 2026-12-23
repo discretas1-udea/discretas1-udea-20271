@@ -37,7 +37,7 @@ Entre quienes trabajaban en ese equipo estaba **Grace Hopper** (Figura 2), matem
 
 <img src="{{ '/assets/images/lessons/mod1/clase5/grace-hopper.jpg' | relative_url }}" alt="Retrato de Grace Hopper con el uniforme de gala de la Marina de los Estados Unidos y la gorra de oficial, delante de una bandera." width="260">
 
-*Figura 2. Grace Hopper en 1984, con el grado de comodoro. Retrato oficial de la Marina de los Estados Unidos; dominio público.*
+*Figura 2. Grace Hopper en 1984, con el grado de comodoro. Retrato oficial de la Marina de los Estados Unidos (Naval History and Heritage Command, NH 96919-KN); dominio público.*
 
 **Nota histórica honesta.** La anécdota de la polilla es real y esa bitácora se conserva hoy en el Smithsonian. Sin embargo, el término *bug* («bicho», en el sentido de fallo técnico) ya se usaba antes en ingeniería —se le atribuye incluso a Thomas Edison—, y hay cierto debate sobre quién exactamente halló la polilla ese día. Lo tomamos como lo que es: una buena historia, no un dato absoluto. Lo que sí es indiscutible es el método.
 
@@ -286,7 +286,7 @@ La columna $F$ es la forma condicional, $(① \land ②) \rightarrow (p \rightar
 
 Está en forma condicional: la conjunción de las premisas implica la conclusión. En forma estándar, las premisas $B$, $(B \land C) \rightarrow \neg A$ y $B \rightarrow C$ sobre la línea y $\therefore\ \neg A$ debajo; en forma simbólica, $B,\ (B \land C) \rightarrow \neg A,$ $B \rightarrow C \vdash \neg A$. La primera premisa, ①, es la propia columna $B$; las otras dos son ② $(B \land C) \rightarrow \neg A$ y ③ $B \rightarrow C$:
 
-| $A$ | $B$ | $C$ | ② | ③ | $\neg A$ |
+| $A$ | $B$ (①) | $C$ | ② | ③ | $\neg A$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | 0 | 0 | 0 | 1 | 1 | 1 |
 | 0 | 0 | 1 | 1 | 1 | 1 |
@@ -368,7 +368,7 @@ En Modus Ponens se afirma el **antecedente** ($p$) para obtener el consecuente (
 
 Los renglones críticos son 00 y 01, y en el 01 la conclusión vale 0: **no es válido**. Es el mismo renglón que refuta al sombrero: $p$ falsa y $q$ verdadera. La Figura 5 reúne las cuatro jugadas sobre $p \rightarrow q$.
 
-![Cuadrícula de dos por dos con las cuatro formas de razonar desde un condicional p → q. Arriba, afirmar el antecedente (de p, concluir q): válida, Modus Ponens; y negar el consecuente (de no q, concluir no p): válida, Modus Tollens. Abajo, afirmar el consecuente (de q, concluir p) y negar el antecedente (de no p, concluir no q): falacias, las dos refutadas por el renglón p = 0, q = 1.]({{ '/assets/images/lessons/mod1/clase5/f5-jugadas.svg' | relative_url }})
+![Cuadrícula de dos por dos con las cuatro formas de razonar desde un condicional «si p, entonces q». Arriba, afirmar el antecedente (de p, concluir q): válida, Modus Ponens; y negar el consecuente (de no q, concluir no p): válida, Modus Tollens. Abajo, afirmar el consecuente (de q, concluir p) y negar el antecedente (de no p, concluir no q): falacias, las dos refutadas por el renglón p = 0, q = 1.]({{ '/assets/images/lessons/mod1/clase5/f5-jugadas.svg' | relative_url }})
 
 *Figura 5. Las cuatro jugadas sobre $p \rightarrow q$: dos reglas arriba y dos falacias abajo, refutadas por el mismo renglón.*
 
@@ -436,12 +436,12 @@ Piénselo como el enfoque axiomático de la [lección 1.4]({{ '/lessons/mod1/cla
 | **Adición** | Si algo es verdad, «eso o cualquier cosa» también. | $\dfrac{p}{\therefore\; p \lor q}$ |
 | **Conjunción** | Dos verdades se pueden unir en una sola. | $\dfrac{p,\ q}{\therefore\; p \land q}$ |
 | **Prueba de división por casos** | Si mis dos opciones llevan al mismo sitio, ese sitio es seguro. | $\dfrac{p \lor q,\ p \rightarrow r,\ q \rightarrow r}{\therefore\; r}$ |
-| **Resolución** | Se cancela una variable que aparece afirmada en una y negada en la otra; queda el resto. | $\dfrac{\neg p \lor r,\ p \lor q}{\therefore\; q \lor r}$ |
+| **Resolución** | Se cancela una fórmula que aparece afirmada en una y negada en la otra; queda el resto. | $\dfrac{\neg p \lor r,\ p \lor q}{\therefore\; q \lor r}$ |
 {: .tabla-reglas }
 
 Los dos silogismos se citan en las demostraciones como Silogismo hipotético y Eliminación.
 
-Como las leyes de la 1.4, las reglas valen con cualquier fórmula en lugar de $p$, $q$ y $r$: en la Resolución, por ejemplo, $p$ puede ser $\neg s$ o $(a \land b)$. Lo que no se puede es cancelar dos variables a la vez: de $p \lor q$ y $\neg p \lor \neg q$, cancelando $p$ y $q$ no quedaría nada, como si las dos fueran incompatibles; pero son verdaderas juntas con $p = 1$ y $q = 0$.
+Como las leyes de la 1.4, las reglas valen con cualquier fórmula en lugar de $p$, $q$ y $r$: en la Resolución, por ejemplo, $p$ puede ser $\neg s$ o $(a \land b)$. Lo que no se puede es cancelar dos fórmulas a la vez: de $p \lor q$ y $\neg p \lor \neg q$, cancelando $p$ y $q$ no quedaría nada, como si las dos fueran incompatibles; pero son verdaderas juntas con $p = 1$ y $q = 0$.
 
 **Ejemplo resuelto (justificación) — Modus Tollens es válido.** Compruébelo con su tabla.
 
@@ -722,7 +722,7 @@ Una demostración no es única: el mismo argumento se demuestra en 16 filas con 
 > **Error común — perder la negación al aplicar la Implicación.** En el ejemplo de las reglas y leyes, la fila 7 aplica la Implicación a la premisa (e), $(\neg p \land r) \rightarrow \neg s$, y cambia $A \rightarrow B$ por $\neg A \lor B$ con $A = \neg p \land r$: la negación cubre **todo** el antecedente, $\neg(\neg p \land r) \lor \neg s$. Escribir $(\neg p \land r) \lor \neg s$ pierde esa negación y cambia la fila: con $p = 1$, $r = 1$ y $s = 1$, la premisa (e) vale 1 y la fila mal escrita vale 0.
 {: .warning }
 
-> **Error común — una razón que no produce la fila.** Antes de escribir una razón, compruebe que la regla o la ley da exactamente esa fila con los pasos citados. La Resolución necesita una variable afirmada en una fila y negada en la otra: en la fila 15 de ese mismo ejemplo se cancela $r$, negada en (11) y afirmada en (14); citar (12) y (14), donde $r$ aparece afirmada en las dos, no produce nada. Y De Morgan se nombra por el conectivo que se niega: la fila 8 niega un $\land$, así que es De Morgan para el $\land$, aunque el resultado tenga $\lor$.
+> **Error común — una razón que no produce la fila.** Antes de escribir una razón, compruebe que la regla o la ley da exactamente esa fila con los pasos citados. La Resolución necesita una fórmula afirmada en una fila y negada en la otra: en la fila 15 de ese mismo ejemplo se cancela $r$, negada en (11) y afirmada en (14); citar (12) y (14), donde $r$ aparece afirmada en las dos, no produce nada. Y De Morgan se nombra por el conectivo que se niega: la fila 8 niega un $\land$, así que es De Morgan para el $\land$, aunque el resultado tenga $\lor$.
 {: .warning }
 
 > **Duda frecuente — ¿hay que usar todas las premisas, y en orden?** No. Las premisas se pueden traer en cualquier orden y citar más de una vez, y una demostración puede dejar premisas sin usar. Lo que no se puede es citar un paso que todavía no se ha escrito.

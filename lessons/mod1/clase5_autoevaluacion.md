@@ -219,7 +219,7 @@ Demuestre con el formato afirmación–razón. Cada una necesita, en algún paso
 
 (b) (1) a (3), las premisas. (4) $\neg(p \land q)$, Modus Tollens en (1) y (2). (5) $\neg p \lor \neg q$, De Morgan para el $\land$ en (4). (6) $\neg(\neg p)$, Doble negación (D→I) en (3). (7) $\neg q$, Eliminación en (5) y (6).
 
-(c) (1) y (2), las premisas. (3) $p \rightarrow q$, Implicación (D→I) en (1). (4) $q$, Modus Ponens en (3) y (2).
+(c) (1) y (2), las premisas. (3) $p \rightarrow q$, Implicación (D→I: de $\neg p \lor q$ a $p \rightarrow q$) en (1). (4) $q$, Modus Ponens en (3) y (2).
 
 *Si falló: 1.5, Parte VI.*
 
@@ -261,7 +261,7 @@ Cada demostración tiene una fila mal justificada. Diga cuál es, por qué falla
 
 (a) Falla la fila 2: la Implicación niega **todo** el antecedente. Lo correcto es $\neg(\neg p \land r) \lor \neg s$. Con $p = 1$, $r = 1$, $s = 1$, la premisa vale 1 y la fila mal escrita vale 0.
 
-(b) Falla la fila 4: (2) y (3) no tienen una variable afirmada en una y negada en la otra, así que la Resolución no se aplica. La fila $q \lor r$ sale de (1) y (3), que cancelan $p$: «Resolución en (1) y (3)». La fila 5 queda bien.
+(b) Falla la fila 4: (2) y (3) no tienen una fórmula afirmada en una y negada en la otra, así que la Resolución no se aplica. La fila $q \lor r$ sale de (1) y (3), que cancelan $p$: «Resolución en (1) y (3)». La fila 5 queda bien.
 
 *Si falló: 1.5, Parte VI (los dos Errores comunes).*
 
