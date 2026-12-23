@@ -26,7 +26,7 @@ La sesión pasada, el ingeniero del gallinero terminó su tablero de monitoreo c
 
 > *"Existe un pollo, un tornillo y una batería tales que el tornillo y la batería pertenecen al mismo pollo, y los tres fallan a la vez."*
 
-Dejamos ahí un vacío explícito: sabíamos escribir varios cuantificadores **independientes** en una misma fórmula (como en $\neg\exists x\ C(x) \land \neg\exists y\ T(y)$, donde cada uno abre y cierra su propio alcance sin depender del otro), pero no sabíamos **anidar** cuantificadores — escribir uno *dentro* del alcance de otro. **Ese vacío sigue abierto**: es material denso, se presta a confusiones, y merece su propia sesión completa la próxima clase. Lo que sí resolvemos hoy son otras piezas que también faltaban: qué hacer cuando queremos decir que existe **exactamente un** objeto con cierta propiedad, y por qué el valor de verdad de una afirmación cuantificada puede cambiar por completo según el universo que elijamos — algo que ya intuimos en el Ejercicio propuesto P10 de la sesión pasada, pero que hoy formalizamos con una técnica de refutación con nombre propio.
+Dejamos ahí un vacío explícito: sabíamos escribir varios cuantificadores **independientes** en una misma fórmula (como en $\neg\exists x\ C(x) \land \neg\exists y\ T(y)$, donde cada uno abre y cierra su propio alcance sin depender del otro), pero no sabíamos **anidar** cuantificadores — escribir uno *dentro* del alcance de otro. **Ese vacío sigue abierto**: es material denso, se presta a confusiones, y merece su propia sesión completa la próxima clase. Lo que sí resolvemos hoy son otras piezas que también faltaban: qué hacer cuando queremos decir que existe **exactamente un** objeto con cierta propiedad, y por qué el valor de verdad de una afirmación cuantificada puede cambiar por completo según el universo que elijamos — algo que ya intuimos en el Ejercicio propuesto P15 de la [2.1]({{ '/lessons/mod2/clase6/' | relative_url }}), Parte VIII, pero que hoy formalizamos con una técnica de refutación con nombre propio.
 
 ---
 
@@ -133,7 +133,7 @@ El número $2$ cumple $P$: es par y primo. Y es el **único**: si $n>2$ es par, 
 
 ## II.1 La misma fórmula, universos distintos
 
-Ya habíamos visto (Ejercicio propuesto P10 de la sesión anterior) que una misma afirmación cuantificada puede ser verdadera en un universo y falsa en otro. Formalicémoslo con tres casos que muestran las distintas combinaciones posibles.
+Ya habíamos visto (Ejercicio propuesto P15 de la [2.1]({{ '/lessons/mod2/clase6/' | relative_url }}), Parte VIII) que una misma afirmación cuantificada puede ser verdadera en un universo y falsa en otro. Formalicémoslo con tres casos que muestran las distintas combinaciones posibles.
 
 Sea el predicado $P(x)$: *"x < 2"*.
 

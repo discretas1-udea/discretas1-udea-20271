@@ -1,24 +1,24 @@
 ---
 layout: default
-title: Autoevaluación 06 - Introducción a la lógica cuantificacional
-parent: Introducción a la logica cuantificacional
+title: Autoevaluación 06 - 2.1 Introducción a la lógica cuantificacional
+parent: 2.1 Introducción a la lógica cuantificacional
 nav_order: 1
+math: mathjax
 ---
 
 ![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
 
-# 📝 Autoevaluación — De Proposiciones a Predicados
+# Autoevaluación — Introducción a la lógica cuantificacional
+{: .no_toc }
+### Matemáticas Discretas 1 · Módulo 2: Lógica Cuantificacional
 {: .no_toc }
 
-*Práctica de la Clase 06 · Matemáticas Discretas 1 · Universidad de Antioquia*
-*[Volver a las notas de clase]({{ '/lessons/mod2/clase6/' | relative_url }})*
+*Complemento de práctica de: [2.1 Introducción a la lógica cuantificacional]({{ '/lessons/mod2/clase6/' | relative_url }})*
 
----
+Las traducciones usan las formas A, E, I, O de la Parte VI y los valores de verdad se escriben V y F. Escriba su resultado y declare su nivel de confianza; solo entonces revele la respuesta para comparar, como haría con el apéndice de respuestas de un libro de texto.
 
-Esta autoevaluación es para practicar **a mano**, como cuando estudia de un libro. Cada ítem incluye un espacio para escribir su intento y declarar su nivel de confianza *antes* de ver la respuesta. La respuesta que se revela es **solo el resultado final** — el desarrollo completo lo debe construir usted.
-
-> **Cómo aprovechar esta práctica.** Resuelva cada ítem completo antes de desplegar la respuesta. Si su resultado coincide, verifique igual que su *razonamiento* fue correcto — sobre todo el emparejamiento cuantificador–conectivo, que es el error más común de este tema. Si no coincide, no mire la respuesta de inmediato: vuelva a intentarlo.
-{: .tip }
+> **Resuélvala con lápiz y papel, sin IA.** Esta autoevaluación mide lo que usted puede hacer por su cuenta. Si copia los ítems en un chat de IA quizá obtenga respuestas, correctas o no, pero las lagunas seguirán ahí. Si quiere usar la IA, úsela después: para que le explique por qué falló un ítem que ya intentó.
+{: .warning }
 
 ## Tabla de Contenidos
 {: .no_toc .text-delta }
@@ -28,75 +28,51 @@ Esta autoevaluación es para practicar **a mano**, como cuando estudia de un lib
 
 ---
 
-## 🔥 Calentamiento
+## Calentamiento
 
-Reconocimiento rápido de conceptos. Un concepto por ítem.
+**Ítem 1**
 
-**Ítem 1.** El técnico afirma una sola proposición: $p:$ *"Todos los servidores del clúster responden correctamente"*. Con base **únicamente** en $p$, ¿se puede deducir que *"el servidor srv3 responde correctamente"*? Explique en una frase por qué sí o por qué no.
+- (a) El técnico afirma una sola proposición, $p$: «Todos los servidores del clúster responden correctamente». Con base **únicamente** en $p$, ¿se puede deducir en lógica proposicional que «el servidor srv3 responde correctamente»? Explique en una frase por qué sí o por qué no.
+- (b) Separe el sujeto y el predicado de «El servidor srv3 responde correctamente» y escríbala con un predicado.
 
-> ✍️ *Antes de ver la respuesta: escriba su explicación.*
+> ✍️ *Antes de ver la respuesta: escriba su resultado, aunque no esté seguro.*
 >
 > _______________________
 
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
+> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-No se puede deducir. $p$ es una única proposición atómica — una "caja cerrada" — y la lógica proposicional no ve su contenido interno; no "sabe" que srv3 es uno de los servidores de los que habla $p$. No hay ninguna relación lógica formal entre $p$ y una afirmación sobre srv3 en particular.
+(a) No se puede. $p$ es una caja cerrada: la lógica proposicional no ve su contenido y no «sabe» que srv3 es uno de los servidores de los que habla $p$. En lógica de predicados sí: de $\forall x\ (servidor(x) \rightarrow responde(x))$ y $servidor(srv3)$ se sigue $responde(srv3)$.
 
-En lógica de predicados sí sería posible: si se modela como $\forall x\,(servidor(x) \rightarrow responde(x))$ y $srv3$ es una constante del universo con $servidor(srv3)$ verdadero, la propia definición del cuantificador universal — que la propiedad vale para **todos** los objetos del universo, sin excepción — ya garantiza $responde(srv3)$. Esa es, precisamente, la limitación de la Parte I que motiva pasar de proposiciones a predicados.
+(b) Sujeto: «el servidor srv3»; predicado: «responde correctamente». Con $responde(x)$: $responde(srv3)$.
+
+*Si falló (a) o (b): 2.1, Parte I (la versión con predicados, en la Parte III).*
 
 </details>
 
 ---
 
-**Ítem 2.** Sea el universo los procesos activos del sistema, $U = \lbrace proc1, proc2, \dots, proc6\rbrace $, y el predicado $activo(x)$. Clasifique cada elemento: (i) el conjunto $U$; (ii) el símbolo $x$ en $activo(x)$; (iii) $proc3$.
+**Ítem 2**
 
-> ✍️ *Antes de ver la respuesta: clasifique (i), (ii) y (iii).*
+- (a) Con el universo de los procesos activos, $U = \lbrace proc1, proc2, \dots, proc6\rbrace $, y el predicado $activo(x)$, clasifique: (i) el conjunto $U$; (ii) la $x$ de $activo(x)$; (iii) el símbolo $proc3$.
+- (b) Diga la aridad (unitario, binario o ternario) de: (i) $primo(x)$; (ii) $conectado(x, y)$; (iii) $envio(x, y, z)$.
+
+> ✍️ *Antes de ver la respuesta: escriba su resultado, aunque no esté seguro.*
 >
 > _______________________
 
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
+> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-(i) Universo / dominio del discurso. (ii) Variable (representa a cualquier objeto del dominio). (iii) Constante (nombra a un objeto específico y fijo del universo).
+(a) (i) Universo (dominio del discurso). (ii) Variable: representa a cualquier objeto del universo. (iii) Constante: el símbolo nombra al objeto proc3, que es fijo.
 
-</details>
+(b) (i) Unitario. (ii) Binario. (iii) Ternario.
 
----
-
-**Ítem 3.** Clasifique la aridad (unitario, binario o ternario) de cada predicado: (a) $primo(x)$; (b) $conectado(x, y)$; (c) $envio(x, y, z)$.
-
-> ✍️ *Antes de ver la respuesta: clasifique los tres.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-(a) Unitario — propiedad de un objeto. (b) Binario — relación entre dos objetos. (c) Ternario — relación entre tres objetos.
-
-</details>
-
----
-
-**Ítem 4.** En el enunciado *"Existe al menos un sensor sin batería"*, ¿qué cuantificador corresponde? Escriba cómo se lee el símbolo.
-
-> ✍️ *Antes de ver la respuesta: identifique el cuantificador y su lectura.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-Cuantificador existencial, $\exists x$. Se lee "existe al menos un $x$ tal que…".
+*Si falló (a) o (b): 2.1, Parte II.*
 
 </details>
 
@@ -104,88 +80,76 @@ Cuantificador existencial, $\exists x$. Se lee "existe al menos un $x$ tal que�
 
 ## Serie 1 — Repeticiones básicas
 
-Un paso de método por ítem.
+**Ítem 3**
 
-**Ítem 5.** Sea el predicado $Q(x):\ x$ *es primo*, con universo los enteros positivos. Clasifique cada expresión como **función proposicional** o **proposición** (y en este último caso, indique V o F): (a) $Q(x)$; (b) $Q(7)$; (c) $Q(9)$; (d) $\exists x\, Q(x)$.
+- (a) Con $U = \lbrace 1, 2, \dots, 10\rbrace $ y $multiplo3(x)$: «$x$ es múltiplo de 3», escriba por extensión el conjunto de verdad $\lbrace \ x \in U \mid multiplo3(x)\ \rbrace $.
+- (b) En ese mismo universo, dé el valor de $\forall x\ multiplo3(x)$ y de $\exists x\ multiplo3(x)$.
+- (c) En «Existe al menos un sensor sin batería», ¿qué cuantificador corresponde y cómo se lee su símbolo?
 
-> ✍️ *Antes de ver la respuesta: clasifique las cuatro.*
+> ✍️ *Antes de ver la respuesta: escriba su resultado, aunque no esté seguro.*
 >
 > _______________________
 
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
+> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-(a) Función proposicional (variable libre). (b) Proposición verdadera (7 es primo). (c) Proposición falsa (9 = 3×3). (d) Proposición verdadera (existen enteros positivos primos).
+(a) $\lbrace 3, 6, 9\rbrace $.
+
+(b) $\forall x\ multiplo3(x) = F$ (1 no es múltiplo de 3); $\exists x\ multiplo3(x) = V$ (3 lo es).
+
+(c) El existencial, $\exists x$: «existe al menos un $x$ tal que…».
+
+*Si falló (a), (b) o (c): 2.1, Parte III.*
 
 </details>
 
 ---
 
-**Ítem 6.** Sea el universo $U = \lbrace 1, 2, \dots, 10\rbrace $ y el predicado $primo(x)$. Determine por extensión el conjunto de verdad $\lbrace \,x \in U \mid primo(x)\,\rbrace $.
+**Ítem 4**
 
-> ✍️ *Antes de ver la respuesta: liste los elementos.*
+- (a) Con $S(x)$: «$x$ es par» sobre los enteros positivos, clasifique como función proposicional o proposición (y en este caso, V o F): (i) $S(x)$; (ii) $S(8)$; (iii) $S(7)$; (iv) $\exists x\ S(x)$.
+- (b) Con $M(x, y)$: «$x \le y$» sobre los enteros, ¿$\forall x\ M(x, y)$ es una proposición? ¿Por qué?
+
+> ✍️ *Antes de ver la respuesta: escriba su resultado, aunque no esté seguro.*
 >
 > _______________________
 
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
+> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-$\lbrace 2, 3, 5, 7\rbrace $.
+(a) (i) Función proposicional ($x$ libre). (ii) Proposición verdadera. (iii) Proposición falsa. (iv) Proposición verdadera (2 es par).
+
+(b) No: es una función proposicional. El cuantificador liga $x$, pero $y$ sigue libre.
+
+*Si falló (a) o (b): 2.1, Parte IV.*
 
 </details>
 
 ---
 
-**Ítem 7.** Traduzca a lógica de predicados: *"Todo estudiante matriculado tiene un usuario activo."* Defina primero su diccionario de predicados.
+**Ítem 5**
 
-> ✍️ *Antes de ver la respuesta: defina predicados y traduzca.*
+- (a) Con $P(x)$: «$x$ es un servidor» y $R(x)$: «$x$ está en producción», escriba la expresión compuesta «$x$ es un servidor y está en producción». Luego evalúela para la constante $srvA$, sabiendo que srvA es un servidor que no está en producción.
+- (b) Diga sobre qué opera y qué produce cada símbolo: $\neg$, $par(x)$, $doble(x)$.
+
+> ✍️ *Antes de ver la respuesta: escriba su resultado, aunque no esté seguro.*
 >
 > _______________________
 
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
+> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-Con $matriculado(x)$: "$x$ está matriculado" y $activo(x)$: "$x$ tiene usuario activo": $\forall x\,\bigl(matriculado(x) \rightarrow activo(x)\bigr)$ — forma A.
+(a) $P(x) \land R(x)$, una función proposicional. Instanciada: $P(srvA) \land R(srvA) = V \land F = F$.
 
-</details>
+(b) $\neg$: conectivo; opera sobre proposiciones y produce una proposición. $par(x)$: predicado; opera sobre objetos y, aplicado a ellos, produce una proposición (V o F). $doble(x)$: función; opera sobre objetos y produce un objeto (un número).
 
----
-
-**Ítem 8.** Traduzca a lógica de predicados: *"Algún proceso está bloqueado."*
-
-> ✍️ *Antes de ver la respuesta: defina predicados y traduzca.*
->
-> _______________________
-
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-Con $proceso(x)$ y $bloqueado(x)$: $\exists x\,\bigl(proceso(x) \land bloqueado(x)\bigr)$ — forma I.
-
-</details>
-
----
-
-**Ítem 9.** (a) Sea $P(x):\ x$ *es un servidor* y $R(x):\ x$ *está en producción*. Escriba la expresión compuesta para *"$x$ es un servidor y está en producción"*, y evalúela para la constante $srvA$. (b) Clasifique en una tabla de verificación de tipos los siguientes símbolos, indicando sobre qué operan y qué producen: $\neg$, $par(x)$, $doble(x)$.
-
-> ✍️ *Antes de ver la respuesta: resuelva (a) y (b).*
->
-> _______________________
-
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-(a) $P(x) \land R(x)$ (función proposicional); instanciada: $P(srvA) \land R(srvA)$, ya es una proposición (V o F). (b) $\neg$: conectivo, opera sobre proposiciones, produce una proposición. $par(x)$: predicado, opera sobre objetos, produce una proposición (V/F). $doble(x)$: función, opera sobre objetos, produce un objeto.
+*Si falló (a) o (b): 2.1, Parte V.*
 
 </details>
 
@@ -193,196 +157,205 @@ Con $proceso(x)$ y $bloqueado(x)$: $\exists x\,\bigl(proceso(x) \land bloqueado(
 
 ## Serie 2 — Aplicación combinada
 
-Ya no basta una sola idea: hay que combinar herramientas de varias secciones.
+**Ítem 6**
 
-**Ítem 10.** Traduzca a lógica de predicados: *"Ningún archivo corrupto se puede abrir."*
+En (a) a (c), traduzca a lógica de predicados y diga la forma aristotélica; en (d), lea la fórmula en español:
 
-> ✍️ *Antes de ver la respuesta: defina predicados y traduzca.*
+- (a) «Todo estudiante matriculado tiene un usuario activo», con el universo de los estudiantes de la universidad, $matriculado(x)$ y $activo(x)$: «$x$ tiene un usuario activo».
+- (b) «Algún proceso está bloqueado», con el universo de todos los programas y procesos del sistema (no todos son procesos), $proceso(x)$ y $bloqueado(x)$.
+- (c) «Ningún archivo corrupto se puede abrir», con el universo de los archivos del disco, $corrupto(x)$ y $abrible(x)$.
+- (d) Con $C(x)$: «$x$ es comediante», $F(x)$: «$x$ es gracioso» y el universo de las personas, lea en español $\forall x\ (C(x) \land F(x))$.
+
+> ✍️ *Antes de ver la respuesta: escriba su resultado, aunque no esté seguro.*
 >
 > _______________________
 
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
+> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-Con $corrupto(x)$ y $abrible(x)$: $\forall x\,\bigl(corrupto(x) \rightarrow \neg abrible(x)\bigr)$ — forma E.
+(a) $\forall x\ (matriculado(x) \rightarrow activo(x))$: forma A.
+
+(b) $\exists x\ (proceso(x) \land bloqueado(x))$: forma I.
+
+(c) $\forall x\ (corrupto(x) \rightarrow \neg abrible(x))$: forma E.
+
+(d) «Todas las personas son comediantes y graciosas»: no dice «todo comediante es gracioso» (que sería $\forall x\ (C(x) \rightarrow F(x))$), sino algo sobre todo el universo.
+
+*Si falló (a) a (d): 2.1, Parte VI (en (d), el Error común del emparejamiento).*
 
 </details>
 
 ---
 
-**Ítem 11.** Dada la fórmula $\exists x\,\bigl(becado(x) \land destacado(x)\bigr)$, identifique su forma aristotélica y justifique por qué el emparejamiento cuantificador–conectivo es el correcto.
+**Ítem 7**
 
-> ✍️ *Antes de ver la respuesta: identifique la forma y justifique.*
+- (a) Alguien tradujo «Algún sensor está dañado» como $\exists x\ (sensor(x) \rightarrow danado(x))$, con el universo de todos los equipos de la planta. Explique por qué es incorrecta y escriba la correcta.
+- (b) Dada $\exists x\ (becado(x) \land destacado(x))$, con el universo de los estudiantes, diga su forma aristotélica y justifique por qué el emparejamiento cuantificador–conectivo es el correcto.
+
+> ✍️ *Antes de ver la respuesta: escriba su resultado, aunque no esté seguro.*
 >
 > _______________________
 
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
+> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-Forma I (particular afirmativa). El emparejamiento correcto es $\exists$ con $\land$: exige que exista un objeto que cumpla **ambas** propiedades a la vez. Con $\rightarrow$ en su lugar, la fórmula se volvería verdadera de forma trivial apenas existiera un solo objeto que no fuera becado.
+(a) Empareja $\exists$ con $\rightarrow$: la fórmula es verdadera en cuanto exista un solo equipo que **no** sea sensor (antecedente falso, implicación verdadera), aunque ningún sensor esté dañado. Correcta: $\exists x\ (sensor(x) \land danado(x))$.
+
+(b) Forma I. $\exists$ va con $\land$: exige un objeto que cumpla **las dos** propiedades a la vez. Con $\rightarrow$ sería verdadera apenas existiera alguien que no fuera becado.
+
+*Si falló (a) o (b): 2.1, Parte VI.*
 
 </details>
 
 ---
 
-**Ítem 12.** Un estudiante tradujo *"Algún sensor está dañado"* como $\exists x\,\bigl(sensor(x) \rightarrow danado(x)\bigr)$. Explique por qué es incorrecta y escriba la traducción correcta.
+## Serie 3 — El universo y la negación
 
-> ✍️ *Antes de ver la respuesta: explique el error y corrija.*
+**Ítem 8**
+
+- (a) Formalice «Todo programador conoce Python» con dos universos: (i) los programadores; (ii) las personas. Use $programador(x)$ y $python(x)$: «$x$ conoce Python».
+- (b) ¿Es «Toda persona que conoce Python es programadora» equivalente a (a)(ii)? Justifique.
+
+> ✍️ *Antes de ver la respuesta: escriba su resultado, aunque no esté seguro.*
 >
 > _______________________
 
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
+> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-Es incorrecta porque empareja $\exists$ con $\rightarrow$: la fórmula se vuelve verdadera de forma trivial en cuanto exista un solo objeto del universo que **no** sea sensor (antecedente falso ⟹ implicación verdadera), sin que ningún sensor esté realmente dañado. Correcta: $\exists x\,\bigl(sensor(x) \land danado(x)\bigr)$.
+(a) (i) $\forall x\ python(x)$: el universo ya dice «programador», y el predicado sobra. (ii) $\forall x\ (programador(x) \rightarrow python(x))$: forma A, con el predicado que el universo ya no da.
+
+(b) No. Es $\forall x\ (python(x) \rightarrow programador(x))$: invierte la flecha, es el recíproco.
+
+*Si falló (a) o (b): 2.1, Parte VII.*
 
 </details>
 
 ---
 
-**Ítem 13.** Niegue la proposición $\forall x\,\bigl(seguro(x) \land actualizado(x)\bigr)$, dejando el resultado como un existencial (sin el $\neg$ delante del cuantificador). No es necesario simplificar más allá de este paso — el manejo de negaciones se retoma con más profundidad en la próxima clase.
+**Ítem 9**
 
-> ✍️ *Antes de ver la respuesta: escriba la negación.*
+- (a) Niegue $\forall x\ (seguro(x) \land actualizado(x))$ y déjela como un existencial, sin $\neg$ delante del cuantificador; luego aplique De Morgan adentro.
+- (b) Para «Todos manejan bien la presión», con $manejaPresion(x)$, dé un universo donde sea verdadera y diga qué tiene que tener un universo para que sea falsa.
+- (c) Con el universo de los servidores de una red y $responde(x)$: «$x$ responde», ¿«No todos los servidores responden», $\neg\forall x\ responde(x)$, dice lo mismo que «ningún servidor responde»? Escriba la fórmula de esta última.
+
+> ✍️ *Antes de ver la respuesta: escriba su resultado, aunque no esté seguro.*
 >
 > _______________________
 
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
+> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-$\exists x\,\neg\bigl(seguro(x) \land actualizado(x)\bigr)$, aplicando la ley de negación de cuantificadores $\neg\,\forall x\,P(x) \equiv \exists x\,\neg P(x)$.
+(a) $\exists x\ \neg(seguro(x) \land actualizado(x))$, y por De Morgan, $\exists x\ (\neg seguro(x) \lor \neg actualizado(x))$: «hay alguno que no es seguro o no está actualizado».
 
-*Nota: la próxima clase retoma este tipo de negaciones con más profundidad.*
+(b) Verdadera con el universo de las personas que manejan bien la presión (el conjunto de verdad del predicado). Falsa con cualquier universo que tenga al menos una persona que no la maneje bien. La misma fórmula, $\forall x\ manejaPresion(x)$, cambia de valor según el universo. Un universo como «los bomberos» no sirve para que sea verdadera: no garantiza que todos la manejen bien (el Error común de la Parte VIII).
+
+(c) No. $\neg\forall x\ responde(x)$ dice «no todos»: basta un servidor caído. «Ningún servidor responde» es $\neg\exists x\ responde(x)$, que equivale a $\forall x\ \neg responde(x)$ y es más fuerte: todos están caídos.
+
+*Si falló (a), (b) o (c): 2.1, Parte VIII.*
 
 </details>
 
 ---
 
-**Ítem 14.** La afirmación *"Todos manejan bien bajo presión"*, con predicado $manejaPresion(x)$, ¿es verdadera o falsa? Proponga **un universo donde sea verdadera** y **un universo donde sea falsa**.
+## Reto Final — La misión de los Vengadores
 
-> ✍️ *Antes de ver la respuesta: proponga los dos universos.*
->
-> _______________________
+Un caso aplicado. La historia es solo el envoltorio: se resuelve con las herramientas formales de la lección.
 
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
-
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-Depende del universo elegido — no tiene un único valor de verdad. Por ejemplo: verdadera si $U = $ "el equipo de bomberos de una estación" (entrenados para eso); falsa si $U = $ "todos los seres humanos" (muchos no manejan bien la presión). La misma fórmula $\forall x\, manejaPresion(x)$ cambia de valor según el universo.
-
-</details>
-
----
-
-## 🦸 Reto Final — La misión de los Vengadores
-
-Un caso aplicado. La historia es solo el envoltorio: se resuelve con las herramientas formales de la clase.
-
-El universo son los miembros del equipo, $U = \lbrace ironman, capitan, thor, viuda, hulk, ojo\rbrace $ — pertenecer a $U$ no implica estar disponible; eso lo decide el predicado $disponible(x)$, según la tabla de hechos. Los predicados son:
-
-| Predicado | Significado |
-|:---|:---|
-| $tienePoderes(x)$ | "$x$ tiene poderes sobrehumanos (no solo tecnología)" |
-| $esHumano(x)$ | "$x$ es completamente humano" |
-| $disponible(x)$ | "$x$ está disponible para la misión" |
-
-Y la siguiente tabla de hechos conocidos:
+El universo son los miembros del equipo, $U = \lbrace ironman, capitan, thor, viuda, hulk, ojo\rbrace $. Pertenecer a $U$ no implica estar disponible: eso lo dice el predicado $disponible(x)$, según la tabla de hechos. Los predicados son $tienePoderes(x)$: «$x$ tiene poderes sobrehumanos (no solo tecnología)», $esHumano(x)$: «$x$ es completamente humano» y $disponible(x)$: «$x$ está disponible para la misión».
 
 | Vengador | tienePoderes | esHumano | disponible |
 |:---|:---:|:---:|:---:|
-| $thor$ | V | F | V |
-| $hulk$ | V | F | F |
-| $ironman$ | F | V | V |
-| $capitan$ | F | V | V |
-| $viuda$ | F | V | V |
-| $ojo$ | F | V | F |
+| thor | V | F | V |
+| hulk | V | F | F |
+| ironman | F | V | V |
+| capitan | F | V | V |
+| viuda | F | V | V |
+| ojo | F | V | F |
 
-**Ítem 15.** Traduzca las siguientes tres afirmaciones e identifique la forma aristotélica de cada una:
+**Ítem 10**
 
-- (a) *"Todo Vengador disponible tiene poderes sobrehumanos."*
-- (b) *"Ningún Vengador completamente humano tiene poderes sobrehumanos."*
-- (c) *"Algún Vengador disponible tiene poderes sobrehumanos."*
+- (a) Traduzca y diga la forma aristotélica: (i) «Todo Vengador disponible tiene poderes sobrehumanos»; (ii) «Ningún Vengador completamente humano tiene poderes sobrehumanos»; (iii) «Algún Vengador disponible tiene poderes sobrehumanos».
+- (b) Con la tabla, dé el valor de verdad de (i), (ii) y (iii).
+- (c) Con $x = hulk$, evalúe $tienePoderes(x) \land disponible(x)$ y escriba el conjunto de verdad de $tienePoderes(x)$.
+- (d) Niegue (i), déjela como un existencial y diga, con la tabla, si es verdadera o falsa.
 
-> ✍️ *Antes de ver la respuesta: traduzca las tres y clasifique su forma.*
+> ✍️ *Antes de ver la respuesta: escriba su resultado, aunque no esté seguro.*
 >
 > _______________________
 
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
+> 🎯 *Nivel de confianza antes de revelar*: Alto / Medio / Bajo
 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-(a) $\forall x\,\bigl(disponible(x) \rightarrow tienePoderes(x)\bigr)$ — forma A. (b) $\forall x\,\bigl(esHumano(x) \rightarrow \neg tienePoderes(x)\bigr)$ — forma E. (c) $\exists x\,\bigl(disponible(x) \land tienePoderes(x)\bigr)$ — forma I.
+(a) (i) $\forall x\ (disponible(x) \rightarrow tienePoderes(x))$: forma A. (ii) $\forall x\ (esHumano(x) \rightarrow \neg tienePoderes(x))$: forma E. (iii) $\exists x\ (disponible(x) \land tienePoderes(x))$: forma I.
+
+(b) (i) F: $ironman$ está disponible y no tiene poderes. (ii) V: ninguno de los cuatro humanos tiene poderes. (iii) V: $thor$ está disponible y tiene poderes.
+
+(c) $V \land F = F$: hulk no está disponible. $\lbrace thor, hulk\rbrace $.
+
+(d) $\exists x\ (disponible(x) \land \neg tienePoderes(x))$: **verdadera**, con $ironman$ (disponible y sin poderes). Confirma que (i) es falsa.
+
+*Si falló (a): 2.1, Parte VI. Si falló (b): 2.1, Partes III y VIII. Si falló (c): 2.1, Partes III y V. Si falló (d): 2.1, Parte VIII.*
 
 </details>
 
 ---
 
-**Ítem 16.** Usando la tabla de hechos: (a) evalúe $tienePoderes(hulk) \land disponible(hulk)$. (b) Determine el conjunto de verdad de $tienePoderes(x)$ sobre $U$. (c) Niegue la afirmación (a) del Ítem 15 y, con la tabla de hechos, determine si esa negación es verdadera o falsa.
+## Cierre — Autodiagnóstico
 
-> ✍️ *Antes de ver la respuesta: resuelva (a), (b) y (c).*
->
-> _______________________
+Para cada serie, cuente cuántos ítems resolvió bien y marque si falló alguno habiendo declarado confianza alta.
 
-> 🎯 *Nivel de confianza*: Alto / Medio / Bajo
+| Serie (objetivo de la lección) | Ítems y aciertos | ¿Falló alguno con confianza alta? |
+|:---|:---:|:---:|
+| Calentamiento (identificar los bloques) | 1, 2: ___ de 2 | |
+| Serie 1 (conjunto de verdad, cuantificadores, función proposicional y tipos) | 3, 4, 5: ___ de 3 | |
+| Serie 2 (traducir con las formas A, E, I, O) | 6, 7: ___ de 2 | |
+| Serie 3 (justificar el universo y negar) | 8, 9: ___ de 2 | |
+| Reto Final (todo sobre un mismo universo) | 10: ___ de 1 | |
 
-<details markdown="1">
-<summary>Ver respuesta final</summary>
-
-(a) F (V ∧ F = F, porque hulk no está disponible). (b) $\lbrace thor, hulk\rbrace $. (c) $\exists x\,\bigl(disponible(x) \land \neg tienePoderes(x)\bigr)$; es **verdadera**, porque $ironman$ cumple $disponible(ironman)=V$ y $tienePoderes(ironman)=F$. (Esto confirma que la afirmación original del Ítem 15(a) es falsa.)
-
-</details>
+**Señal de alerta útil.** Si en algún ítem declaró confianza **alta** y la respuesta no coincidió, ese es el punto más importante para repasar: no es que no sepa el tema, es que cree saberlo, y ese es el error que más cuesta en un parcial. Repase la Parte que indica el «Si falló» de ese ítem, sobre todo si fue en el emparejamiento de $\forall$ con $\rightarrow$ y de $\exists$ con $\land$.
 
 ---
 
-## ✅ Cierre — Autodiagnóstico
-
-Marque, con honestidad, cómo le fue en cada bloque. Use tanto si acertó como el nivel de confianza que declaró antes de ver cada respuesta — la combinación revela dónde estudiar.
-
-| Bloque | Lo resolví sin dificultad | Dudé pero llegué | Necesito repasar | Tema de la Clase 07 a repasar |
-|:---|:---:|:---:|:---:|:---|
-| Calentamiento | ☐ | ☐ | ☐ | Universo, objeto, variable, constante, cuantificadores (Partes I–III.1) |
-| Serie 1 | ☐ | ☐ | ☐ | Función proposicional vs. proposición, conjunto de verdad, traducción básica, verificación de tipos (Partes II, IV) |
-| Serie 2 | ☐ | ☐ | ☐ | Emparejamiento cuantificador–conectivo, negación de cuantificadores, dependencia del universo (Partes III.2, V.2) |
-| Reto Final | ☐ | ☐ | ☐ | Modelar un caso completo: traducir, evaluar y negar sobre un mismo universo |
-
-> **Señal de alerta útil.** Si en algún ítem declaró confianza **Alta** pero la respuesta no coincidió, ese es el punto más importante para repasar — sobre todo si fue en el emparejamiento $\forall$–$\rightarrow$ / $\exists$–$\land$, que es el error más frecuente de este tema.
-{: .tip }
-
-## 📌 Hoja de fórmulas y conceptos clave
+## Hoja de fórmulas y conceptos clave
 
 | Concepto | Qué es | Ejemplo |
 |:---|:---|:---|
-| Universo / Dominio | Conjunto de todos los objetos sobre los que se razona | $\lbrace proc1, \dots, proc6\rbrace $ |
-| Constante | Símbolo que nombra un objeto específico | $ironman,\ thor$ |
-| Variable | Símbolo que representa cualquier objeto del dominio | $x,\ y,\ z$ |
-| Predicado | Propiedad o relación; produce V o F | $activo(x),\ tecnico(x,y)$ |
+| Universo | Conjunto de todos los objetos sobre los que se razona | $\lbrace proc1, \dots, proc6\rbrace $ |
+| Constante | Símbolo que nombra un objeto específico del universo | $ironman,\ thor$ |
+| Variable | Símbolo que representa cualquier objeto del universo | $x,\ y,\ z$ |
+| Predicado | Propiedad o relación; aplicado a objetos, produce V o F | $activo(proc1)$, $respaldo(proc1, proc2)$ |
 | Función proposicional | Expresión con variables libres; aún no es proposición | $P(x) \land Q(x)$ |
-| Conjunto de verdad | Subconjunto del dominio donde el predicado es verdadero | $\lbrace x \in D \mid primo(x)\rbrace $ |
+| Variable libre y ligada | Ligada, si la alcanza un cuantificador; libre, si no | En $\forall x\ R(x, y)$, $x$ es ligada e $y$, libre |
+| Conjunto de verdad | Subconjunto del universo donde el predicado es verdadero | $\lbrace x \in U \mid primo(x)\rbrace $ |
 
 **Verificación de tipos:** los **conectivos** operan sobre proposiciones y producen una proposición; los **predicados** operan sobre objetos y producen una proposición; las **funciones** operan sobre objetos y producen un objeto.
 
-**Las cuatro formas aristotélicas:**
+**Formas aristotélicas:**
 
 | Forma | Enunciado | Traducción |
 |:---:|:---|:---:|
-| **A** | Todo $S$ es $P$ | $\forall x\,(S(x) \rightarrow P(x))$ |
-| **E** | Ningún $S$ es $P$ | $\forall x\,(S(x) \rightarrow \neg P(x))$ |
-| **I** | Algún $S$ es $P$ | $\exists x\,(S(x) \land P(x))$ |
-| **O** | Algún $S$ no es $P$ | $\exists x\,(S(x) \land \neg P(x))$ |
+| **A** | Todo $S$ es $P$ | $\forall x\ (S(x) \rightarrow P(x))$ |
+| **E** | Ningún $S$ es $P$ | $\forall x\ (S(x) \rightarrow \neg P(x))$ |
+| **I** | Algún $S$ es $P$ | $\exists x\ (S(x) \land P(x))$ |
+| **O** | Algún $S$ no es $P$ | $\exists x\ (S(x) \land \neg P(x))$ |
 
-**Emparejamiento correcto (al traducir "Todo $S$ es $P$" / "Algún $S$ es $P$"):** $\forall$ va casi siempre con $\rightarrow$; $\exists$ va casi siempre con $\land$. No es una ley sintáctica de la lógica de predicados en general — es el patrón que evita la lectura "tramposa" al traducir estas formas. Escribir $\exists x\,(S(x)\rightarrow P(x))$ es casi siempre un error.
+**Emparejamiento:** al traducir estas cuatro formas, $\forall$ va con $\rightarrow$ y $\exists$ con $\land$. Es el patrón de las formas, no una ley de toda fórmula. Escribir $\exists x\ (S(x) \rightarrow P(x))$ para «Algún $S$ es $P$» es un error: esa fórmula es verdadera apenas un objeto no cumpla $S$. A y O son negación una de la otra, y E e I también.
 
-**Negación de cuantificadores:** $\neg\,\forall x\, P(x) \equiv \exists x\, \neg P(x)$ y $\neg\,\exists x\, P(x) \equiv \forall x\, \neg P(x)$.
+**Negación:** $\neg\ \forall x\ P(x) \equiv \exists x\ \neg P(x)$ y $\neg\ \exists x\ P(x) \equiv \forall x\ \neg P(x)$.
 
 ---
 
-*[Volver a las notas de clase]({{ '/lessons/mod2/clase6/' | relative_url }})*
+*Declaración de uso de IA: este documento se elaboró con asistencia de modelos de IA (Claude y Gemini) a partir de las notas de clase del curso. La revisión del profesor está pendiente y se hará al completar los cuatro módulos. Los resultados matemáticos se verificaron con scripts de Python.*
+
+*Las referencias a obras y personajes de la cultura popular se usan con fines pedagógicos; sus derechos pertenecen a sus titulares.*

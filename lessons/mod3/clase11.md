@@ -42,7 +42,7 @@ Cada verificación es una afirmación sobre conjuntos: la primera dice que un co
 | Conjunto, $\in$, extensión, comprensión, $U$ | Colección no ordenada de objetos distintos; orden y repetición no importan | [Clase 10]({{ '/lessons/mod3/clase10/' | relative_url }}) |
 | Conectivos y De Morgan | $\land$ se lee *"y"* y $\lor$ se lee *"o"*; $\neg(p \land q) \equiv \neg p \lor \neg q$ | [Módulo 1]({{ '/lessons/mod1/' | relative_url }}) |
 | Condicional y bicondicional | $p \rightarrow q$ (antecedente $p$, consecuente $q$) es falso solo si $p$ es V y $q$ es F; $p \leftrightarrow q$ es V cuando ambos tienen el mismo valor | [Módulo 1]({{ '/lessons/mod1/' | relative_url }}) |
-| $\forall$ y $\exists$ | Un $\forall$ se refuta con un contraejemplo; un $\exists$ se confirma con un testigo | [Clase 6]({{ '/lessons/mod2/clase6/' | relative_url }}) |
+| $\forall$ y $\exists$ | Un $\forall$ se refuta con un contraejemplo; un $\exists$ se confirma con un testigo | [Sobre los cuantificadores]({{ '/lessons/mod2/clase7/' | relative_url }}) |
 | Negación de cuantificadores | $\neg\forall x\, P(x) \equiv \exists x\, \neg P(x)$ y $\neg\exists x\, P(x) \equiv \forall x\, \neg P(x)$ | [Clase 7]({{ '/lessons/mod2/clase7/' | relative_url }}) |
 
 ## Tabla de Contenidos

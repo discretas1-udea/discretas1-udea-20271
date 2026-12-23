@@ -43,7 +43,7 @@ El historial no es $U \times K$ completo: es una **parte** de él. Esta clase le
 | Par ordenado | $(a, b) = (c, d)$ si y solo si $a = c$ y $b = d$; por eso $(1, 2) \neq (2, 1)$ | [Clase 14]({{ '/lessons/mod3/clase14/' | relative_url }}), Parte I |
 | Producto cartesiano | $A \times B$: todos los pares $(a, b)$ con $a \in A$ y $b \in B$; $\lvert A \times B \rvert = \lvert A \rvert \cdot \lvert B \rvert$ | [Clase 14]({{ '/lessons/mod3/clase14/' | relative_url }}), Partes III y V |
 | Tabla de doble entrada | Una fila por cada elemento de $A$, una columna por cada elemento de $B$ | [Clase 14]({{ '/lessons/mod3/clase14/' | relative_url }}), Parte III |
-| Predicado de dos variables | $P(x, y)$ se vuelve verdadero o falso cuando se fijan $x$ y $y$ | [Clase 06]({{ '/lessons/mod2/clase6/' | relative_url }}), Parte II |
+| Predicado de dos variables | $P(x, y)$ se vuelve verdadero o falso cuando se fijan $x$ y $y$ | [2.1 Introducción a la lógica cuantificacional]({{ '/lessons/mod2/clase6/' | relative_url }}), Partes II y IV |
 
 **Al terminar esta clase, usted podrá:**
 
