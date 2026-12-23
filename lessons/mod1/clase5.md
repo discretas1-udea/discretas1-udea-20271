@@ -1,75 +1,80 @@
 ---
 layout: default
-title: Clase 05 - Validez e inferencia (tablas vs reglas)
+title: 1.5 Argumentación lógica
 parent: Lógica Proposicional
 nav_order: 5
 math: mathjax
+has_children: true
 ---
 
 ![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
 
-# 🐛 El Bug de la Polilla — Cazando Errores con Lógica
+# 1.5 Argumentación lógica
 {: .no_toc }
-### Validez de Argumentos: Tablas de Verdad, Silogismo y Reglas de Inferencia (Enfoque Axiomático)
+### Argumentos y validez, renglón crítico, reglas de inferencia, demostración afirmación–razón y traducción
 {: .no_toc }
 
-*Notas de clase — Matemáticas Discretas 1 · Módulo 1: Lógica Proposicional*
-*Universidad de Antioquia · Ingeniería de Sistemas*
+*Matemáticas Discretas 1 · Módulo 1: Lógica Proposicional*
 
 ---
 
 ## Cerrando el caso anterior
 
-En la sesión pasada dejamos a Sherlock Holmes con una ecuación en la mano —$\neg(L\land F)\rightarrow\neg R$— pero sin forma de decidir entre dos testimonios que se contradecían. *"Eso no es álgebra de proposiciones"*, concluyó, *"es validez de argumentos."*
+La lección [1.4 Enfoque axiomático]({{ '/lessons/mod1/clase4/' | relative_url }}) dejó a Holmes con su ecuación, $(\neg L \lor \neg D) \rightarrow \neg R$ (Parte IV, Fase 4), y una pregunta: de dos testimonios que se contradicen, ¿cuál sostiene una conclusión? Lo que le falta es la validez de argumentos, el tema de esta lección. Con ella, al final de la Parte VII (Fase 6), el caso del Broche de Zafiro recibe el nombre del culpable. Esta lección trae, además, su propio caso.
 
-Las herramientas de esta sesión le habrían dado el cierre en pocas líneas. Con la declaración del Sr. Finch confirmando que sí tuvo acceso a la llave **y** se ausentó del salón ($L\land F$), y aplicando un solo paso de razonamiento —el que en esta clase llamaremos *Modus Tollens*— Holmes descarta a Whitmore y señala a Finch sin margen de duda. El caso queda cerrado.
+## El caso — El Bug de la Polilla
 
-Pero lo que hizo Holmes por *intuición entrenada*, nosotros vamos a hacerlo por *método*. Y para presentar ese método, conviene mirar a alguien que convirtió la cacería de una pista escurridiza en una disciplina de ingeniería.
-
-## Antes de comenzar — lo que ya debería saber
-
-Este documento aplica directamente las herramientas de las sesiones anteriores. Antes de continuar, verifique que puede hacer lo siguiente:
-
-- Construir e interpretar la **tabla de verdad** de una expresión con cualquier número de variables.
-- Clasificar una proposición como **tautología**, **contradicción** o **contingencia**.
-- Aplicar la **Implicación** ($p\rightarrow q\equiv\neg p\lor q$), las **Leyes de De Morgan** y el **Contrarrecíproco** ($p\rightarrow q\equiv\neg q\rightarrow\neg p$) — se usan de forma directa en las demostraciones de esta sesión.
-
-Si alguno de estos puntos no le resulta claro, repáselo en las sesiones anteriores ([Clase 5](clase5.md) y previas) antes de continuar. Este documento no depende de conexión a internet para poder estudiarlo — todo lo necesario está aquí.
-
----
-
-## Contexto: Grace Hopper y la primera "polilla"
-
-<img src="{{ '/assets/images/lessons/mod1/clase5/grace-hopper.jpg' | relative_url }}" alt="Grace Hopper, contralmirante de la Marina de EE. UU. y pionera de la computación" width="260" align="right" style="margin-left: 1rem;">
-
-En 1947, un equipo de la Universidad de Harvard trabajaba en el **Mark II**, una computadora electromecánica gigantesca hecha de relés y cables. En algún momento la máquina empezó a arrojar errores consistentes. Tras revisar el hardware pieza por pieza, el equipo encontró la causa entre los contactos del **Relé #70, Panel F**: una polilla atrapada. La retiraron, la pegaron con cinta en la bitácora del laboratorio y anotaron al lado:
+**Contexto de apoyo.** En 1947, un equipo de la Universidad de Harvard trabajaba en el **Mark II**, una computadora electromecánica gigantesca hecha de relés y cables. En algún momento la máquina empezó a arrojar errores consistentes. Tras revisar el hardware pieza por pieza, el equipo encontró la causa entre los contactos del **Relé #70, Panel F**: una polilla atrapada. La retiraron, la pegaron con cinta en la bitácora del laboratorio (Figura 1) y anotaron al lado:
 
 > *"First actual case of bug being found."*
 > (Primer caso real de un *bug* encontrado.)
 
-<img src="{{ '/assets/images/lessons/mod1/clase5/first-bug.jpg' | relative_url }}" alt="Página de la bitácora del Mark II de 1947 con la polilla pegada y la anotación 'First actual case of bug being found'" width="420">
+<img src="{{ '/assets/images/lessons/mod1/clase5/first-bug.jpg' | relative_url }}" alt="Página de la bitácora del Mark II de 1947 con la polilla pegada con cinta junto a la anotación «Relay #70 Panel F (moth) in relay» y, debajo, «First actual case of bug being found»." width="420">
 
-Entre quienes trabajaban en ese equipo estaba **Grace Hopper**, matemática y luego contralmirante de la Marina de los Estados Unidos, una de las mentes más influyentes de la computación temprana: fue pionera de los **compiladores** (los programas que traducen código a lenguaje de máquina) y del lenguaje **COBOL**, y ayudó a popularizar los términos *bug* y *debugging* que usted usará el resto de su carrera.
+*Figura 1. La página de la bitácora del Mark II con la polilla. Fotografía de la Marina de los Estados Unidos (Naval History and Heritage Command, NH 96566-KN); dominio público. El original se conserva en el Smithsonian.*
 
-> **Nota histórica honesta.** La anécdota de la polilla es real y esa bitácora se conserva hoy en el Smithsonian. Sin embargo, el término *bug* ("bicho", en el sentido de fallo técnico) ya se usaba antes en ingeniería —se le atribuye incluso a Thomas Edison—, y hay cierto debate sobre quién exactamente halló la polilla ese día. Lo tomamos como lo que es: una buena historia, no un dato absoluto. Lo que sí es indiscutible es el método.
-{: .note }
+Entre quienes trabajaban en ese equipo estaba **Grace Hopper** (Figura 2), matemática y luego contralmirante de la Marina de los Estados Unidos, una de las mentes más influyentes de la computación temprana: fue pionera de los **compiladores** (los programas que traducen código a lenguaje de máquina) y del lenguaje **COBOL**, y ayudó a popularizar los términos *bug* y *debugging* que usted usará el resto de su carrera.
 
-Lo importante para nosotros no es la polilla. Es *cómo* se encontró: no adivinando, sino **aislando la causa de forma sistemática**, descartando lo que no podía ser hasta que solo quedó una posibilidad. Ese es exactamente el razonamiento que esta clase convierte en matemática.
+<img src="{{ '/assets/images/lessons/mod1/clase5/grace-hopper.jpg' | relative_url }}" alt="Retrato de Grace Hopper con el uniforme de gala de la Marina de los Estados Unidos y la gorra de oficial, delante de una bandera." width="260">
+
+*Figura 2. Grace Hopper en 1984, con el grado de comodoro. Retrato oficial de la Marina de los Estados Unidos; dominio público.*
+
+**Nota histórica honesta.** La anécdota de la polilla es real y esa bitácora se conserva hoy en el Smithsonian. Sin embargo, el término *bug* («bicho», en el sentido de fallo técnico) ya se usaba antes en ingeniería —se le atribuye incluso a Thomas Edison—, y hay cierto debate sobre quién exactamente halló la polilla ese día. Lo tomamos como lo que es: una buena historia, no un dato absoluto. Lo que sí es indiscutible es el método.
+
+Lo importante para nosotros no es la polilla. Es *cómo* se encontró: no adivinando, sino **aislando la causa de forma sistemática**, descartando lo que no podía ser hasta que solo quedó una posibilidad. Ese es exactamente el razonamiento que esta lección convierte en matemática.
+
+**Un bug que nadie logra reproducir.** Un equipo pequeño mantiene una aplicación en producción. Desde hace días, un error aparece de forma intermitente y nadie logra ponerse de acuerdo sobre su causa. En la reunión de depuración, cada integrante aporta una observación que ha confirmado revisando los registros (*logs*) del sistema:
+
+- **Ana:** *«Si falló el servicio de pagos, entonces registró un tiempo de espera agotado (timeout).»*
+- **Beto:** *«En los logs no hay ningún timeout del servicio de pagos.»*
+- **Carla:** *«Falló el servicio de pagos o falló la caché: el monitoreo confirma que al menos uno de los dos falló.»*
+- **Diego:** *«Si falló la caché, entonces el tiempo de respuesta se disparó por encima de un segundo.»*
+
+Cada afirmación, por separado, es un hecho verificado. La pregunta del equipo es: **con estos hechos, ¿qué se puede concluir con certeza sobre la causa?** ¿Se puede *demostrar* dónde está el problema, o cada quien está adivinando?
+
+Al final de esta lección se vuelve a esta reunión y se cierra el caso: no por votación ni por corazonada, sino con una deducción que cualquiera del equipo pueda verificar paso a paso.
 
 ---
 
-## El caso — un bug que nadie logra reproducir
+## Antes de comenzar — lo que ya debería saber
 
-Un equipo pequeño mantiene una aplicación en producción. Desde hace días, un error aparece de forma intermitente y nadie logra ponerse de acuerdo sobre su causa. En la reunión de depuración, cada integrante aporta una observación que ha confirmado revisando los registros (*logs*) del sistema:
+| Concepto | En una frase | De dónde viene |
+|:---|:---|:---|
+| Traducción y condicional | Un enunciado se escribe con proposiciones simples y conectivos; $p \rightarrow q$ es falso solo cuando $p$ es verdadera y $q$ es falsa | [1.1 Proposiciones, lenguaje formal y jerarquía de operadores]({{ '/lessons/mod1/clase1/' | relative_url }}), Partes I y III |
+| Tabla de verdad y tautología | Una fila por cada combinación de valores, en 1 y 0; tautología, si la columna final es toda 1 | [1.2 Tablas de verdad y clasificación de proposiciones]({{ '/lessons/mod1/clase2/' | relative_url }}), Partes I y IV |
+| Contrarrecíproco | $p \rightarrow q \equiv \neg q \rightarrow \neg p$; el recíproco y el inverso, en general, no le equivalen | [1.3 Equivalencia lógica y variantes del condicional]({{ '/lessons/mod1/clase3/' | relative_url }}), Parte III |
+| Leyes y formato afirmación–razón | Implicación, De Morgan y Doble negación; una ley por fila, con su razón | [1.4 Enfoque axiomático]({{ '/lessons/mod1/clase4/' | relative_url }}), Partes II y III |
 
-- **Ana:** *"Si el error aparece, entonces el servicio de pagos registró un tiempo de espera agotado (timeout)."*
-- **Beto:** *"En los logs no hay ningún timeout del servicio de pagos."*
-- **Carla:** *"O bien falló el servicio de pagos, o bien falló la caché — el monitoreo confirma que uno de los dos falló."*
-- **Diego:** *"Si falló la caché, entonces el tiempo de respuesta se disparó por encima de un segundo."*
+**Al terminar esta lección, usted podrá:**
 
-Cada afirmación, por separado, es un hecho verificado. La pregunta del equipo es: **con estos hechos, ¿qué podemos concluir con certeza sobre la causa?** ¿Se puede *demostrar* dónde está el problema, o cada quien está adivinando?
+- **Representar** un argumento en sus tres formas (estándar, condicional y simbólica) e identificar sus premisas y su conclusión, también en lenguaje natural.
+- **Decidir** con una tabla de verdad si un argumento es válido, señalando sus renglones críticos y, si no lo es, el renglón que lo refuta, incluidas las dos falacias del condicional.
+- **Demostrar** la validez de un argumento con el formato afirmación–razón, combinando reglas de inferencia y leyes de la 1.4, y citando en cada fila la regla y los pasos de donde sale.
+- **Traducir** un argumento en lenguaje natural (un caso de depuración, un dilema) y decidir qué se puede concluir con certeza.
 
-Al final de esta sesión volveremos a esta reunión y cerraremos el caso — no por votación ni por corazonada, sino con una deducción que cualquiera del equipo pueda verificar paso a paso.
+Los ejemplos resueltos dicen entre paréntesis si piden **calcular**, **justificar** o **modelar** una situación.
+
+*Ruta corta para leer antes de la clase (unos 20 minutos): el caso desde «Un bug que nadie logra reproducir» (la historia de la polilla puede esperar); en la Parte I, las definiciones y las tres formas; en la Parte II, el renglón crítico, la Estrategia y el primer ejemplo; en la Parte III, la Figura 5 y el sombrero; en la Parte IV, la tabla de reglas; en la Parte V, el formato y el Método 2 del ejemplo de los dos métodos; en la Parte VI, el Error común de la negación perdida; en la Parte VII, la Estrategia y la Fase 6, y la primera tabla del Resumen de bolsillo (la de las reglas repite la de la Parte IV). Lo demás puede esperar a después de la clase.*
 
 ## Tabla de Contenidos
 {: .no_toc .text-delta }
@@ -79,11 +84,16 @@ Al final de esta sesión volveremos a esta reunión y cerraremos el caso — no 
 
 ---
 
-# Parte I — ¿Qué es un Argumento y cuándo es Válido?
+# Parte I — Argumentos y validez
 
-## I.1 Argumentos: premisas y conclusión
+*Lectura: unos 8 minutos.*
 
-En lógica proposicional, un **argumento** es una secuencia de proposiciones. Todas, excepto la última, se llaman **premisas**; la última se llama **conclusión**. Lo escribimos poniendo las premisas sobre una línea y la conclusión debajo:
+La lección 1.1 dejó una idea que aquí se vuelve central: un condicional $P \rightarrow Q$ es falso en un solo caso, cuando $P$ es verdadera y $Q$ es falsa. A $P$ se le llama también premisa, hipótesis o antecedente; a $Q$, conclusión, tesis o consecuente. ¿Cuándo es correcto un argumento? La respuesta tiene la misma forma: un argumento falla solo si sus premisas son verdaderas y su conclusión es falsa.
+
+> **Definición — argumento.** En lógica proposicional, un **argumento** es una secuencia de proposiciones. Todas, excepto la última, se llaman **premisas**; la última se llama **conclusión**. La **forma del argumento** es su estructura lógica: el esqueleto que conecta las premisas con la conclusión, independientemente de sobre qué traten.
+{: .important }
+
+Las premisas $P_1, P_2, \dots, P_n$ son los hechos o suposiciones de partida; la conclusión $Q$ es lo que se pretende deducir de ellos. Se escriben las premisas una debajo de otra, una línea, y la conclusión debajo. El símbolo $\therefore$ se lee «por lo tanto»:
 
 $$
 \begin{array}{c}
@@ -96,21 +106,15 @@ P_n \\
 \end{array}
 $$
 
-Las premisas $P_1,P_2,\dots,P_n$ son los hechos o suposiciones de partida; la conclusión $Q$ es lo que se pretende deducir de ellos. La barra horizontal se lee *"por lo tanto"* ($\therefore$).
+**Verdad no es lo mismo que validez.** En el lenguaje cotidiano se usan *verdadero* y *válido* casi como sinónimos. En lógica son cosas distintas, y confundirlas es una de las principales fuentes de error al razonar.
 
-La **forma** del argumento es su estructura lógica: el esqueleto que conecta las premisas con la conclusión, independientemente de sobre qué traten. Como veremos enseguida, la validez es una propiedad de esa forma, no del contenido.
-
-## I.2 Verdad no es lo mismo que Validez
-
-En el lenguaje cotidiano usamos *verdadero* y *válido* casi como sinónimos. En lógica son cosas distintas, y confundirlas es una de las principales fuentes de error al razonar.
-
-- La **verdad** es una propiedad de una **proposición**. Depende del contexto: una proposición es verdadera si lo que afirma coincide con los hechos. *"Medellín está en Colombia"* es verdadera; *"Medellín está en Brasil"* es falsa.
+- La **verdad** es una propiedad de una **proposición**. Depende del contexto: una proposición es verdadera si lo que afirma coincide con los hechos. *«Medellín está en Colombia»* es verdadera; *«Medellín está en Brasil»* es falsa.
 - La **validez** es una propiedad de un **argumento**. Depende solo de su **forma**, no de si sus proposiciones son verdaderas en el mundo real.
 
-> Un argumento es **válido** si, y solo si, es imposible que su conclusión sea falsa cuando todas sus premisas son verdaderas. Es decir: siempre que las premisas se cumplan, la conclusión está obligada a cumplirse.
+> **Definición — argumento válido.** Un argumento es **válido** si, para toda asignación de valores de verdad que haga verdaderas todas las premisas, la conclusión también es verdadera. Es decir: es imposible que la conclusión sea falsa cuando todas las premisas son verdaderas.
 {: .important }
 
-El punto sutil es que la validez **no exige que las premisas sean verdaderas en la realidad**. Exige que la estructura sea correcta. Compare estos dos argumentos, que tienen **la misma forma**:
+La validez **no exige que las premisas sean verdaderas en la realidad**. Exige que la estructura sea correcta. Compare estos dos argumentos, que tienen **la misma forma**:
 
 $$
 \begin{array}{l}
@@ -119,7 +123,9 @@ $$
 \hline
 \therefore\ \text{La calle se moja.}
 \end{array}
-\qquad\qquad
+$$
+
+$$
 \begin{array}{l}
 \text{Si la Luna es de queso, hay ratones astronautas.} \\
 \text{La Luna es de queso.} \\
@@ -128,784 +134,1073 @@ $$
 \end{array}
 $$
 
-Ambos tienen exactamente la forma $p\rightarrow q$; $p$; por lo tanto $q$, y ambos son **válidos**. En el segundo, las premisas son un disparate — pero eso no lo hace inválido. La validez solo garantiza que *si aceptáramos* las premisas, la conclusión sería inevitable.
+Ambos tienen exactamente la forma $p \rightarrow q$; $p$; por lo tanto $q$, y ambos son **válidos**. En el segundo, las premisas son un disparate, pero eso no lo hace inválido. La validez solo garantiza que, *si se aceptaran* las premisas, la conclusión sería inevitable.
 
-> **Validez** no significa que lo que dice el argumento sea verdad en la vida real. Significa que, si aceptamos las premisas (aunque sean absurdas), la conclusión se sigue por obligación. La lógica se ocupa de la **forma del razonamiento**, no de verificar hechos.
-{: .tip }
+> **Error común — confundir verdad con validez.** Validez no significa que lo que dice el argumento sea verdad en la vida real: significa que, si se aceptan las premisas (aunque sean absurdas), la conclusión se sigue por obligación. Tampoco al revés: una conclusión verdadera no hace válido un argumento, y unas premisas falsas no lo hacen inválido. La invalidez es un defecto de **forma**, que se detecta con un escenario en que las premisas se cumplen y la conclusión falla; la Parte II lo busca con una tabla.
+{: .warning }
 
-## I.3 Tres formas de escribir el mismo argumento
+**Tres formas de escribir el mismo argumento.** Conviene reconocer tres notaciones equivalentes, porque se usan según el contexto:
 
-A lo largo del curso usaremos tres notaciones equivalentes para representar un argumento. Conviene reconocer las tres, porque las usaremos según el contexto (demostración manual, enunciado compacto o validación por tabla).
+| Forma | ¿Cuándo se usa? | Representación |
+|:---|:---|:---|
+| **Forma estándar** (o vertical) | Para demostraciones paso a paso | $\dfrac{p \rightarrow q \atop p}{\therefore\; q}$ |
+| **Forma condicional** | Para validar con **tabla de verdad** | $[(p \rightarrow q) \land p] \rightarrow q$ |
+| **Forma simbólica** | Para enunciar un problema en una línea | $p \rightarrow q,\ p \vdash q$ |
 
-{% raw %}
-| Forma | Representación | ¿Cuándo se usa? |
-|:---|:---:|:---|
-| **Estándar (barra)** | $\dfrac{{p\rightarrow q}\atop{p}}{\therefore\ q}$ | Para demostraciones paso a paso. |
-| **Horizontal (secuente)** | $p\rightarrow q,\ p\ \vdash\ q$ | Para enunciar un problema de forma compacta. El símbolo $\vdash$ se lee *"se deduce"*. |
-| **Condicional (gran implicación)** | $\bigl[(p\rightarrow q)\land p\bigr]\rightarrow q$ | Para validar con **tabla de verdad**. |
-{% endraw %}
+La forma condicional convierte todo el argumento en **una sola proposición**: la conjunción de las premisas es el antecedente y la conclusión, el consecuente:
 
-La forma condicional es clave: convierte todo el argumento en **una sola proposición**. La conjunción de todas las premisas se pone como antecedente, y la conclusión como consecuente:
+$$(P_1 \land P_2 \land \cdots \land P_n) \rightarrow Q$$
 
-$$(P_1\land P_2\land\cdots\land P_n)\rightarrow Q$$
+Y aquí está el puente con lo que ya sabe: **el argumento es válido exactamente cuando su forma condicional es tautología**. Si encuentra que a esta forma se la llama «tautología», es por esa razón; aquí se le dice forma condicional, porque la de un argumento no válido no es tautología. En la forma simbólica, las comas reemplazan la conjunción entre las premisas y el símbolo $\vdash$ separa las premisas de la conclusión. Escribirlo no dice que el argumento sea válido; eso se decide con una tabla o con una demostración.
 
-Y aquí está el puente con lo que ya sabe: **el argumento es válido si, y solo si, esta proposición es una tautología**. Validar un argumento se reduce a comprobar una tautología — algo que ya domina desde la lección 1.2.
+**Ejemplo resuelto (cálculo) — un argumento en sus tres formas.** Escriba en las tres formas el argumento con premisas $p \rightarrow (q \lor \neg r)$ y $q \rightarrow (p \land r)$, y conclusión $p \rightarrow r$.
 
-## I.4 Identificar premisas y conclusión en lenguaje natural
+En forma estándar, cada premisa en su renglón, la línea y la conclusión:
 
-No siempre es evidente cuál es la conclusión de un argumento escrito en palabras. Ciertos adverbios y conectores actúan como señales:
+$$
+\begin{array}{c}
+p \rightarrow (q \lor \neg r) \\
+q \rightarrow (p \land r) \\
+\hline
+\therefore\ p \rightarrow r
+\end{array}
+$$
+
+En forma condicional, la conjunción de las premisas implica la conclusión: $\bigl[(p \rightarrow (q \lor \neg r)) \land (q \rightarrow (p \land r))\bigr] \rightarrow (p \rightarrow r)$. En forma simbólica, con comas: $p \rightarrow (q \lor \neg r),\ q \rightarrow (p \land r) \vdash p \rightarrow r$. Ninguna de las tres dice todavía si el argumento es válido: la Parte II lo decide con su tabla.
+
+**Identificar premisas y conclusión en lenguaje natural.** En un argumento escrito en palabras no siempre es evidente cuál es la conclusión. Ciertos conectores, los **indicadores**, actúan como señales:
 
 | Indican **premisa** | Indican **conclusión** |
 |:---|:---|
-| Puesto que, dado que, ya que | Por lo tanto, por consiguiente |
-| Como, porque, considerando | Se sigue que, se infiere que |
-| Si, siempre que, toda vez que | Luego, en consecuencia, se deduce que |
+| Puesto que | Por lo tanto |
+| Dado que | Por tanto |
+| Ya que | Por consiguiente |
+| Porque | En consecuencia |
+| Toda vez que | Por lo que |
+| Considerando que | Se sigue que |
+| Tomando en cuenta que | Se infiere que |
+| Como | Se deduce que |
+| | Luego |
+| | Resulta que |
 
-Regla práctica: la conclusión suele ir después de un conector del tipo *"por lo tanto"*, y las premisas son todo lo demás que la sostiene.
+«Si» y «siempre que» no están en la tabla: introducen el antecedente de un condicional dentro de una premisa ([lección 1.1]({{ '/lessons/mod1/clase1/' | relative_url }}), Partes I y III). Regla práctica: la conclusión suele ir después de un indicador de conclusión, y las premisas son todo lo demás que la sostiene.
 
-## I.5 Un ejemplo clásico: el argumento de Sócrates
-
-El ejemplo más antiguo y conocido de argumento válido:
+**Ejemplo resuelto (modelado) — el argumento de Sócrates.** El ejemplo más antiguo y conocido de argumento válido:
 
 $$
 \begin{array}{l}
-\text{Si Sócrates es hombre, entonces es mortal.} \\
-\text{Sócrates es hombre.} \\
+\text{Si Sócrates es un hombre, entonces es mortal.} \\
+\text{Sócrates es un hombre.} \\
 \hline
 \therefore\ \text{Sócrates es mortal.}
 \end{array}
 $$
 
-Definiendo $p$: *"Sócrates es un hombre"* y $q$: *"Sócrates es mortal"*, la forma es:
+Con $p$: *«Sócrates es un hombre»* y $q$: *«Sócrates es mortal»*, la forma estándar es la de arriba con $p \rightarrow q$ y $p$ como premisas; la forma condicional, $[(p \rightarrow q) \land p] \rightarrow q$; y la simbólica, $p \rightarrow q,\ p \vdash q$. Esta forma (afirmar el antecedente de un condicional para obtener el consecuente) es tan común y tan segura que tiene nombre propio: **Modus Ponens**. La Parte IV la presenta junto con las demás reglas de inferencia.
 
-$$p\rightarrow q,\quad p\quad\vdash\quad q$$
+> **Duda frecuente — ¿la forma condicional de un argumento es siempre una tautología?** No: lo es exactamente cuando el argumento es válido. La del argumento de Sócrates lo es. La del sombrero de la Parte III, $[(p \rightarrow q) \land q] \rightarrow p$, no lo es: vale 0 en la fila $p = 0$, $q = 1$.
+{: .note }
 
-Esta forma —afirmar el antecedente de un condicional para obtener el consecuente— es tan común y tan segura que tiene nombre propio: **Modus Ponens**. La veremos formalizada en la Parte III, junto con las demás reglas de inferencia.
+**Su turno.** En el argumento *«Puesto que la alarma suena siempre que hay humo, y la alarma no suena, se infiere que no hay humo»*, identifique las premisas y la conclusión, y escríbalo en las tres formas con $h$: «hay humo» y $a$: «la alarma suena».
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+«Se infiere que» marca la conclusión: «no hay humo», $\neg h$. Las premisas son «la alarma suena siempre que hay humo» («siempre que» introduce el antecedente: $h \rightarrow a$) y «la alarma no suena», $\neg a$. Forma estándar: $h \rightarrow a$ y $\neg a$ sobre la línea, $\therefore\ \neg h$ debajo. Forma condicional: $[(h \rightarrow a) \land \neg a] \rightarrow \neg h$. Forma simbólica: $h \rightarrow a,\ \neg a \vdash \neg h$.
+
+</details>
+
+**Para fijar:** la verdad es de las proposiciones; la validez, de los argumentos, y depende solo de la forma.
 
 ---
 
-# Parte II — Validación por Tablas de Verdad (Enfoque basado en Modelos)
+# Parte II — Validez con tablas: el renglón crítico
 
-El primer método para decidir si un argumento es válido es directo y mecánico: **construir la tabla de verdad** de su forma condicional y revisar todos los escenarios posibles. Lo llamamos *enfoque basado en modelos* porque examina, uno por uno, todos los "mundos posibles" (todas las combinaciones de valores de verdad).
+*Lectura: unos 7 minutos.*
 
-> En las tablas de verdad de esta sesión usaremos la codificación **1 = Verdadero** y **0 = Falso**, igual que en las clases anteriores.
-{: .note }
+El primer método para decidir si un argumento es válido es directo y mecánico: **construir la tabla de verdad** y revisar todos los escenarios posibles. Es el **enfoque basado en modelos** de la 1.4: examina, uno por uno, todos los «mundos posibles» (todas las combinaciones de valores de verdad).
 
-## II.1 El concepto clave: renglón crítico
+![Mapa de las demostraciones. Una demostración puede ser de equivalencia o de validez. Las dos se pueden hacer con el enfoque basado en modelos, con tablas de verdad, o con el enfoque axiomático. Esta lección trata la validez: con tablas en las Partes II y III, y con el enfoque axiomático, con reglas de inferencia y leyes, en las Partes IV a VII.]({{ '/assets/images/lessons/mod1/clase5/f3-mapa.svg' | relative_url }})
 
-No todas las filas de la tabla importan por igual. La validez se decide observando solo un tipo especial de fila:
+*Figura 3. El mismo mapa de la 1.4; esta lección trata la validez (las cajas en verde), por los dos enfoques.*
 
-> Un **renglón crítico** es una fila en la que **todas las premisas son verdaderas** a la vez. El argumento es:
-> - **Válido** si en *todos* los renglones críticos la conclusión también es verdadera.
-> - **No válido** si existe *al menos un* renglón crítico donde la conclusión es falsa.
+Como muestra la Figura 3, la 1.4 demostró equivalencias; aquí se decide la validez, primero con tablas y luego con reglas. No todas las filas de la tabla importan por igual: la validez se decide mirando solo un tipo de fila.
+
+> **Definición — renglón crítico.** Un **renglón crítico** es una fila de la tabla en la que **todas las premisas son verdaderas** a la vez. El argumento es **válido** si en *todos* los renglones críticos la conclusión es verdadera, y **no válido** si hay *al menos un* renglón crítico con la conclusión falsa.
 {: .important }
 
-Un solo renglón crítico con conclusión falsa basta para tumbar el argumento: es el contraejemplo que muestra que las premisas pueden cumplirse sin obligar a la conclusión.
+Un solo renglón crítico con conclusión falsa basta para tumbar el argumento: es el contraejemplo que muestra que las premisas pueden cumplirse sin obligar a la conclusión. Dicho de otra forma: un argumento es válido exactamente cuando ningún renglón crítico tiene conclusión 0; una fila con conclusión 0 que no es crítica no dice nada.
 
-## II.2 Procedimiento
-
-1. **Identifique** las premisas y la conclusión de la forma del argumento.
-2. **Construya** la tabla de verdad con una columna por cada premisa y una para la conclusión.
-3. **Localice** los renglones críticos (todas las premisas en 1) e inspeccione la conclusión en ellos.
-
-## II.3 Ejemplo ilustrativo: un argumento no válido
-
-Determine la validez del siguiente argumento:
-
-$$
-\begin{array}{c}
-p\rightarrow(q\lor\neg r) \\
-q\rightarrow(p\land r) \\
-\hline
-\therefore\ p\rightarrow r
-\end{array}
-$$
-
-**Premisas:** $p\rightarrow(q\lor\neg r)$ y $q\rightarrow(p\land r)$. **Conclusión:** $p\rightarrow r$.
-
-| $p$ | $q$ | $r$ | $q\lor\neg r$ | $p\land r$ | $p\rightarrow(q\lor\neg r)$ | $q\rightarrow(p\land r)$ | $p\rightarrow r$ | ¿Crítico? |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 0 | 0 | 0 | 1 | 0 | 1 | 1 | 1 | ✔ (concl. V) |
-| 0 | 0 | 1 | 0 | 0 | 1 | 1 | 1 | ✔ (concl. V) |
-| 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | — |
-| 0 | 1 | 1 | 1 | 0 | 1 | 0 | 1 | — |
-| **1** | **0** | **0** | **1** | **0** | **1** | **1** | **0** | **✔ (concl. F)** |
-| 1 | 0 | 1 | 0 | 1 | 0 | 1 | 1 | — |
-| 1 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | — |
-| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | ✔ (concl. V) |
-
-En la fila $p=1,\ q=0,\ r=0$ las dos premisas valen 1 (es un renglón crítico) pero la conclusión $p\rightarrow r$ vale 0. Ese único contraejemplo es suficiente: **el argumento es no válido.**
-
-> **No confunda "premisas falsas en la vida real" con "argumento no válido".** Que un argumento sea no válido *no* depende de que sus premisas sean falsas — depende de que exista un escenario (un renglón crítico) donde las premisas se cumplan pero la conclusión falle. La invalidez es un defecto de **forma**, detectable con la tabla, no una opinión sobre el contenido.
-{: .warning }
-
-## II.4 La falacia de afirmar el consecuente
-
-Un error de razonamiento muy frecuente —y con nombre propio— es **afirmar el consecuente**. Tiene esta forma:
-
-$$
-\begin{array}{c}
-p\rightarrow q \\
-q \\
-\hline
-\therefore\ p
-\end{array}
-$$
-
-Parece razonable ("si estudio, apruebo; aprobé; luego estudié"), pero es **no válida**. La tabla lo revela:
-
-| $p$ | $q$ | $p\rightarrow q$ | $q$ | $p$ (concl.) | ¿Crítico? |
-|:-:|:-:|:-:|:-:|:-:|:-:|
-| 0 | 0 | 1 | 0 | 0 | — |
-| **0** | **1** | **1** | **1** | **0** | **✔ (concl. F)** |
-| 1 | 0 | 0 | 0 | 1 | — |
-| 1 | 1 | 1 | 1 | 1 | ✔ (concl. V) |
-
-En la fila $p=0,\ q=1$ ambas premisas son verdaderas pero la conclusión es falsa. Intuitivamente: uno pudo aprobar por muchas otras causas (el examen estaba fácil, hizo trampa, tuvo suerte). Ver el resultado ($q$) no permite deducir una única causa ($p$).
-
-> **Antes de continuar, pregúntese:** ¿en qué se diferencia la forma válida (Modus Ponens: $p\rightarrow q,\ p\vdash q$) de esta falacia ($p\rightarrow q,\ q\vdash p$)?
+> **Estrategia — validar con una tabla.** La Figura 4 la muestra como diagrama de flujo.
 >
-> <details markdown="1"><summary>Ver respuesta</summary>
->
-> En Modus Ponens se afirma el **antecedente** ($p$) para obtener el consecuente ($q$) — y eso es válido. En la falacia se afirma el **consecuente** ($q$) para intentar recuperar el antecedente ($p$) — y eso no se puede: un mismo efecto puede tener muchas causas. La dirección de la flecha $\rightarrow$ solo garantiza el paso de causa a efecto, no de efecto a causa.
->
-> </details>
+> 1. **Identifique** las premisas y la conclusión.
+> 2. **Construya** la tabla de verdad con una columna por cada premisa y una para la conclusión.
+> 3. **Localice** los renglones críticos (todas las premisas en 1) y mire la conclusión solo en ellos: si alguna vale 0, el argumento no es válido y ese renglón es el contraejemplo; si todas valen 1, es válido.
 {: .tip }
 
-## II.5 El problema de este método: la escalabilidad
+![Diagrama de flujo para validar un argumento con una tabla de verdad. Identificar premisas y conclusión; construir la tabla; marcar los renglones críticos, donde todas las premisas valen 1; preguntar si alguno tiene la conclusión en 0. Si la respuesta es sí, el argumento no es válido y ese renglón es el contraejemplo. Si es no, el argumento es válido.]({{ '/assets/images/lessons/mod1/clase5/f4-tabla.svg' | relative_url }})
 
-Las tablas de verdad son **infalibles**: revisan todos los escenarios. Pero tienen un defecto práctico grave. Con $n$ variables proposicionales, la tabla tiene $2^n$ filas:
+*Figura 4. La Estrategia como diagrama de flujo: la pregunta final se hace solo sobre los renglones críticos.*
+
+**Ejemplo resuelto (cálculo) — un argumento no válido.** Determine si es válido el argumento de la Parte I, con premisas ① $p \rightarrow (q \lor \neg r)$ y ② $q \rightarrow (p \land r)$, y conclusión $p \rightarrow r$.
+
+Hay tres variables: $2^3 = 8$ filas. Los renglones críticos, donde ① y ② valen 1, van en negrita:
+
+| $p$ | $q$ | $r$ | ① | ② | $p \rightarrow r$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **0** | **0** | **0** | **1** | **1** | **1** |
+| **0** | **0** | **1** | **1** | **1** | **1** |
+| 0 | 1 | 0 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 1 | 0 | 1 |
+| **1** | **0** | **0** | **1** | **1** | **0** |
+| 1 | 0 | 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 | 0 | 0 |
+| **1** | **1** | **1** | **1** | **1** | **1** |
+{: .tabla-verdad }
+
+Los renglones críticos son 000, 001, 100 y 111. En el 100, las dos premisas valen 1 y la conclusión $p \rightarrow r$ vale 0. Ese único contraejemplo es suficiente: **el argumento no es válido.**
+
+<details markdown="1">
+<summary>La tabla completa, con las columnas auxiliares y la forma condicional</summary>
+
+La columna $F$ es la forma condicional, $(① \land ②) \rightarrow (p \rightarrow r)$. Validar con la tabla se parece a demostrar una tautología, salvo que solo interesan los renglones críticos: $F$ vale 0 exactamente en el renglón crítico con conclusión 0.
+
+| $p$ | $q$ | $r$ | $q \lor \neg r$ | $p \land r$ | $F$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 1 | 0 | 1 |
+| 0 | 0 | 1 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 | **0** |
+| 1 | 0 | 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 1 | 1 |
+{: .tabla-verdad }
+
+</details>
+
+> **Error común — tomar cualquier fila con conclusión 0 por contraejemplo.** En la tabla de arriba, la fila 110 también tiene $p \rightarrow r = 0$, pero ahí la premisa ② vale 0: no es crítica y no dice nada sobre la validez. Un contraejemplo necesita las **dos** cosas a la vez: todas las premisas en 1 y la conclusión en 0.
+{: .warning }
+
+**Ejemplo resuelto (cálculo) — un argumento válido.** Dado el argumento $[B \land ((B \land C) \rightarrow \neg A) \land (B \rightarrow C)] \rightarrow \neg A$, diga en qué forma está, escríbalo en las otras dos y decida si es válido.
+
+Está en forma condicional: la conjunción de las premisas implica la conclusión. En forma estándar, las premisas $B$, $(B \land C) \rightarrow \neg A$ y $B \rightarrow C$ sobre la línea y $\therefore\ \neg A$ debajo; en forma simbólica, $B,\ (B \land C) \rightarrow \neg A,$ $B \rightarrow C \vdash \neg A$. La primera premisa, ①, es la propia columna $B$; las otras dos son ② $(B \land C) \rightarrow \neg A$ y ③ $B \rightarrow C$:
+
+| $A$ | $B$ | $C$ | ② | ③ | $\neg A$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 1 | 1 | 1 |
+| 0 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 0 | 1 |
+| **0** | **1** | **1** | **1** | **1** | **1** |
+| 1 | 0 | 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 1 | 1 | 0 |
+| 1 | 1 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 1 | 0 | 1 | 0 |
+{: .tabla-verdad }
+
+Solo la fila 011 tiene las tres premisas en 1, y en ella $\neg A$ vale 1. Hay un solo renglón crítico y no refuta nada: **el argumento es válido.** Las filas con $\neg A = 0$ no son críticas.
+
+**Su turno.** El argumento $p \rightarrow q,\ q \rightarrow r \vdash r \rightarrow p$ no es válido. Encuentre, con su tabla, un renglón que lo refute.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+Hay dos: 001 y 011. En el 001, $p \rightarrow q = 0 \rightarrow 0 = 1$ y $q \rightarrow r = 0 \rightarrow 1 = 1$ (es crítico), pero $r \rightarrow p = 1 \rightarrow 0 = 0$. En el 011, $p \rightarrow q = 1$, $q \rightarrow r = 1$ y $r \rightarrow p = 0$. Cualquiera de los dos basta.
+
+</details>
+
+**Para fijar:** un argumento es válido exactamente cuando ningún renglón crítico tiene conclusión 0; las filas que no son críticas no cuentan.
+
+---
+
+# Parte III — Las dos falacias
+
+*Lectura: unos 5 minutos.*
+
+Con un condicional $p \rightarrow q$ y una segunda premisa simple se pueden hacer cuatro jugadas: afirmar o negar el antecedente, y afirmar o negar el consecuente. Dos son seguras; las otras dos parecen razonables y no lo son. Esta Parte usa las tablas de la Parte II para separarlas.
+
+> **Definición — falacia.** Una **falacia** es una forma de argumento que parece válida y no lo es: tiene al menos un renglón crítico con la conclusión falsa. Las dos más frecuentes con un condicional son **afirmar el consecuente** ($p \rightarrow q$ y $q$, por lo tanto $p$) y **negar el antecedente** ($p \rightarrow q$ y $\neg p$, por lo tanto $\neg q$).
+{: .important }
+
+**Ejemplo resuelto (modelado) — el sombrero.** Represente simbólicamente y decida si es válido:
+
+$$
+\begin{array}{l}
+\text{Si } 2 = 3\text{, entonces yo me comí mi sombrero.} \\
+\text{Me comí mi sombrero.} \\
+\hline
+\therefore\ 2 = 3
+\end{array}
+$$
+
+Con $p$: «$2 = 3$» y $q$: «me comí mi sombrero», la forma estándar tiene las premisas $p \rightarrow q$ y $q$ y la conclusión $p$; la forma condicional es $[(p \rightarrow q) \land q] \rightarrow p$, y la simbólica, $p \rightarrow q,\ q \vdash p$. Es afirmar el consecuente. La tabla:
+
+| $p$ | $q$ | $p \rightarrow q$ | $q$ | $p$ |
+|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 1 | 0 | 0 |
+| **0** | **1** | **1** | **1** | **0** |
+| 1 | 0 | 0 | 0 | 1 |
+| **1** | **1** | **1** | **1** | **1** |
+{: .tabla-verdad }
+
+En el renglón crítico 01, las dos premisas son verdaderas y la conclusión es falsa: **el argumento no es válido.** En palabras: si fuera válido, siempre que $p \rightarrow q$ y $q$ fueran ciertas, $p$ también debería serlo; pero basta que $p$ sea falsa y $q$ verdadera para que las dos premisas se cumplan sin que $p$ se cumpla.
+
+La misma trampa aparece en la vida diaria: «si estudio, apruebo; aprobé; luego estudié». Parece razonable, pero tiene la forma del sombrero: la premisa no dice que estudiar sea la única forma de aprobar, y el renglón 01 (no estudió, aprobó) cumple las dos premisas. Ver que se cumple el consecuente no permite recuperar el antecedente.
+
+**Antes de continuar, pregúntese:** ¿en qué se diferencia la forma válida de Sócrates (Modus Ponens: $p \rightarrow q,\ p \vdash q$) de esta falacia ($p \rightarrow q,\ q \vdash p$)?
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+En Modus Ponens se afirma el **antecedente** ($p$) para obtener el consecuente ($q$), y eso es válido: en su tabla, el único renglón crítico es el 11, con conclusión 1. En la falacia se afirma el **consecuente** ($q$) para intentar recuperar el antecedente ($p$), y eso no se puede: el renglón 01 lo refuta. La flecha deja pasar del antecedente al consecuente, no al revés. Tampoco dice que $p$ cause $q$: el condicional solo compara valores de verdad ([lección 1.1]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte III, Error común).
+
+</details>
+
+**La otra falacia: negar el antecedente.** De $p \rightarrow q$ y $\neg p$ se pretende concluir $\neg q$:
+
+| $p$ | $q$ | $p \rightarrow q$ | $\neg p$ | $\neg q$ |
+|:---:|:---:|:---:|:---:|:---:|
+| **0** | **0** | **1** | **1** | **1** |
+| **0** | **1** | **1** | **1** | **0** |
+| 1 | 0 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 0 | 0 |
+{: .tabla-verdad }
+
+Los renglones críticos son 00 y 01, y en el 01 la conclusión vale 0: **no es válido**. Es el mismo renglón que refuta al sombrero: $p$ falsa y $q$ verdadera. La Figura 5 reúne las cuatro jugadas sobre $p \rightarrow q$.
+
+![Cuadrícula de dos por dos con las cuatro formas de razonar desde un condicional p → q. Arriba, afirmar el antecedente (de p, concluir q): válida, Modus Ponens; y negar el consecuente (de no q, concluir no p): válida, Modus Tollens. Abajo, afirmar el consecuente (de q, concluir p) y negar el antecedente (de no p, concluir no q): falacias, las dos refutadas por el renglón p = 0, q = 1.]({{ '/assets/images/lessons/mod1/clase5/f5-jugadas.svg' | relative_url }})
+
+*Figura 5. Las cuatro jugadas sobre $p \rightarrow q$: dos reglas arriba y dos falacias abajo, refutadas por el mismo renglón.*
+
+> **Error común — Modus Tollens no es la falacia de afirmar el consecuente.** Las dos parten de $p \rightarrow q$. Modus Tollens usa $\neg q$ (niega el consecuente) para concluir $\neg p$, y es **válida** (la Parte IV lo comprueba con su tabla). La falacia usa $q$ (afirma el consecuente) para concluir $p$, y es **no válida**. Lo mismo separa a Modus Ponens de negar el antecedente. La diferencia está en qué se afirma o se niega: antes de aplicar una regla, compruebe que la segunda premisa es el antecedente afirmado o el consecuente negado; si es al revés, busque el renglón con el antecedente en 0 y el consecuente en 1 (el 01 de $p \rightarrow q$).
+{: .warning }
+
+**Su turno.** ¿Es válido el argumento *«Si el código compila, pasa las pruebas. El código no compila. Por lo tanto, no pasa las pruebas»*? Si no lo es, dé el renglón que lo refuta.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+Con $c$: «el código compila» y $t$: «pasa las pruebas», la forma es $c \rightarrow t,\ \neg c \vdash \neg t$: negar el antecedente. **No es válido.** El renglón $c = 0$, $t = 1$ lo refuta: $c \rightarrow t = 1$ y $\neg c = 1$ (es crítico), pero $\neg t = 0$. Quizá en la realidad un código que no compila tampoco pase las pruebas, pero eso no lo dice ninguna premisa: una conclusión verdadera no hace válido un argumento.
+
+</details>
+
+**Para fijar:** con $p \rightarrow q$ y una segunda premisa simple, afirmar el antecedente o negar el consecuente es válido; afirmar el consecuente o negar el antecedente es una falacia.
+
+---
+
+# Parte IV — Reglas de inferencia
+
+*Lectura: unos 7 minutos.*
+
+Las tablas de verdad son **infalibles**: revisan todos los escenarios. Pero tienen un defecto práctico. Con $n$ variables proposicionales, la tabla tiene $2^n$ filas:
 
 | Variables ($n$) | Filas ($2^n$) |
 |:-:|:-:|
 | 3 | 8 |
 | 5 | 32 |
-| 10 | 1 024 |
-| 20 | 1 048 576 |
+| 6 | 64 |
+| 10 | 1.024 |
+| 20 | 1.048.576 |
 
-Para más de 5 o 6 variables, construir la tabla completa a mano es impráctico. Necesitamos un método que no dependa de revisar todos los mundos posibles, sino que **construya una cadena corta de pasos justificados**. Ese es el enfoque axiomático de la Parte III — pero antes, veamos un ejemplo que resuelve el *mismo* argumento por *ambos* métodos, para comparar.
+Con más de 5 o 6 variables, construir la tabla completa a mano es impráctico. Una **prueba** toma otro camino: parte de las premisas y llega a la conclusión por pasos, cada uno justificado; para elegir qué paso dar se usa la intuición, pero cada paso se comprueba. La tabla crece como $2^n$; una demostración no recorre las filas: su largo depende del argumento. Una cadena de 10 premisas, $p_1 \rightarrow p_2, \dots, p_9 \rightarrow p_{10}$ y $p_1$, se demuestra en 19 filas frente a las 1.024 de su tabla.
 
----
+**El silogismo.** Un **silogismo** es un argumento de **dos premisas y una conclusión**. La primera premisa se llama **premisa mayor** y la segunda, **premisa menor**.
 
-# 📘 Ejercicio resuelto — El mismo argumento, dos métodos
-
-Este ejercicio resuelve un mismo argumento de dos formas distintas. El objetivo es que vea, con sus propios ojos, que el enfoque por tablas y el enfoque axiomático llegan **a la misma conclusión** — y por qué el segundo es preferible cuando hay muchas variables.
-
-**Argumento (forma condicional):**
-
-$$\bigl[\,p\land(p\rightarrow q)\land(s\lor r)\land(r\rightarrow\neg q)\,\bigr]\rightarrow(s\lor t)$$
-
-En forma estándar, con sus cuatro premisas:
-
-$$
-\begin{array}{rl}
-p & \text{(a)} \\
-p\rightarrow q & \text{(b)} \\
-s\lor r & \text{(c)} \\
-r\rightarrow\neg q & \text{(d)} \\
-\hline
-\therefore\ s\lor t &
-\end{array}
-$$
-
-## Método 1 — Tabla de verdad (fuerza bruta)
-
-Hay $n=5$ variables ($p,q,r,s,t$), así que la tabla completa tiene $2^5=32$ filas. En vez de reproducirla entera, aplicamos lo que ya sabemos: solo importan los **renglones críticos** (donde las cuatro premisas valen 1 simultáneamente).
-
-Analizando las premisas: para que $p$ (a) y $p\rightarrow q$ (b) sean ambas verdaderas, se necesita $p=1$ y $q=1$. Con $q=1$, la premisa (d) $r\rightarrow\neg q$ se vuelve $r\rightarrow 0$, que solo es verdadera si $r=0$. Con $r=0$, la premisa (c) $s\lor r$ obliga a $s=1$. La variable $t$ queda libre.
-
-Esto deja exactamente **dos renglones críticos**:
-
-| $p$ | $q$ | $r$ | $s$ | $t$ | Premisas (a·b·c·d) | Conclusión $s\lor t$ |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 1 | 1 | 0 | 1 | 0 | **1** | **1** |
-| 1 | 1 | 0 | 1 | 1 | **1** | **1** |
-
-En los dos renglones críticos la conclusión $s\lor t$ es verdadera (porque $s=1$ en ambos). No existe ningún renglón crítico con conclusión falsa: **el argumento es válido.**
-
-## Método 2 — Enfoque axiomático (reglas de inferencia)
-
-En lugar de revisar 32 filas, construimos una cadena de deducciones. Cada línea se justifica por una **regla de inferencia** o una **ley de equivalencia** (las de la Clase 5), citando de qué líneas anteriores proviene. Estas reglas se presentan formalmente en la Parte III; aquí las usamos por adelantado para mostrar el contraste.
-
-**Paso 1 — Obtener $q$.** De la premisa $p$ (a) y $p\rightarrow q$ (b), por Modus Ponens.
-
-**Paso 2 — Reescribir la premisa (d) para poder encadenarla.** La premisa $r\rightarrow\neg q$ tiene $r$ en el antecedente, pero lo que ya tenemos es $q$. Aplicamos Contrarrecíproco para "darle la vuelta" y luego Doble Negación para limpiarla, dejándola como $q\rightarrow\neg r$.
-
-**Paso 3 — Obtener $\neg r$.** Ahora sí: de $q$ (línea 3) y $q\rightarrow\neg r$ (línea 6), por Modus Ponens.
-
-**Paso 4 — Cerrar.** Con $\neg r$ y la premisa $s\lor r$ (c), por Eliminación (silogismo disyuntivo) obtenemos $s$; y de $s$, por Adición, se sigue $s\lor t$.
-
-| # | Afirmación | Razón |
-|:---:|:---:|:---|
-| 1 | $p$ | Premisa (a) |
-| 2 | $p\rightarrow q$ | Premisa (b) |
-| 3 | $q$ | Modus Ponens en 1 y 2 |
-| 4 | $r\rightarrow\neg q$ | Premisa (d) |
-| 5 | $\neg(\neg q)\rightarrow\neg r$ | Contrarrecíproco en 4 |
-| 6 | $q\rightarrow\neg r$ | Doble negación en 5 |
-| 7 | $\neg r$ | Modus Ponens en 3 y 6 |
-| 8 | $s\lor r$ | Premisa (c) |
-| 9 | $s$ | Eliminación (silogismo disyuntivo) en 7 y 8 |
-| 10 | $s\lor t$ | Adición en 9 |
-
-Por lo tanto se obtiene $s\lor t$ — **el argumento es válido.**
-
-> **Compare el costo de ambos métodos.** Con 5 variables, la tabla exigió razonar sobre $2^5=32$ filas (aunque el atajo de los renglones críticos nos ahorró escribirlas todas). El enfoque axiomático llegó a la misma conclusión en 10 líneas cortas, sin importar cuántas variables hubiera. Con 10 variables, la tabla tendría 1 024 filas; la demostración axiomática seguiría teniendo un puñado de pasos. **Esa es la razón de ser del enfoque axiomático.**
-{: .tip }
-
----
-
-# Parte III — Silogismo y Reglas de Inferencia (Enfoque Axiomático)
-
-## III.1 El silogismo
-
-Un **silogismo** es un argumento que consiste en **dos premisas y una conclusión**. La primera premisa se llama **premisa mayor** y la segunda, **premisa menor**.
-
-La forma de silogismo más famosa es el **Modus Ponens**, el mismo del argumento de Sócrates:
+**Ejemplo resuelto (modelado) — la contraseña.** Escriba en las tres formas:
 
 $$
 \begin{array}{l}
-\text{Si tiene contraseña vigente, puede iniciar sesión.} \\
+\text{Si tiene contraseña vigente, puede entrar a la red.} \\
 \text{Tiene contraseña vigente.} \\
 \hline
-\therefore\ \text{Puede iniciar sesión.}
+\therefore\ \text{Puede entrar a la red.}
 \end{array}
 $$
 
-Simbólicamente, con $p$: *"tiene contraseña vigente"* y $q$: *"puede iniciar sesión"*:
+Con $p$: *«tiene contraseña vigente»* y $q$: *«puede entrar a la red»*, la premisa mayor es $p \rightarrow q$ y la menor, $p$. Forma condicional: $[(p \rightarrow q) \land p] \rightarrow q$; forma simbólica: $p \rightarrow q,\ p \vdash q$. Es la misma forma que la de Sócrates: el silogismo más famoso, el **Modus Ponens**.
 
-$$p\rightarrow q,\quad p\quad\vdash\quad q$$
-
-## III.2 ¿Qué es una regla de inferencia?
-
-Vimos que validar con tablas es infalible pero costoso. La alternativa es el **enfoque axiomático** (o *sintáctico*): en lugar de evaluar el argumento en todos los modelos, construimos una **demostración** —una cadena de pasos— donde cada línea está justificada por una regla que ya sabemos válida.
-
-> Una **regla de inferencia** es una forma de argumento que ya se demostró válida. La usamos como una "pieza de construcción" segura: cada vez que en una demostración aparezcan las premisas de una regla, tenemos permiso de escribir su conclusión como una nueva verdad.
+> **Definición — regla de inferencia.** Una **regla de inferencia** es una forma de argumento que ya se demostró válida. Se usa como una «pieza de construcción» segura: cada vez que en una demostración aparezcan las premisas de una regla, se tiene permiso de escribir su conclusión como un hecho nuevo.
 {: .important }
 
-Piénselo como el enfoque axiomático de la Clase 5, pero un nivel más arriba: allá transformábamos *una* expresión en otra equivalente (con leyes de equivalencia); aquí **derivamos** una conclusión nueva a partir de varias premisas (con reglas de inferencia).
+Piénselo como el enfoque axiomático de la [lección 1.4]({{ '/lessons/mod1/clase4/' | relative_url }}) (Parte I), un nivel más arriba: allá se **transformaba** *una* expresión en otra equivalente (con leyes de equivalencia); aquí se **deriva** una conclusión nueva a partir de varias premisas (con reglas de inferencia).
 
-## III.3 Tabla de reglas de inferencia
+**Las 9 reglas de inferencia.** En cada regla, lo que está **arriba** de la barra son las premisas (lo que ya se tiene) y lo que está **debajo** es la conclusión (lo que se tiene permiso de escribir); las comas separan las premisas. Los nombres de las reglas son los que se citan en cada demostración.
 
-Estas son las reglas que usaremos. En cada fracción, lo que está **arriba** de la barra son las premisas (verdades que ya posee) y lo que está **debajo** es la conclusión (lo que tiene permiso de escribir).
+| Nombre | Idea intuitiva | Regla |
+|:---|:---|:---:|
+| **Modus Ponens** | Si se cumple la condición, se cumple lo que el condicional promete. | $\dfrac{p \rightarrow q,\ p}{\therefore\; q}$ |
+| **Modus Tollens** | Si lo prometido no se cumple, la condición no se cumplió. | $\dfrac{p \rightarrow q,\ \neg q}{\therefore\; \neg p}$ |
+| **Silogismo hipotético** (Transitividad) | Si $p$ lleva a $q$ y $q$ lleva a $r$, entonces $p$ lleva a $r$. | $\dfrac{p \rightarrow q,\ q \rightarrow r}{\therefore\; p \rightarrow r}$ |
+| **Silogismo disyuntivo** (Eliminación) | Si tengo dos opciones y descarto una, queda la otra. | $\dfrac{p \lor q,\ \neg p}{\therefore\; q}$ |
+| **Simplificación** | Si tengo el todo, tengo cada parte. | $\dfrac{p \land q}{\therefore\; p}$ |
+| **Adición** | Si algo es verdad, «eso o cualquier cosa» también. | $\dfrac{p}{\therefore\; p \lor q}$ |
+| **Conjunción** | Dos verdades se pueden unir en una sola. | $\dfrac{p,\ q}{\therefore\; p \land q}$ |
+| **Prueba de división por casos** | Si mis dos opciones llevan al mismo sitio, ese sitio es seguro. | $\dfrac{p \lor q,\ p \rightarrow r,\ q \rightarrow r}{\therefore\; r}$ |
+| **Resolución** | Se cancela una variable que aparece afirmada en una y negada en la otra; queda el resto. | $\dfrac{\neg p \lor r,\ p \lor q}{\therefore\; q \lor r}$ |
+{: .tabla-reglas }
 
-<table>
-<thead>
-<tr><th>Nombre</th><th>Regla</th><th>Idea intuitiva</th></tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Modus Ponens</strong></td>
-<td>
+Los dos silogismos se citan en las demostraciones como Silogismo hipotético y Eliminación.
 
-$$
-\begin{array}{l}
-p \to q \\
-p \\
-\hline
-\therefore\ q
-\end{array}
-$$
+Como las leyes de la 1.4, las reglas valen con cualquier fórmula en lugar de $p$, $q$ y $r$: en la Resolución, por ejemplo, $p$ puede ser $\neg s$ o $(a \land b)$. Lo que no se puede es cancelar dos variables a la vez: de $p \lor q$ y $\neg p \lor \neg q$, cancelando $p$ y $q$ no quedaría nada, como si las dos fueran incompatibles; pero son verdaderas juntas con $p = 1$ y $q = 0$.
 
-</td>
-<td>Si se da la causa, ocurre el efecto.</td>
-</tr>
-<tr>
-<td><strong>Modus Tollens</strong></td>
-<td>
+**Ejemplo resuelto (justificación) — Modus Tollens es válido.** Compruébelo con su tabla.
 
-$$
-\begin{array}{l}
-p \to q \\
-\neg q \\
-\hline
-\therefore\ \neg p
-\end{array}
-$$
+| $p$ | $q$ | $p \rightarrow q$ | $\neg q$ | $\neg p$ |
+|:---:|:---:|:---:|:---:|:---:|
+| **0** | **0** | **1** | **1** | **1** |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 0 | 0 |
+{: .tabla-verdad }
 
-</td>
-<td>Si no veo el efecto, la causa no ocurrió.</td>
-</tr>
-<tr>
-<td><strong>Silogismo hipotético</strong> (Transitividad)</td>
-<td>
+El único renglón crítico es el 00, y en él $\neg p$ vale 1: **es válido.** Compárelo con la tabla de afirmar el consecuente de la Parte III: las dos empiezan por $p \rightarrow q$, pero allí el renglón 01 es crítico porque la segunda premisa es $q$; aquí, con $\neg q$, no lo es.
 
-$$
-\begin{array}{l}
-p \to q \\
-q \to r \\
-\hline
-\therefore\ p \to r
-\end{array}
-$$
+**Su turno.** Compruebe con una tabla que el Silogismo disyuntivo (Eliminación), $p \lor q,\ \neg p \vdash q$, es válido.
 
-</td>
-<td>Si $p$ lleva a $q$ y $q$ lleva a $r$, entonces $p$ lleva a $r$.</td>
-</tr>
-<tr>
-<td><strong>Silogismo disyuntivo</strong> (Eliminación)</td>
-<td>
+<details markdown="1">
+<summary>Ver la respuesta</summary>
 
-$$
-\begin{array}{l}
-p \lor q \\
-\neg p \\
-\hline
-\therefore\ q
-\end{array}
-$$
+| $p$ | $q$ | $p \lor q$ | $\neg p$ | $q$ |
+|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 1 | 0 |
+| **0** | **1** | **1** | **1** | **1** |
+| 1 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 1 | 0 | 1 |
+{: .tabla-verdad }
 
-</td>
-<td>Si tengo dos opciones y descarto una, queda la otra.</td>
-</tr>
-<tr>
-<td><strong>Simplificación</strong></td>
-<td>
+El único renglón crítico es el 01, con conclusión 1: es válido. La fila 00 tiene conclusión 0, pero no es crítica ($p \lor q = 0$).
 
-$$
-\begin{array}{l}
-p \land q \\
-\hline
-\therefore\ p
-\end{array}
-$$
+</details>
 
-</td>
-<td>Si tengo el todo, tengo cada parte.</td>
-</tr>
-<tr>
-<td><strong>Adición</strong></td>
-<td>
-
-$$
-\begin{array}{l}
-p \\
-\hline
-\therefore\ p \lor q
-\end{array}
-$$
-
-</td>
-<td>Si algo es verdad, "eso o cualquier cosa" también.</td>
-</tr>
-<tr>
-<td><strong>Conjunción</strong></td>
-<td>
-
-$$
-\begin{array}{l}
-p \\
-q \\
-\hline
-\therefore\ p \land q
-\end{array}
-$$
-
-</td>
-<td>Puedo unir dos verdades independientes.</td>
-</tr>
-<tr>
-<td><strong>Prueba por casos</strong></td>
-<td>
-
-$$
-\begin{array}{l}
-p \lor q \\
-p \to r \\
-q \to r \\
-\hline
-\therefore\ r
-\end{array}
-$$
-
-</td>
-<td>Si mis dos opciones llevan al mismo sitio, ese sitio es seguro.</td>
-</tr>
-<tr>
-<td><strong>Resolución</strong></td>
-<td>
-
-$$
-\begin{array}{l}
-\neg p \lor r \\
-p \lor q \\
-\hline
-\therefore\ q \lor r
-\end{array}
-$$
-
-</td>
-<td>Se cancela la variable que aparece afirmada y negada; queda el resto.</td>
-</tr>
-</tbody>
-</table>
-
-
-> **Modus Tollens no es la falacia de afirmar el consecuente.** Ambas parten de $p\rightarrow q$, pero Modus Tollens usa $\neg q$ (niega el efecto) para concluir $\neg p$ — y es **válida**. La falacia usa $q$ (afirma el efecto) para concluir $p$ — y es **inválida**. La diferencia está en si se niega o se afirma el consecuente.
-{: .warning }
-
-## III.4 El formato Afirmación–Razón para argumentos
-
-Igual que en la Clase 5, escribimos las demostraciones en una tabla de dos columnas: **Afirmación** (la proposición que se establece) y **Razón** (qué regla la justifica y de qué líneas proviene).
-
-> **Una diferencia importante frente a la Clase 5.** Allá, cada fila era una *transformación* de la expresión anterior en otra **equivalente** ($\equiv$): la primera fila y la última decían "lo mismo" con distinta forma. Aquí, cada fila es un *nuevo hecho deducido* de las líneas anteriores mediante una regla de inferencia. No transformamos una sola expresión: **construimos** hechos nuevos hasta alcanzar la conclusión. Las premisas se listan primero (razón: "Premisa"), y a partir de ahí cada paso cita las líneas de las que se obtuvo.
-{: .note }
-
-Para validar un argumento con este método:
-
-1. **Liste** las premisas, numeradas, con razón "Premisa".
-2. **Identifique la meta**: tenga clara cuál es la conclusión a la que debe llegar.
-3. **Busque patrones**: encuentre dos (o una) líneas que encajen con alguna regla de la tabla.
-4. **Derive**: escriba la conclusión de esa regla en una línea nueva, citando la regla y las líneas usadas.
-5. **Itere** hasta obtener la meta.
+**Para fijar:** una regla de inferencia es un argumento válido que se usa como pieza; la tabla crece como $2^n$, la demostración no.
 
 ---
 
-# 📘 Ejercicios resueltos — Enfoque axiomático
+# Parte V — Demostrar la validez: el formato afirmación–razón
 
-Los tres ejercicios siguientes se resuelven íntegramente con reglas de inferencia y el formato Afirmación–Razón. Preste atención a cómo, en cada uno, la estrategia empieza por *identificar la meta* y luego buscar qué reglas acercan a ella.
+*Lectura: unos 8 minutos.*
 
-## Ejercicio 1
+Con las reglas de la Parte IV y las leyes de la 1.4 se puede demostrar que un argumento es válido sin construir su tabla. Las demostraciones se escriben, como en la 1.4, en una tabla de **afirmación–razón**, con una diferencia importante. Allá cada fila era una *transformación* de la anterior en otra **equivalente** ($\equiv$): la primera fila y la última decían lo mismo con distinta forma. Aquí cada fila que no es premisa es un *hecho nuevo*, deducido de filas anteriores mediante una regla de inferencia o una ley de equivalencia: no se transforma una sola expresión, se **construyen** hechos hasta llegar a la conclusión.
 
-Demuestre que el siguiente argumento es válido:
+> **El formato afirmación–razón para argumentos:**
+>
+> - Columnas Paso, Afirmación y Razón. Una premisa lleva la razón «Premisa (a)», con su letra.
+> - Cada fila que no es premisa sale de filas anteriores por una sola regla o una sola ley: «Modus Ponens en (1) y (2)», «Doble negación en (5)». La razón cita los pasos de donde sale.
+> - Como en la 1.4, la Conmutatividad y la Asociatividad del $\land$ y del $\lor$ pueden quedar implícitas. La **Doble negación va siempre en fila propia**, también cuando la pide una regla: para usar Modus Tollens con $C \rightarrow \neg D$ y $D$, primero se escribe $\neg(\neg D)$.
+> - La última fila es la conclusión, y debajo de la tabla se escribe $\therefore$ con ella.
+{: .important }
+
+> **Duda frecuente — ¿por qué de $C \rightarrow \neg D$ y $D$ sale $\neg C$?** Es Modus Tollens con $q = \neg D$: la regla pide la negación de lo prometido, $\neg(\neg D)$. Tener $D$ no es, letra por letra, tener $\neg(\neg D)$: por eso la demostración escribe primero $\neg(\neg D)$ en fila propia, con la Doble negación de derecha a izquierda (la razón dice «Doble negación (D→I)»), y solo entonces aplica la regla. Así lo hace la fila 5 del Su turno de esta Parte.
+{: .note }
+
+> **Estrategia — demostrar con reglas.** La Figura 6 la muestra como diagrama de flujo.
+>
+> 1. **Escriba** cada premisa con su letra: todas al principio o cuando la necesite (la Parte VI compara los dos estilos).
+> 2. **Fije la meta**: tenga clara la conclusión a la que debe llegar.
+> 3. **Busque patrones**: una, dos o tres filas que encajen con una regla, o una que encaje con una ley.
+> 4. **Derive**: escriba lo que la regla o la ley permite, citando su nombre y los pasos usados. Si ninguna regla encaja, reescriba una fila con una ley (Implicación, De Morgan, Contrarrecíproco, Doble negación).
+> 5. **Itere** hasta obtener la meta.
+{: .tip }
+
+![Diagrama de flujo para demostrar la validez de un argumento. Tomar las premisas, al inicio o al necesitarlas; fijar la meta; preguntar si alguna regla de inferencia encaja con filas ya escritas o con una premisa. Si encaja, derivar una fila nueva citando la regla y los pasos. Si no, reescribir una fila con una ley de la 1.4, como Implicación, De Morgan, Contrarrecíproco o Doble negación. Después de cada fila nueva, preguntar si ya se llegó a la meta: si sí, cerrar con «por lo tanto»; si no, volver a preguntar si encaja una regla.]({{ '/assets/images/lessons/mod1/clase5/f6-afirmacion-razon.svg' | relative_url }})
+
+*Figura 6. La Estrategia como diagrama de flujo: una regla si encaja; si no, una ley que prepare la fila.*
+
+**Ejemplo resuelto (justificación) — el mismo argumento, dos métodos.** Decida si es válido el argumento con premisas (a) $p$, (b) $p \rightarrow q$, (c) $s \lor r$ y (d) $r \rightarrow \neg q$, y conclusión $s \lor t$. Su forma condicional es $\bigl[p \land (p \rightarrow q) \land (s \lor r) \land (r \rightarrow \neg q)\bigr] \rightarrow (s \lor t)$.
+
+*Método 1 — Tabla de verdad.* Hay cinco variables, así que la tabla completa tiene $2^5 = 32$ filas. En vez de escribirla entera, se buscan los renglones críticos. Para que (a) y (b) sean verdaderas a la vez se necesita $p = 1$ y $q = 1$. Con $q = 1$, la premisa (d) se vuelve $r \rightarrow 0$, que solo es verdadera si $r = 0$. Con $r = 0$, la premisa (c) obliga a $s = 1$. La variable $t$ queda libre. Quedan exactamente **dos renglones críticos**:
+
+| $p$ | $q$ | $r$ | $s$ | $t$ | $s \lor t$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | 1 | 0 | 1 | 0 | **1** |
+| 1 | 1 | 0 | 1 | 1 | **1** |
+{: .tabla-verdad }
+
+En los dos la conclusión vale 1: **el argumento es válido.**
+
+*Método 2 — Reglas de inferencia.* La meta es $s \lor t$.
+
+**Paso 1 — Obtener $q$.** De $p$ (a) y $p \rightarrow q$ (b), por Modus Ponens.
+
+**Paso 2 — Reescribir la premisa (d).** $r \rightarrow \neg q$ tiene $r$ en el antecedente, pero lo que ya se tiene es $q$. El Contrarrecíproco le da la vuelta, y la Doble negación la deja como $q \rightarrow \neg r$.
+
+**Paso 3 — Obtener $\neg r$.** Con $q$ y $q \rightarrow \neg r$, por Modus Ponens.
+
+**Paso 4 — Cerrar.** Con $\neg r$ y la premisa (c), por Eliminación, sale $s$; y de $s$, por Adición, $s \lor t$.
+
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $p$ | Premisa (a) |
+| 2 | $p \rightarrow q$ | Premisa (b) |
+| 3 | $q$ | Modus Ponens en (1) y (2) |
+| 4 | $r \rightarrow \neg q$ | Premisa (d) |
+| 5 | $\neg(\neg q) \rightarrow \neg r$ | Contrarrecíproco en (4) |
+| 6 | $q \rightarrow \neg r$ | Doble negación en (5) |
+| 7 | $\neg r$ | Modus Ponens en (3) y (6) |
+| 8 | $s \lor r$ | Premisa (c) |
+| 9 | $s$ | Eliminación en (7) y (8) |
+| 10 | $s \lor t$ | Adición en (9) |
+{: .tabla-razon }
+
+$$\therefore\; s \lor t$$
+
+**Qué conviene observar.** Compare el costo de los dos métodos. Con cinco variables, el atajo de los renglones críticos dejó 2 filas de 32, pero para encontrarlas hubo que razonar con todas las premisas a la vez. La demostración llegó en 10 filas, y cada una se comprueba por separado. Con más variables la tabla crece como $2^n$, y la demostración no recorre esas filas: su largo depende del argumento. Esa es la razón de ser del enfoque axiomático. Las reglas muestran que un argumento es válido; no encontrar la demostración no prueba que no lo sea: para eso hace falta un renglón crítico con conclusión 0 (Parte II).
+
+**Su turno.** Demuestre con el formato afirmación–razón: $s,\ s \rightarrow t,\ u \rightarrow \neg t,\ u \lor w \vdash w \lor x$.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $s$ | Premisa (a) |
+| 2 | $s \rightarrow t$ | Premisa (b) |
+| 3 | $t$ | Modus Ponens en (1) y (2) |
+| 4 | $u \rightarrow \neg t$ | Premisa (c) |
+| 5 | $\neg(\neg t)$ | Doble negación (D→I) en (3) |
+| 6 | $\neg u$ | Modus Tollens en (4) y (5) |
+| 7 | $u \lor w$ | Premisa (d) |
+| 8 | $w$ | Eliminación en (6) y (7) |
+| 9 | $w \lor x$ | Adición en (8) |
+{: .tabla-razon }
+
+$$\therefore\; w \lor x$$
+
+Es la misma forma que el ejemplo de los dos métodos, por otra ruta: Modus Tollens con la Doble negación en lugar del Contrarrecíproco. La fila 5 es la que exige el formato.
+
+</details>
+
+<details markdown="1">
+<summary>Duda frecuente: ¿cuántos pasos cita una razón?</summary>
+
+> **Duda frecuente — ¿cuántos pasos cita una razón?** Una regla cita uno, dos o tres pasos: la Simplificación y la Adición, uno (la fila 10 del ejemplo de los dos métodos); la Prueba de división por casos, tres; las demás, dos. Una ley de equivalencia cita siempre uno, porque transforma una sola fila (las filas 5 y 6 del mismo ejemplo).
+{: .note }
+
+</details>
+
+**Para fijar:** cada fila que no es premisa es un hecho nuevo que sale de filas anteriores por una regla o una ley, citada con sus pasos; la Doble negación nunca queda implícita.
+
+---
+
+# Parte VI — Demostraciones largas: dos estilos
+
+*Lectura: unos 7 minutos.*
+
+Con muchas premisas, la tabla afirmación–razón se puede escribir de dos maneras: **todas las premisas primero** y después los pasos, o **cada premisa cuando se necesita** (estilo incremental). Las dos son correctas; la segunda deja ver por qué entra cada premisa. Esta Parte resuelve dos argumentos largos, cada uno con otra ruta plegada.
+
+**Ejemplo resuelto (justificación) — estilo incremental.** Demuestre que es válido:
 
 $$
 \begin{array}{rl}
-p\rightarrow q & \text{(a)} \\
-r\lor s & \text{(b)} \\
-\neg s\rightarrow\neg t & \text{(c)} \\
-\neg q\lor s & \text{(d)} \\
+p \rightarrow q & \text{(a)} \\
+r \lor s & \text{(b)} \\
+\neg s \rightarrow \neg t & \text{(c)} \\
+\neg q \lor s & \text{(d)} \\
 \neg s & \text{(e)} \\
-(\neg p\land r)\rightarrow u & \text{(f)} \\
-w\lor t & \text{(g)} \\
+(\neg p \land r) \rightarrow u & \text{(f)} \\
+w \lor t & \text{(g)} \\
 \hline
-\therefore\ u\land r &
+\therefore\ u \land r &
 \end{array}
 $$
 
-**Estrategia.** La meta es $u\land r$. Para $u$ necesitamos disparar la premisa (f), cuyo antecedente es $\neg p\land r$ — es decir, hay que conseguir $\neg p$ y $r$ por separado. Tenemos $\neg s$ (e) como palanca inicial: combinada con (d) da $\neg q$, y de ahí con (a) sale $\neg p$; combinada con (b) da $r$.
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $\neg s \rightarrow \neg t$ | Premisa (c) |
+| 2 | $\neg s$ | Premisa (e) |
+| 3 | $\neg t$ | Modus Ponens en (1) y (2) |
+| 4 | $r \lor s$ | Premisa (b) |
+| 5 | $r$ | Eliminación en (2) y (4) |
+| 6 | $w \lor t$ | Premisa (g) |
+| 7 | $w$ | Eliminación en (3) y (6) |
+| 8 | $\neg q \lor s$ | Premisa (d) |
+| 9 | $\neg q$ | Eliminación en (2) y (8) |
+| 10 | $p \rightarrow q$ | Premisa (a) |
+| 11 | $\neg p$ | Modus Tollens en (9) y (10) |
+| 12 | $\neg p \land r$ | Conjunción en (5) y (11) |
+| 13 | $(\neg p \land r) \rightarrow u$ | Premisa (f) |
+| 14 | $u$ | Modus Ponens en (12) y (13) |
+| 15 | $u \land r$ | Conjunción en (5) y (14) |
+{: .tabla-razon }
 
-**Paso 1 — Obtener $\neg q$.** De $\neg q\lor s$ (d) y $\neg s$ (e), por Eliminación.
+$$\therefore\; u \land r$$
 
-**Paso 2 — Obtener $\neg p$.** De $p\rightarrow q$ (a) y $\neg q$ (recién obtenido), por Modus Tollens.
+**Qué conviene observar.** Esta demostración usa las siete premisas, pero las filas 1, 3, 6 y 7 no llevan a la meta: si se borran, las demás siguen siendo correctas. La fila 2 se usa tres veces: una premisa se puede citar todas las veces que haga falta.
 
-**Paso 3 — Obtener $r$.** De $r\lor s$ (b) y $\neg s$ (e), por Eliminación.
+<details markdown="1">
+<summary>La misma demostración, con todas las premisas primero</summary>
 
-**Paso 4 — Ensamblar y disparar (f).** Unimos $\neg p$ y $r$ por Conjunción, aplicamos (f) por Modus Ponens para obtener $u$, y unimos con $r$ para la meta.
+**Estrategia.** La meta es $u \land r$. Para $u$ hay que disparar la premisa (f), cuyo antecedente es $\neg p \land r$: hay que conseguir $\neg p$ y $r$ por separado. $\neg s$ (e) es la palanca inicial: con (d) da $\neg q$, y de ahí, con (a), sale $\neg p$; con (b) da $r$.
 
-| # | Afirmación | Razón |
-|:---:|:---:|:---|
-| 1 | $p\rightarrow q$ | Premisa (a) |
-| 2 | $r\lor s$ | Premisa (b) |
-| 3 | $\neg s\rightarrow\neg t$ | Premisa (c) |
-| 4 | $\neg q\lor s$ | Premisa (d) |
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $p \rightarrow q$ | Premisa (a) |
+| 2 | $r \lor s$ | Premisa (b) |
+| 3 | $\neg s \rightarrow \neg t$ | Premisa (c) |
+| 4 | $\neg q \lor s$ | Premisa (d) |
 | 5 | $\neg s$ | Premisa (e) |
-| 6 | $(\neg p\land r)\rightarrow u$ | Premisa (f) |
-| 7 | $w\lor t$ | Premisa (g) |
-| 8 | $\neg q$ | Eliminación en 4 y 5 |
-| 9 | $\neg p$ | Modus Tollens en 1 y 8 |
-| 10 | $r$ | Eliminación en 2 y 5 |
-| 11 | $\neg p\land r$ | Conjunción en 9 y 10 |
-| 12 | $u$ | Modus Ponens en 6 y 11 |
-| 13 | $u\land r$ | Conjunción en 12 y 10 |
+| 6 | $(\neg p \land r) \rightarrow u$ | Premisa (f) |
+| 7 | $w \lor t$ | Premisa (g) |
+| 8 | $\neg q$ | Eliminación en (4) y (5) |
+| 9 | $\neg p$ | Modus Tollens en (1) y (8) |
+| 10 | $r$ | Eliminación en (2) y (5) |
+| 11 | $\neg p \land r$ | Conjunción en (9) y (10) |
+| 12 | $u$ | Modus Ponens en (6) y (11) |
+| 13 | $u \land r$ | Conjunción en (12) y (10) |
+{: .tabla-razon }
 
-Por lo tanto se obtiene $u\land r$ — **el argumento es válido.**
+$$\therefore\; u \land r$$
 
-> Note que las premisas (c) y (g) nunca se usaron. Esto es normal y perfectamente válido: un argumento puede contener premisas que no hacen falta para llegar a la conclusión. Lo que importa es que exista *un* camino desde las premisas hasta la meta, no que se usen todas.
-{: .note }
+Las premisas (c) y (g) nunca se usan. Es normal: un argumento puede tener premisas que no hacen falta para la conclusión; lo que importa es que exista *un* camino desde las premisas hasta la meta.
 
-## Ejercicio 2
+</details>
 
-Demuestre que el siguiente argumento es válido:
+**Ejemplo resuelto (justificación) — reglas y leyes en la misma cadena.** Demuestre que es válido:
 
 $$
 \begin{array}{rl}
-(\neg p\lor q)\rightarrow r & \text{(a)} \\
-s\lor\neg q & \text{(b)} \\
+(\neg p \lor q) \rightarrow r & \text{(a)} \\
+s \lor \neg q & \text{(b)} \\
 \neg t & \text{(c)} \\
-p\rightarrow t & \text{(d)} \\
-(\neg p\land r)\rightarrow\neg s & \text{(e)} \\
+p \rightarrow t & \text{(d)} \\
+(\neg p \land r) \rightarrow \neg s & \text{(e)} \\
 \hline
 \therefore\ \neg q &
 \end{array}
 $$
 
-**Estrategia.** La meta es $\neg q$. Si logramos $\neg s$, entonces con (b) por Eliminación sale $\neg q$. Para $\neg s$ hay que disparar (e), cuyo antecedente es $\neg p\land r$. Y $\neg p$ sale de (d) con $\neg t$; con $\neg p$ conseguimos también $r$ a través de (a).
-
-**Paso 1 — Obtener $\neg p$.** De $p\rightarrow t$ (d) y $\neg t$ (c), por Modus Tollens.
-
-**Paso 2 — Obtener $r$.** De $\neg p$ se sigue $\neg p\lor q$ por Adición; y con (a), por Modus Ponens, se obtiene $r$.
-
-**Paso 3 — Disparar (e).** Unimos $\neg p$ y $r$ por Conjunción y aplicamos (e) por Modus Ponens para obtener $\neg s$.
-
-**Paso 4 — Cerrar.** De $s\lor\neg q$ (b) y $\neg s$, por Eliminación, la meta $\neg q$.
-
-| # | Afirmación | Razón |
-|:---:|:---:|:---|
-| 1 | $(\neg p\lor q)\rightarrow r$ | Premisa (a) |
-| 2 | $s\lor\neg q$ | Premisa (b) |
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $(\neg p \lor q) \rightarrow r$ | Premisa (a) |
+| 2 | $s \lor \neg q$ | Premisa (b) |
 | 3 | $\neg t$ | Premisa (c) |
-| 4 | $p\rightarrow t$ | Premisa (d) |
-| 5 | $(\neg p\land r)\rightarrow\neg s$ | Premisa (e) |
-| 6 | $\neg p$ | Modus Tollens en 4 y 3 |
-| 7 | $\neg p\lor q$ | Adición en 6 |
-| 8 | $r$ | Modus Ponens en 1 y 7 |
-| 9 | $\neg p\land r$ | Conjunción en 6 y 8 |
-| 10 | $\neg s$ | Modus Ponens en 5 y 9 |
-| 11 | $\neg q$ | Eliminación en 2 y 10 |
+| 4 | $p \rightarrow t$ | Premisa (d) |
+| 5 | $(\neg p \land r) \rightarrow \neg s$ | Premisa (e) |
+| 6 | $\neg p$ | Modus Tollens en (3) y (4) |
+| 7 | $\neg(\neg p \land r) \lor \neg s$ | Implicación en (5) |
+| 8 | $(\neg(\neg p) \lor \neg r) \lor \neg s$ | De Morgan para el $\land$ en (7) |
+| 9 | $(p \lor \neg r) \lor \neg s$ | Doble negación en (8) |
+| 10 | $\neg r \lor \neg s$ | Eliminación en (6) y (9) |
+| 11 | $\neg q \lor \neg r$ | Resolución en (2) y (10) |
+| 12 | $\neg(\neg p \lor q) \lor r$ | Implicación en (1) |
+| 13 | $(\neg(\neg p) \land \neg q) \lor r$ | De Morgan para el $\lor$ en (12) |
+| 14 | $(p \land \neg q) \lor r$ | Doble negación en (13) |
+| 15 | $\neg q \lor (p \land \neg q)$ | Resolución en (11) y (14) |
+| 16 | $\neg q$ | Absorción para el $\lor$ en (15) |
+{: .tabla-razon }
 
-Por lo tanto se obtiene $\neg q$ — **el argumento es válido.**
+$$\therefore\; \neg q$$
 
-## Ejercicio 3 — De lenguaje natural a demostración
+**Qué conviene observar.** Cuando ninguna regla encaja, una ley de la 1.4 prepara la fila: la Implicación quita la flecha (filas 7 y 12) y De Morgan mete la negación (filas 8 y 13). Las Dobles negaciones de las filas 9 y 14 van en fila propia, como pide el formato; por eso esta cadena tiene dos filas más de las que se suelen escribir en el tablero. En la fila 10, la Eliminación quita $p$ de una disyunción de tres términos (la Asociatividad queda implícita), y en la 16 la Absorción se aplica con la Conmutatividad implícita: $\neg q \lor (\neg q \land p) \equiv \neg q$.
 
-Considere el siguiente argumento:
+<details markdown="1">
+<summary>Otra ruta, solo con reglas</summary>
 
-> *"Si la ley no fue aprobada, entonces la constitución del país queda sin modificaciones. Si la constitución queda sin modificaciones, no se pueden elegir nuevos diputados. O se eligen nuevos diputados o el informe del presidente se retrasará. El informe no se retrasó. Por lo que la ley fue aprobada."*
+**Estrategia.** La meta es $\neg q$. Si se logra $\neg s$, con (b), por Eliminación, sale $\neg q$. Para $\neg s$ hay que disparar (e), cuyo antecedente es $\neg p \land r$. $\neg p$ sale de (d) con $\neg t$; con $\neg p$ se consigue también $r$ a través de (a).
 
-Verifique su validez mediante una prueba formal.
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $(\neg p \lor q) \rightarrow r$ | Premisa (a) |
+| 2 | $s \lor \neg q$ | Premisa (b) |
+| 3 | $\neg t$ | Premisa (c) |
+| 4 | $p \rightarrow t$ | Premisa (d) |
+| 5 | $(\neg p \land r) \rightarrow \neg s$ | Premisa (e) |
+| 6 | $\neg p$ | Modus Tollens en (4) y (3) |
+| 7 | $\neg p \lor q$ | Adición en (6) |
+| 8 | $r$ | Modus Ponens en (1) y (7) |
+| 9 | $\neg p \land r$ | Conjunción en (6) y (8) |
+| 10 | $\neg s$ | Modus Ponens en (5) y (9) |
+| 11 | $\neg q$ | Eliminación en (2) y (10) |
+{: .tabla-razon }
 
-**Paso 1 — Identificar premisas y conclusión.** El conector *"por lo que"* marca la conclusión (*"la ley fue aprobada"*); todo lo anterior son premisas.
+$$\therefore\; \neg q$$
 
-**Paso 2 — Definir proposiciones simples.**
+Una demostración no es única: el mismo argumento se demuestra en 16 filas con leyes o en 11 solo con reglas.
 
-- $L$: la ley fue aprobada.
-- $C$: la constitución queda sin modificaciones.
-- $D$: se pueden elegir nuevos diputados.
-- $I$: el informe del presidente se retrasará.
+</details>
 
-**Paso 3 — Traducir al lenguaje formal.**
+> **Error común — perder la negación al aplicar la Implicación.** En el ejemplo de las reglas y leyes, la fila 7 aplica la Implicación a la premisa (e), $(\neg p \land r) \rightarrow \neg s$, y cambia $A \rightarrow B$ por $\neg A \lor B$ con $A = \neg p \land r$: la negación cubre **todo** el antecedente, $\neg(\neg p \land r) \lor \neg s$. Escribir $(\neg p \land r) \lor \neg s$ pierde esa negación y cambia la fila: con $p = 1$, $r = 1$ y $s = 1$, la premisa (e) vale 1 y la fila mal escrita vale 0.
+{: .warning }
+
+> **Error común — una razón que no produce la fila.** Antes de escribir una razón, compruebe que la regla o la ley da exactamente esa fila con los pasos citados. La Resolución necesita una variable afirmada en una fila y negada en la otra: en la fila 15 de ese mismo ejemplo se cancela $r$, negada en (11) y afirmada en (14); citar (12) y (14), donde $r$ aparece afirmada en las dos, no produce nada. Y De Morgan se nombra por el conectivo que se niega: la fila 8 niega un $\land$, así que es De Morgan para el $\land$, aunque el resultado tenga $\lor$.
+{: .warning }
+
+> **Duda frecuente — ¿hay que usar todas las premisas, y en orden?** No. Las premisas se pueden traer en cualquier orden y citar más de una vez, y una demostración puede dejar premisas sin usar. Lo que no se puede es citar un paso que todavía no se ha escrito.
+{: .note }
+
+**Su turno.** Demuestre con el formato afirmación–razón: $(\neg p \lor q) \rightarrow r,\ \neg r \vdash p$.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $(\neg p \lor q) \rightarrow r$ | Premisa (a) |
+| 2 | $\neg r$ | Premisa (b) |
+| 3 | $\neg(\neg p \lor q)$ | Modus Tollens en (1) y (2) |
+| 4 | $\neg(\neg p) \land \neg q$ | De Morgan para el $\lor$ en (3) |
+| 5 | $p \land \neg q$ | Doble negación en (4) |
+| 6 | $p$ | Simplificación en (5) |
+{: .tabla-razon }
+
+$$\therefore\; p$$
+
+</details>
+
+**Para fijar:** cuando ninguna regla encaja, una ley prepara la fila; cada razón tiene que producir exactamente su fila con los pasos que cita.
+
+---
+
+# Parte VII — Del lenguaje natural a la demostración
+
+*Lectura: unos 7 minutos.*
+
+Los argumentos reales no llegan en símbolos: llegan en frases, como las observaciones del equipo de Ana. Esta Parte junta todo lo anterior en un solo procedimiento y lo aplica a dos casos, un dilema y el robo del Broche de Zafiro, y a un tercero plegado al final: una ley.
+
+> **Estrategia — del lenguaje natural a la demostración.**
+>
+> 1. **Separe** la conclusión de las premisas con los indicadores de la Parte I («por lo tanto», «por lo que», «porque»…).
+> 2. **Defina** una letra (o una sigla corta) para cada proposición simple, en forma afirmativa; las negaciones se escriben con $\neg$.
+> 3. **Traduzca** cada premisa y la conclusión con los conectivos de la [lección 1.1]({{ '/lessons/mod1/clase1/' | relative_url }}), Partes II y III.
+> 4. **Fije la meta y demuestre** con el formato afirmación–razón de la Parte V.
+{: .tip }
+
+**Ejemplo resuelto (modelado) — el dilema de Superman: la traducción.**
+
+> *«Si Superman fuera capaz y estuviera dispuesto a prevenir el mal, lo haría. Si Superman fuera incapaz de prevenir el mal, sería impotente; si no estuviera dispuesto a prevenir el mal, sería malévolo. Superman no previene el mal. Si Superman existe, no es ni malévolo ni impotente; por lo tanto, Superman no existe.»*
+
+«Por lo tanto» marca la conclusión. Las proposiciones simples:
+
+| Letra o sigla | Proposición |
+|:---:|:---|
+| $SCM$ | Superman es capaz de prevenir el mal |
+| $SDM$ | Superman está dispuesto a prevenir el mal |
+| $SM$ | Superman previene el mal |
+| $SI$ | Superman es impotente |
+| $SMal$ | Superman es malévolo |
+| $SE$ | Superman existe |
 
 $$
 \begin{array}{rl}
-\neg L\rightarrow C & \text{(a)} \\
-C\rightarrow\neg D & \text{(b)} \\
-D\lor I & \text{(c)} \\
+(SCM \land SDM) \rightarrow SM & \text{(a)} \\
+\neg SCM \rightarrow SI & \text{(b)} \\
+\neg SDM \rightarrow SMal & \text{(c)} \\
+\neg SM & \text{(d)} \\
+SE \rightarrow (\neg SMal \land \neg SI) & \text{(e)} \\
+\hline
+\therefore\ \neg SE &
+\end{array}
+$$
+
+En (e), los paréntesis no cambian nada (la jerarquía de la [lección 1.1]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte IV, agrupa el $\land$ antes que el $\rightarrow$), pero se escriben para que se lea de una vez que la conjunción entera, «ni malévolo ni impotente», es lo prometido por $SE$. La meta es $\neg SE$: por Modus Tollens en (e), basta negar lo prometido, $\neg(\neg SMal \land \neg SI)$. Inténtelo antes de abrir la solución.
+
+<details markdown="1">
+<summary>Una solución de referencia (16 filas)</summary>
+
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $(SCM \land SDM) \rightarrow SM$ | Premisa (a) |
+| 2 | $\neg SM$ | Premisa (d) |
+| 3 | $\neg(SCM \land SDM)$ | Modus Tollens en (1) y (2) |
+| 4 | $\neg SCM \rightarrow SI$ | Premisa (b) |
+| 5 | $\neg SDM \rightarrow SMal$ | Premisa (c) |
+| 6 | $\neg(\neg SCM) \lor SI$ | Implicación en (4) |
+| 7 | $\neg(\neg SDM) \lor SMal$ | Implicación en (5) |
+| 8 | $SCM \lor SI$ | Doble negación en (6) |
+| 9 | $SDM \lor SMal$ | Doble negación en (7) |
+| 10 | $\neg SCM \lor \neg SDM$ | De Morgan para el $\land$ en (3) |
+| 11 | $SI \lor \neg SDM$ | Resolución en (8) y (10) |
+| 12 | $SI \lor SMal$ | Resolución en (9) y (11) |
+| 13 | $\neg(\neg(SI \lor SMal))$ | Doble negación (D→I) en (12) |
+| 14 | $\neg(\neg SI \land \neg SMal)$ | De Morgan para el $\lor$ en (13) |
+| 15 | $SE \rightarrow (\neg SMal \land \neg SI)$ | Premisa (e) |
+| 16 | $\neg SE$ | Modus Tollens en (14) y (15) |
+{: .tabla-razon }
+
+$$\therefore\; \neg SE$$
+
+En la fila 16, $\neg SI \land \neg SMal$ y $\neg SMal \land \neg SI$ se toman como la misma fórmula (Conmutatividad implícita). La idea de la ruta: las filas 8 a 12 muestran que Superman es impotente o malévolo; las 13 y 14 lo escriben como la negación de lo que promete (e).
+
+</details>
+
+**Ejemplo resuelto (modelado) — Expediente del Broche de Zafiro, Fase 6: el culpable.** *Se retoman $R$, $L$ y $D$ de la [lección 1.4]({{ '/lessons/mod1/clase4/' | relative_url }}) (Parte IV, Fase 4), referidas al Sr. Finch: $R$, «robó el broche»; $L$, «tuvo acceso a una llave del estudio»; $D$, «dejó el salón durante el intervalo».*
+
+A Holmes le faltaba un cierre: saber que el ladrón está entre los cinco del salón. Lo obtiene de la casa misma. La única puerta del ala del estudio da al salón, y durante el intervalo nadie más que los cinco estuvo en él: **el broche lo tomó una de las cinco personas del salón** (N1). Y Lord Ashworth declara que esa tarde **confió la única llave del estudio a su secretario, el Sr. Finch; nadie más tuvo acceso a ella** (N2).
+
+Para no escribir una ecuación por sospechoso, Holmes agrupa a los otros cuatro (Lord Ashworth, Lady Constance, el Coronel Whitmore y la Srta. Hart): $O$: «alguno de los otros cuatro robó el broche»; $K$: «alguno de los otros cuatro tuvo acceso a una llave»; $D_O$: «alguno de los otros cuatro dejó el salón».
+
+$$
+\begin{array}{rl}
+O \lor R & \text{(a)} \\
+\neg K & \text{(b)} \\
+(\neg K \lor \neg D_O) \rightarrow \neg O & \text{(c)} \\
+R \rightarrow (L \land D) & \text{(d)} \\
+\hline
+\therefore\ L \land D &
+\end{array}
+$$
+
+La premisa (a) es N1 (uno de los cinco) y la (b), N2 (la única llave la tenía Finch). La (d) es la ecuación de la 1.4 para Finch, en la forma de su paso 4 (Parte IV, Fase 4); los pasos 5 y 6 de esa Fase la convierten en $(\neg L \lor \neg D) \rightarrow \neg R$. La (c) se sigue de la ecuación escrita para cada uno de los cuatro: si ninguno tuvo llave, ninguno robó.
+
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $\neg K$ | Premisa (b) |
+| 2 | $\neg K \lor \neg D_O$ | Adición en (1) |
+| 3 | $(\neg K \lor \neg D_O) \rightarrow \neg O$ | Premisa (c) |
+| 4 | $\neg O$ | Modus Ponens en (2) y (3) |
+| 5 | $O \lor R$ | Premisa (a) |
+| 6 | $R$ | Eliminación en (4) y (5) |
+| 7 | $R \rightarrow (L \land D)$ | Premisa (d) |
+| 8 | $L \land D$ | Modus Ponens en (6) y (7) |
+{: .tabla-razon }
+
+$$\therefore\; L \land D$$
+
+La fila 4 descarta a los otros cuatro; la fila 6 nombra al culpable: **el Sr. Finch robó el broche**. La fila 8 dice que Finch tuvo la llave y dejó el salón.
+
+**Qué conviene observar.** Sin un cierre como N1, ningún descarte nombra a nadie: la ecuación solo dice quién *no* pudo ser. Cada hecho nuevo tiene su fuente: N1, la disposición del ala; N2, la declaración de Lord Ashworth. La fila 8 es, salvo el orden, la declaración del Coronel Whitmore sobre Finch ($D \land L$); la de la Srta. Hart, $\neg D \lor \neg L$, es su negación exacta ([lección 1.3]({{ '/lessons/mod1/clase3/' | relative_url }}), Parte II, Fase 1): la Srta. Hart mintió. La Adición de la fila 2 no es un truco: la ecuación pide «sin llave **o** sin salir», y basta una de las dos.
+
+*«Lo que mi olfato sospechaba, la lógica lo ha demostrado»*, dice Holmes. *«Y cualquiera puede revisar cada renglón.»*
+
+**Su turno.** Traduzca y demuestre: *«Si el pedido no llegó a tiempo, se abre un reclamo. Si se abre un reclamo, no se despacha el siguiente pedido. O se despacha el siguiente pedido o el cliente cancela. El cliente no canceló. Por lo tanto, el pedido llegó a tiempo.»*
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+$g$: el pedido llegó a tiempo; $e$: se abre un reclamo; $d$: se despacha el siguiente pedido; $c$: el cliente cancela. Premisas: (a) $\neg g \rightarrow e$, (b) $e \rightarrow \neg d$, (c) $d \lor c$, (d) $\neg c$; conclusión: $g$.
+
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $\neg g \rightarrow e$ | Premisa (a) |
+| 2 | $e \rightarrow \neg d$ | Premisa (b) |
+| 3 | $d \lor c$ | Premisa (c) |
+| 4 | $\neg c$ | Premisa (d) |
+| 5 | $d$ | Eliminación en (3) y (4) |
+| 6 | $\neg(\neg d)$ | Doble negación (D→I) en (5) |
+| 7 | $\neg e$ | Modus Tollens en (2) y (6) |
+| 8 | $\neg(\neg g)$ | Modus Tollens en (1) y (7) |
+| 9 | $g$ | Doble negación en (8) |
+{: .tabla-razon }
+
+$$\therefore\; g$$
+
+Tiene la misma forma que el ejemplo de la ley (en «Más ejemplos resueltos», al final de esta Parte).
+
+</details>
+
+<details markdown="1">
+<summary>Más ejemplos resueltos: la ley y la constitución (9 filas)</summary>
+
+**Ejemplo resuelto (modelado) — la ley y la constitución.** Demuestre que el argumento es válido:
+
+> *«Si la ley no fue aprobada, entonces la constitución del país queda sin modificaciones. Si la constitución queda sin modificaciones, no se pueden elegir nuevos diputados. O se eligen nuevos diputados o el informe del presidente se retrasará. El informe no se retrasó. Por lo que la ley fue aprobada.»*
+
+*Paso 1.* «Por lo que» marca la conclusión: «la ley fue aprobada». Las cuatro frases anteriores son premisas.
+
+*Paso 2.* $L$: la ley fue aprobada; $C$: la constitución queda sin modificaciones; $D$: se pueden elegir nuevos diputados; $I$: el informe del presidente se retrasará. La premisa (c) dice «se eligen»; se traduce con la misma $D$, porque el argumento usa las dos frases como la misma afirmación.
+
+*Paso 3.*
+
+$$
+\begin{array}{rl}
+\neg L \rightarrow C & \text{(a)} \\
+C \rightarrow \neg D & \text{(b)} \\
+D \lor I & \text{(c)} \\
 \neg I & \text{(d)} \\
 \hline
 \therefore\ L &
 \end{array}
 $$
 
-**Paso 4 — Estrategia y demostración.** La meta es $L$. De (c) y (d) sale $D$; con (b) y $D$, por Modus Tollens, sale $\neg C$; con (a) y $\neg C$, otra vez Modus Tollens, sale $\neg(\neg L)$; y Doble Negación cierra en $L$.
+*Paso 4.* La meta es $L$. De (c) y (d) sale $D$; con (b), por Modus Tollens, $\neg C$; con (a), otra vez Modus Tollens, $\neg(\neg L)$; y la Doble negación cierra en $L$.
 
-| # | Afirmación | Razón |
-|:---:|:---:|:---|
-| 1 | $\neg L\rightarrow C$ | Premisa (a) |
-| 2 | $C\rightarrow\neg D$ | Premisa (b) |
-| 3 | $D\lor I$ | Premisa (c) |
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $\neg L \rightarrow C$ | Premisa (a) |
+| 2 | $C \rightarrow \neg D$ | Premisa (b) |
+| 3 | $D \lor I$ | Premisa (c) |
 | 4 | $\neg I$ | Premisa (d) |
-| 5 | $D$ | Eliminación en 3 y 4 |
-| 6 | $\neg C$ | Modus Tollens en 2 y 5 |
-| 7 | $\neg(\neg L)$ | Modus Tollens en 1 y 6 |
-| 8 | $L$ | Doble negación en 7 |
+| 5 | $D$ | Eliminación en (3) y (4) |
+| 6 | $\neg(\neg D)$ | Doble negación (D→I) en (5) |
+| 7 | $\neg C$ | Modus Tollens en (2) y (6) |
+| 8 | $\neg(\neg L)$ | Modus Tollens en (1) y (7) |
+| 9 | $L$ | Doble negación en (8) |
+{: .tabla-razon }
 
-Por lo tanto se obtiene $L$ — **el argumento es válido: la ley fue aprobada.**
+$$\therefore\; L$$
 
-> **Antes de continuar, pregúntese:** en el paso 6, ¿por qué de $C\rightarrow\neg D$ y $D$ se concluye $\neg C$?
->
-> <details markdown="1"><summary>Ver respuesta</summary>
->
-> Es Modus Tollens. La premisa es $C\rightarrow\neg D$; su "efecto" es $\neg D$. Tener $D$ es tener $\neg(\neg D)$, es decir, la negación del efecto. Modus Tollens ($p\rightarrow q,\ \neg q\vdash\neg p$, con $p=C$ y $q=\neg D$) niega entonces la causa: $\neg C$.
->
-> </details>
-{: .tip }
+</details>
+
+**Para fijar:** separar, definir, traducir y demostrar; cada hecho nuevo de un caso necesita su fuente.
 
 ---
 
-# 🐛 Bitácora de Depuración — Cerrando el caso del bug
+# 🗂️ Expediente del Bug de la Polilla — Bitácora de depuración
 
-Volvamos a la reunión del equipo. Ana, Beto, Carla y Diego tienen cuatro observaciones confirmadas en los *logs*, pero nadie ha sabido combinarlas. Vamos a hacer lo que hizo Grace Hopper con la polilla: no adivinar, sino **aislar la causa** con un razonamiento que cualquiera pueda auditar.
+Volvamos a la reunión del equipo. Ana, Beto, Carla y Diego tienen cuatro observaciones confirmadas, pero nadie ha sabido combinarlas. Hagamos lo que hizo el equipo del Mark II con la polilla: no adivinar, sino **aislar la causa** con un razonamiento que cualquiera pueda auditar.
 
 ## Fase 1 — Formalizar los testimonios
 
-Primero traducimos cada observación a lenguaje formal. Definimos las proposiciones simples:
+Las proposiciones simples:
 
-- $E$: aparece el error.
 - $T$: el servicio de pagos registró un *timeout*.
 - $F_p$: falló el servicio de pagos.
 - $F_c$: falló la caché.
 - $R$: el tiempo de respuesta superó un segundo.
 
-Los cuatro testimonios, más un hecho técnico que el equipo da por sabido (*"un fallo del servicio de pagos siempre se registra como un timeout de pagos"*, es decir $F_p\rightarrow T$), quedan así:
+Los cuatro testimonios quedan así:
 
 $$
 \begin{array}{rl}
-E\rightarrow T & \text{(a) — Ana} \\
+F_p \rightarrow T & \text{(a) — Ana} \\
 \neg T & \text{(b) — Beto} \\
-F_p\lor F_c & \text{(c) — Carla} \\
-F_c\rightarrow R & \text{(d) — Diego} \\
-F_p\rightarrow T & \text{(e) — hecho técnico}
+F_p \lor F_c & \text{(c) — Carla} \\
+F_c \rightarrow R & \text{(d) — Diego}
 \end{array}
 $$
 
-La meta no la fija nadie de antemano: es *descubrir* qué falló. Vamos a dejar que las reglas nos lleven.
+La meta no la fija nadie de antemano: es *descubrir* qué falló. Dejemos que las reglas nos lleven.
 
 ## Fase 2 — Deducir la causa
 
-**Paso 1 — Descartar el servicio de pagos.** Beto confirmó que no hubo *timeout* ($\neg T$). Pero un fallo de pagos siempre produce *timeout* (e). Por Modus Tollens, si no hubo *timeout*, no pudo fallar el servicio de pagos: $\neg F_p$. *(Este es exactamente el movimiento de Holmes descartando a un sospechoso, y el de Hopper descartando un relé sano.)*
+**Paso 1 — Descartar el servicio de pagos.** Ana dice que un fallo de pagos deja un *timeout* (a), y Beto confirmó que no hubo ninguno (b). Por Modus Tollens, no falló el servicio de pagos: $\neg F_p$. *(Es el mismo movimiento de quien descarta un relé sano: si no aparece la huella que su fallo dejaría, no fue él.)*
 
-**Paso 2 — Señalar al culpable.** Carla confirmó que uno de los dos falló: $F_p\lor F_c$. Ya descartamos $F_p$. Por Eliminación, solo queda una posibilidad: $F_c$ — **falló la caché**.
+**Paso 2 — Señalar al culpable.** Carla confirmó que al menos uno de los dos falló: $F_p \lor F_c$. Descartado $F_p$, por Eliminación solo queda $F_c$: **falló la caché**.
 
-**Paso 3 — Predecir un síntoma verificable.** Si falló la caché, Diego nos dice que el tiempo de respuesta se disparó (d). Por Modus Ponens: $R$. Esto es una **predicción comprobable**: el equipo puede ir a los *logs* de rendimiento y confirmar que, en efecto, hubo respuestas por encima de un segundo — lo que valida toda la cadena.
+**Paso 3 — Deducir el síntoma.** Si falló la caché, Diego dice que el tiempo de respuesta se disparó (d). Por Modus Ponens: $R$.
 
-| # | Afirmación | Razón |
-|:---:|:---:|:---|
-| 1 | $E\rightarrow T$ | Premisa (a) |
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $F_p \rightarrow T$ | Premisa (a) |
 | 2 | $\neg T$ | Premisa (b) |
-| 3 | $F_p\lor F_c$ | Premisa (c) |
-| 4 | $F_c\rightarrow R$ | Premisa (d) |
-| 5 | $F_p\rightarrow T$ | Premisa (e) |
-| 6 | $\neg F_p$ | Modus Tollens en 5 y 2 |
-| 7 | $F_c$ | Eliminación en 3 y 6 |
-| 8 | $R$ | Modus Ponens en 4 y 7 |
+| 3 | $F_p \lor F_c$ | Premisa (c) |
+| 4 | $F_c \rightarrow R$ | Premisa (d) |
+| 5 | $\neg F_p$ | Modus Tollens en (1) y (2) |
+| 6 | $F_c$ | Eliminación en (3) y (5) |
+| 7 | $R$ | Modus Ponens en (4) y (6) |
+| 8 | $F_c \land R$ | Conjunción en (6) y (7) |
+{: .tabla-razon }
 
-Por lo tanto se obtiene $F_c\land R$ — **falló la caché, y el tiempo de respuesta se disparó.**
+$$\therefore\; F_c \land R$$
+
+**Falló la caché, y el tiempo de respuesta se disparó.**
+
+## Fase 3 — Predecir un síntoma verificable
+
+La fila 7 es una **predicción comprobable**: el equipo puede ir a los *logs* de rendimiento y buscar respuestas de más de un segundo. Si los *logs* no muestran respuestas lentas, alguna de las cuatro observaciones es falsa (Modus Tollens); si las muestran, la predicción se cumple, pero eso no prueba las observaciones: concluirlo sería afirmar el consecuente.
 
 ## El veredicto
 
-El equipo no votó ni siguió una corazonada. Partiendo de cuatro observaciones que cada quien tenía por separado, tres pasos de razonamiento formal señalaron la caché como causa y predijeron un síntoma que se puede verificar. La discusión de días se resolvió en ocho líneas que **cualquiera del equipo puede revisar y confirmar** — que es, al final, de lo que se trata una buena depuración.
+El equipo no votó ni siguió una corazonada. Con cuatro observaciones que cada quien tenía por separado, tres reglas señalaron la caché y dedujeron un síntoma que se puede verificar. La discusión se resolvió en ocho filas que **cualquiera del equipo puede revisar y confirmar**: de eso se trata una buena depuración. Esta vez las cuatro observaciones hicieron falta; en los argumentos largos de la Parte VI, en cambio, algunas premisas no se usaron, y eso también es normal.
 
-Observe también que la premisa de Ana ($E\rightarrow T$) no se usó en la cadena. Como en el Ejercicio 1, sobraba información: no toda pista es necesaria, y parte del oficio es distinguir la que sostiene la conclusión de la que solo acompaña.
-
----
-
-# Ejercicios propuestos
-
-Resuelva cada ejercicio a mano antes de consultar el solucionario (al final del documento). Para los que piden validación, indique siempre el método usado y justifique cada paso.
-
-**Validación por tablas de verdad**
-
-**P1.** Determine, con una tabla de verdad, si el siguiente argumento es válido: $\ p\rightarrow q,\ \ q\rightarrow r\ \vdash\ p\rightarrow r$.
-
-**P2.** Determine, con una tabla de verdad, si es válido: $\ p\lor q,\ \ \neg p\ \vdash\ q$.
-
-**P3.** Determine, con una tabla de verdad, si el siguiente argumento es válido o corresponde a una falacia. Si es falacia, señale el renglón crítico que lo demuestra: $\ p\rightarrow q,\ \ \neg p\ \vdash\ \neg q$.
-
-**Validación por enfoque axiomático (reglas de inferencia)**
-
-**P4.** Demuestre que es válido: $\ p\rightarrow q,\ \ q\rightarrow r,\ \ p\ \vdash\ r$.
-
-**P5.** Demuestre que es válido: $\ p\lor q,\ \ \neg p,\ \ q\rightarrow r\ \vdash\ r$.
-
-**P6.** Demuestre que es válido: $\ p\rightarrow q,\ \ r\rightarrow s,\ \ p\lor r,\ \ \neg q\ \vdash\ s$.
-
-**P7.** Demuestre que es válido: $\ (p\land q)\rightarrow r,\ \ p,\ \ q\ \vdash\ r$.
-
-**P8.** Traduzca a lenguaje formal y demuestre la validez del siguiente argumento:
-
-> *"Si el despliegue fue exitoso, el sitio está en línea. El sitio no está en línea. O el despliegue fue exitoso o hubo un* rollback*. Si hubo* rollback*, se envió una alerta. Por lo tanto, se envió una alerta."*
-
-**P9.** Demuestre que es válido: $\ a\rightarrow b,\ \ b\rightarrow c,\ \ \neg c,\ \ a\lor d,\ \ d\rightarrow e\ \vdash\ e$.
-
-**P10.** El siguiente argumento *parece* válido pero no lo es. Identifique de qué falacia se trata y constrúyala como tabla de verdad para probar su invalidez: $\ p\rightarrow q,\ \ q\ \vdash\ p$.
-
----
+> **Conexión con computación — un buscador de renglones críticos en Python.** La Parte II, en código: la función recorre las $2^n$ filas y devuelve el primer renglón crítico con conclusión 0, o `None` si el argumento es válido.
+>
+> ```python
+> from itertools import product
+>
+> def implica(a, b):
+>     return (not a) or b
+>
+> def renglon_falla(premisas, conclusion, n):
+>     # primer renglon critico con conclusion 0, o None si el argumento es valido
+>     for fila in product([0, 1], repeat=n):
+>         if all(p(*fila) for p in premisas) and not conclusion(*fila):
+>             return fila
+>     return None
+>
+> # la polilla: valido (variables fp, t, fc, r)
+> assert renglon_falla([lambda fp, t, fc, r: implica(fp, t),
+>                       lambda fp, t, fc, r: not t,
+>                       lambda fp, t, fc, r: fp or fc,
+>                       lambda fp, t, fc, r: implica(fc, r)],
+>                      lambda fp, t, fc, r: fc and r, 4) is None
+> # el sombrero (afirmar el consecuente) y negar el antecedente: falla en (0, 1)
+> assert renglon_falla([lambda p, q: implica(p, q), lambda p, q: q],
+>                      lambda p, q: p, 2) == (0, 1)
+> assert renglon_falla([lambda p, q: implica(p, q), lambda p, q: not p],
+>                      lambda p, q: not q, 2) == (0, 1)
+> # las 9 reglas de la Parte IV: todas validas (variables p, q, r)
+> reglas = [
+>     ([lambda p, q, r: implica(p, q), lambda p, q, r: p], lambda p, q, r: q),
+>     ([lambda p, q, r: implica(p, q), lambda p, q, r: not q], lambda p, q, r: not p),
+>     ([lambda p, q, r: implica(p, q), lambda p, q, r: implica(q, r)],
+>      lambda p, q, r: implica(p, r)),
+>     ([lambda p, q, r: p or q, lambda p, q, r: not p], lambda p, q, r: q),
+>     ([lambda p, q, r: p and q], lambda p, q, r: p),
+>     ([lambda p, q, r: p], lambda p, q, r: p or q),
+>     ([lambda p, q, r: p, lambda p, q, r: q], lambda p, q, r: p and q),
+>     ([lambda p, q, r: p or q, lambda p, q, r: implica(p, r),
+>       lambda p, q, r: implica(q, r)], lambda p, q, r: r),
+>     ([lambda p, q, r: p or q, lambda p, q, r: (not p) or r],
+>      lambda p, q, r: q or r),
+> ]
+> assert all(renglon_falla(ps, c, 3) is None for ps, c in reglas)
+> print("todo PASA")
+> ```
+>
+> Con $n$ variables, la función revisa hasta $2^n$ filas: es la tabla de verdad, con el mismo crecimiento de la Parte IV.
+{: .tip }
 
 ## Cierre — El olfato, la lógica y una polilla
 
-Empezamos esta sesión con Grace Hopper y una polilla atrapada en un relé. Terminamos con un equipo que resolvió, en ocho líneas, un bug que llevaba días sin explicación. Entre ambos hay casi un siglo de distancia y la misma idea: **la deducción rigurosa no adivina, aísla**.
+Esta lección empezó con una polilla atrapada en un relé y terminó con un equipo que resolvió, en ocho filas, un *bug* que llevaba días sin explicación, y con Holmes nombrando al ladrón del broche. Entre la bitácora del Mark II y un servicio de pagos hay más de setenta años de distancia y la misma idea: **la deducción rigurosa no adivina, aísla**.
 
-Lo que Holmes hacía por intuición entrenada, lo que Hopper convirtió en método de laboratorio, y lo que este curso convierte en matemática, es exactamente la misma habilidad — y trasciende cualquier carrera. Un médico que descarta diagnósticos, una abogada que arma un caso, un ingeniero que caza un error en producción: todos están haciendo, con más o menos formalidad, lo mismo que usted acaba de aprender a escribir en una tabla de Afirmación–Razón.
+Lo que Holmes hacía por intuición entrenada, lo que el equipo del Mark II hizo con método de laboratorio, y lo que este curso convierte en matemática es la misma habilidad, y trasciende cualquier carrera. Un médico que descarta diagnósticos, una abogada que arma un caso, un ingeniero que caza un error en producción: todos hacen, con más o menos formalidad, lo que usted acaba de aprender a escribir en una tabla afirmación–razón.
 
-Hopper no fue solo la persona junto a la primera "polilla". Fue una de las mentes que hizo posible que hoy usted programe en lenguajes legibles en vez de en ceros y unos. Que una de las fundadoras de la disciplina en la que se está formando haya sido una matemática con un olfato extraordinario para los errores no es un dato decorativo: es un recordatorio de quiénes construyeron este campo, y de que el rigor lógico —no la corazonada— es lo que lo sostiene.
+Grace Hopper no fue solo la persona asociada a la primera «polilla». Fue una de las mentes que hicieron posible que hoy usted programe en lenguajes legibles en vez de en ceros y unos. Que una de las fundadoras de la disciplina en la que se está formando haya sido una matemática con un olfato extraordinario para los errores no es un dato decorativo: es un recordatorio de quiénes construyeron este campo, y de que el rigor lógico, no la corazonada, es lo que lo sostiene.
 
-> **Hacia la próxima sesión.** Hasta ahora todos nuestros argumentos han tratado sobre proposiciones completas ($p$, $q$, "llueve", "falló la caché"). Pero muchos razonamientos reales hablan de *"todos"* y *"algunos"*: *"todo usuario autenticado tiene permisos"*, *"existe al menos un registro corrupto"*. Para formalizar eso, la lógica proposicional se queda corta — necesitaremos los **cuantificadores** de la lógica de predicados. Ahí es donde seguimos.
-{: .note }
+**Hacia el módulo 2.** Hasta ahora, todos los argumentos trataron sobre proposiciones completas ($p$, $q$, «falló la caché»). Pero muchos razonamientos reales hablan de «todos» y «algunos»: «todo usuario autenticado tiene permisos», «existe al menos un registro corrupto». Para formalizarlos, la lógica proposicional se queda corta: hacen falta los **cuantificadores** de la lógica de predicados, el tema de la primera lección del módulo 2, [Introducción a la lógica cuantificacional]({{ '/lessons/mod2/clase6/' | relative_url }}).
 
 ---
 
-## Resultados de aprendizaje
+## Resumen de bolsillo
 
-Al finalizar este documento, usted debería ser capaz de:
+| Concepto | Cuándo se usa | Criterio o fórmula |
+|:---|:---|:---|
+| Argumento | Para leer un razonamiento | Premisas y conclusión; tres formas: estándar, condicional y simbólica (con $\vdash$) |
+| Verdad y validez | Antes de juzgar | La verdad es de las proposiciones; la validez, de la forma del argumento |
+| Validez por tabla | Con pocas variables | Válido cuando en todo renglón crítico (premisas en 1) la conclusión vale 1; un solo renglón crítico con conclusión 0 basta para refutarlo |
+| Dos falacias | Con un condicional entre las premisas | Afirmar el consecuente («si $p$, entonces $q$» y «$q$», luego «$p$») y negar el antecedente («si $p$, entonces $q$» y «no $p$», luego «no $q$»): las dos fallan con $p = 0$, $q = 1$ |
+| Reglas de inferencia | Con muchas variables | Las nueve de la tabla de abajo; cuando ninguna encaja, una ley de la 1.4 prepara la fila. Muestran la validez; no hallar la demostración no prueba la invalidez (eso lo hace un renglón crítico con conclusión 0) |
+| Formato afirmación–razón | Al escribir la demostración | Una regla o ley por fila, con los pasos que cita; la Doble negación, en fila propia |
+| Del lenguaje natural | Con un argumento en frases | Separar, definir, traducir y demostrar |
 
-- Distinguir con precisión entre la **verdad** de una proposición y la **validez** de un argumento, reconociendo que un argumento válido puede tener premisas falsas.
-- Representar un mismo argumento en sus tres notaciones (estándar, horizontal con $\vdash$, y condicional).
-- Determinar la validez de un argumento mediante **tablas de verdad**, identificando renglones críticos.
-- Reconocer la **falacia de afirmar el consecuente** y explicar por qué es inválida.
-- Demostrar la validez de un argumento mediante el **enfoque axiomático**, aplicando reglas de inferencia en formato Afirmación–Razón.
-- Decidir cuándo conviene el enfoque por tablas (pocas variables) y cuándo el axiomático (muchas variables), justificando la elección por escalabilidad.
+| Regla | Forma simbólica |
+|:---|:---|
+| Modus Ponens | $p \rightarrow q,\ p \;\vdash\; q$ |
+| Modus Tollens | $p \rightarrow q,\ \neg q \;\vdash\; \neg p$ |
+| Silogismo hipotético | $p \rightarrow q,\ q \rightarrow r \;\vdash\; p \rightarrow r$ |
+| Silogismo disyuntivo (Eliminación) | $p \lor q,\ \neg p \;\vdash\; q$ |
+| Simplificación | $p \land q \;\vdash\; p$ |
+| Adición | $p \;\vdash\; p \lor q$ |
+| Conjunción | $p,\ q \;\vdash\; p \land q$ |
+| Prueba de división por casos | $p \lor q,\ p \rightarrow r,\ q \rightarrow r \;\vdash\; r$ |
+| Resolución | $p \lor q,\ \neg p \lor r \;\vdash\; q \lor r$ |
 
-## Ficha de bolsillo
+## Ejercicios propuestos
 
-**Verdad vs. validez**: la verdad es de las *proposiciones* (depende del contexto); la validez es de los *argumentos* (depende solo de la forma). Un argumento válido puede tener premisas falsas.
+Van por Partes, dos por Parte. P14 es el reto. La autoevaluación de esta lección está en [Autoevaluación 05 - 1.5 Argumentación lógica]({{ '/lessons/mod1/clase5_autoevaluacion/' | relative_url }}).
 
-**Criterio de validez**: un argumento es válido $\iff$ su forma condicional $(P_1\land\cdots\land P_n)\rightarrow Q$ es una **tautología** $\iff$ en todo **renglón crítico** (premisas todas en 1) la conclusión es 1.
+**Parte I — Argumentos y validez**
 
-**Las 9 reglas de inferencia**:
+**P1.** *(cálculo)* Escriba el argumento $p \lor q,\ \neg q \vdash p$ en forma estándar y en forma condicional.
 
-| Regla | De… | …se obtiene |
-|:---|:---:|:---:|
-| Modus Ponens | $p\rightarrow q,\ p$ | $q$ |
-| Modus Tollens | $p\rightarrow q,\ \neg q$ | $\neg p$ |
-| Silogismo hipotético | $p\rightarrow q,\ q\rightarrow r$ | $p\rightarrow r$ |
-| Silogismo disyuntivo (Eliminación) | $p\lor q,\ \neg p$ | $q$ |
-| Simplificación | $p\land q$ | $p$ |
-| Adición | $p$ | $p\lor q$ |
-| Conjunción | $p,\ q$ | $p\land q$ |
-| Prueba por casos | $p\lor q,\ p\rightarrow r,\ q\rightarrow r$ | $r$ |
-| Resolución | $\neg p\lor r,\ p\lor q$ | $q\lor r$ |
+**P2.** *(modelado)* En «El servidor responde, porque la base de datos está activa y la red funciona», ¿cuál es la conclusión, cuáles son las premisas y qué palabra lo indica?
 
-**Dos falacias que NO son reglas** (parecen válidas, no lo son):
-- Afirmar el consecuente: $p\rightarrow q,\ q\ \not\vdash\ p$.
-- Negar el antecedente: $p\rightarrow q,\ \neg p\ \not\vdash\ \neg q$.
-
-**Estrategia de demostración**: (1) liste premisas, (2) fije la meta, (3) busque patrones de reglas, (4) derive citando líneas, (5) itere. Sobran premisas sin usar — es normal.
-
-## Referencias y material para profundizar
-
-### Notas del curso
-{: .no_toc }
-
-- **Sitio de notas de clase de Matemáticas Discretas 1**: [discretas1-udea.github.io/discretas1-udea-20271](https://discretas1-udea.github.io/discretas1-udea-20271/). Sitio oficial del curso, actualmente **en construcción**. La página de esta sesión puede aún no estar actualizada allí.
-
-### Libros de texto del curso
-{: .no_toc }
-
-- **Rosen, K. H.** *Discrete Mathematics and Its Applications* (8ª ed.). McGraw-Hill. Capítulo 1: "The Foundations: Logic and Proofs", sección "Rules of Inference".
-- **Liben-Nowell, D.** *Connecting Discrete Mathematics and Computer Science*. Cambridge University Press.
-
-### Material web
-{: .no_toc }
-
-- **MIT OpenCourseWare — 6.042J, Mathematics for Computer Science**: [ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/). En inglés.
-- **Grace Hopper y el primer *bug* (bitácora original)** — National Museum of American History (Smithsonian): [americanhistory.si.edu/collections/object/nmah_334663](https://americanhistory.si.edu/collections/object/nmah_334663). Fuente del contexto histórico de esta sesión.
-
-> Si el acceso a internet es limitado, no es necesario consultar estas fuentes para completar el curso — el contenido de este documento es suficiente.
-{: .note }
-
-## Solucionario — Ejercicios propuestos
+Resuélvalos con lápiz y papel antes de abrir.
 
 <details markdown="1">
-<summary><b>Presione aquí para ver las respuestas</b></summary>
-<br>
+<summary>Solucionario de la Parte I</summary>
 
-**P1.** **Válido** (es la regla de Silogismo Hipotético). En la tabla, ningún renglón crítico tiene conclusión falsa.
+**P1.** Estándar: $p \lor q$ y $\neg q$ sobre la línea, $\therefore\ p$ debajo. Condicional: $((p \lor q) \land \neg q) \rightarrow p$.
 
-**P2.** **Válido** (es la regla de Silogismo Disyuntivo / Eliminación). Ningún renglón crítico con conclusión falsa.
-
-**P3.** **No válido** — es la falacia de *negar el antecedente*. Renglón crítico que lo demuestra: $p=0,\ q=1$: ambas premisas ($p\rightarrow q=1$ y $\neg p=1$) son verdaderas, pero la conclusión $\neg q=0$ es falsa.
-
-**P4.** **Válido**. Una derivación posible: (1) $p\rightarrow q$ Prem.; (2) $q\rightarrow r$ Prem.; (3) $p$ Prem.; (4) $q$ Modus Ponens 1,3; (5) $r$ Modus Ponens 2,4.
-
-**P5.** **Válido**. (1) $p\lor q$; (2) $\neg p$; (3) $q\rightarrow r$; (4) $q$ Eliminación 1,2; (5) $r$ Modus Ponens 3,4.
-
-**P6.** **Válido**. (1) $p\rightarrow q$; (2) $r\rightarrow s$; (3) $p\lor r$; (4) $\neg q$; (5) $\neg p$ Modus Tollens 1,4; (6) $r$ Eliminación 3,5; (7) $s$ Modus Ponens 2,6.
-
-**P7.** **Válido**. (1) $(p\land q)\rightarrow r$; (2) $p$; (3) $q$; (4) $p\land q$ Conjunción 2,3; (5) $r$ Modus Ponens 1,4.
-
-**P8.** Proposiciones: $D$: el despliegue fue exitoso; $S$: el sitio está en línea; $R$: hubo *rollback*; $A$: se envió una alerta. Formal: $D\rightarrow S,\ \neg S,\ D\lor R,\ R\rightarrow A\ \vdash\ A$. Derivación: (1) $D\rightarrow S$; (2) $\neg S$; (3) $D\lor R$; (4) $R\rightarrow A$; (5) $\neg D$ Modus Tollens 1,2; (6) $R$ Eliminación 3,5; (7) $A$ Modus Ponens 4,6. **Válido.**
-
-**P9.** **Válido**. (1) $a\rightarrow b$; (2) $b\rightarrow c$; (3) $\neg c$; (4) $a\lor d$; (5) $d\rightarrow e$; (6) $a\rightarrow c$ Silogismo Hipotético 1,2; (7) $\neg a$ Modus Tollens 6,3; (8) $d$ Eliminación 4,7; (9) $e$ Modus Ponens 5,8.
-
-**P10.** Es la falacia de **afirmar el consecuente**. Tabla:
-
-| $p$ | $q$ | $p\rightarrow q$ | $q$ | $p$ (concl.) |
-|:-:|:-:|:-:|:-:|:-:|
-| 0 | 0 | 1 | 0 | 0 |
-| **0** | **1** | **1** | **1** | **0** |
-| 1 | 0 | 0 | 0 | 1 |
-| 1 | 1 | 1 | 1 | 1 |
-
-El renglón $p=0,\ q=1$ es crítico (ambas premisas en 1) con conclusión $p=0$ falsa. **No válido.**
+**P2.** «Porque» es indicador de premisa: lo que sigue son las premisas, «la base de datos está activa» y «la red funciona». La conclusión es «el servidor responde», aunque vaya primero.
 
 </details>
+
+**Parte II — Validez con tablas: el renglón crítico**
+
+**P3.** *(cálculo)* Con una tabla de verdad, decida si es válido: $p \rightarrow q,\ q \rightarrow r \vdash p \rightarrow r$.
+
+**P4.** *(cálculo)* Con una tabla de verdad, decida si es válido: $p \lor q,\ \neg p \vdash q$.
+
+<details markdown="1">
+<summary>Solucionario de la Parte II</summary>
+
+**P3.** **Válido.** Los renglones críticos ($p \rightarrow q$ y $q \rightarrow r$ en 1) son $000$, $001$, $011$ y $111$ (en el orden $p\,q\,r$), y en los cuatro $p \rightarrow r$ vale 1. Es el Silogismo hipotético de la Parte IV.
+
+**P4.** **Válido.** El único renglón crítico es $p = 0$, $q = 1$, y ahí la conclusión vale 1. Es el Silogismo disyuntivo de la Parte IV.
+
+</details>
+
+**Parte III — Las dos falacias**
+
+**P5.** *(cálculo)* ¿Es válido $p \rightarrow q,\ \neg p \vdash \neg q$? Si no lo es, dé el renglón crítico que lo refuta y el nombre de la falacia.
+
+**P6.** *(modelado)* «Si el servidor está saturado, la página no carga. La página no carga. Por lo tanto, el servidor está saturado.» Traduzca con $s$: «el servidor está saturado» y $g$: «la página carga», y decida si es válido.
+
+<details markdown="1">
+<summary>Solucionario de la Parte III</summary>
+
+**P5.** **No válido:** es la falacia de negar el antecedente. Con $p = 0$, $q = 1$, las dos premisas valen 1 y la conclusión $\neg q$ vale 0.
+
+**P6.** $s \rightarrow \neg g,\ \neg g \vdash s$. **No válido:** es la falacia de afirmar el consecuente. Con $s = 0$, $g = 0$ (el servidor no está saturado y la página no carga por otra causa), las dos premisas valen 1 y la conclusión vale 0.
+
+</details>
+
+**Parte IV — Reglas de inferencia**
+
+**P7.** *(cálculo)* De $p \rightarrow q$, $q \rightarrow r$ y $p$ se quiere llegar a $r$. ¿Qué regla, aplicada dos veces, lo permite? Escriba las dos aplicaciones.
+
+**P8.** *(cálculo)* De $(p \land q) \rightarrow r$, $p$ y $q$ se quiere llegar a $r$. ¿Qué dos reglas hacen falta, y en qué orden?
+
+<details markdown="1">
+<summary>Solucionario de la Parte IV</summary>
+
+**P7.** Modus Ponens: de $p \rightarrow q$ y $p$ sale $q$; de $q \rightarrow r$ y $q$ sale $r$.
+
+**P8.** Primero la Conjunción: de $p$ y $q$ sale $p \land q$. Después Modus Ponens: de $(p \land q) \rightarrow r$ y $p \land q$ sale $r$.
+
+</details>
+
+**Parte V — Demostrar la validez: el formato afirmación–razón**
+
+**P9.** *(justificación)* Demuestre con el formato afirmación–razón: $p \lor q,\ \neg p,\ q \rightarrow r \vdash r$.
+
+**P10.** *(justificación)* Demuestre con el formato afirmación–razón: $p \rightarrow q,\ r \rightarrow s,\ p \lor r,\ \neg q \vdash s$.
+
+<details markdown="1">
+<summary>Solucionario de la Parte V</summary>
+
+**P9.** (1) $p \lor q$, Premisa (a). (2) $\neg p$, Premisa (b). (3) $q \rightarrow r$, Premisa (c). (4) $q$, Eliminación en (1) y (2). (5) $r$, Modus Ponens en (3) y (4).
+
+**P10.** (1) a (4), las premisas (a) a (d). (5) $\neg p$, Modus Tollens en (1) y (4). (6) $r$, Eliminación en (3) y (5). (7) $s$, Modus Ponens en (2) y (6).
+
+</details>
+
+**Parte VI — Demostraciones largas: dos estilos**
+
+**P11.** *(justificación)* Demuestre: $a \rightarrow b,\ b \rightarrow c,\ \neg c,\ a \lor d,\ d \rightarrow e \vdash e$.
+
+**P12.** *(justificación)* Demuestre: $\neg(p \land q),\ p \vdash \neg q$. Ninguna regla se aplica directamente a la primera premisa: ¿qué ley la prepara?
+
+<details markdown="1">
+<summary>Solucionario de la Parte VI</summary>
+
+**P11.** (1) a (5), las premisas (a) a (e). (6) $a \rightarrow c$, Silogismo hipotético en (1) y (2). (7) $\neg a$, Modus Tollens en (6) y (3). (8) $d$, Eliminación en (4) y (7). (9) $e$, Modus Ponens en (5) y (8).
+
+**P12.** (1) $\neg(p \land q)$, Premisa (a). (2) $p$, Premisa (b). (3) $\neg p \lor \neg q$, De Morgan para el $\land$ en (1). (4) $\neg(\neg p)$, Doble negación (D→I) en (2). (5) $\neg q$, Eliminación en (3) y (4).
+
+</details>
+
+**Parte VII — Del lenguaje natural a la demostración**
+
+**P13.** *(modelado)* Traduzca y demuestre: «Si el despliegue fue exitoso, el sitio está en línea. El sitio no está en línea. O el despliegue fue exitoso o hubo un *rollback*. Si hubo *rollback*, se envió una alerta. Por lo tanto, se envió una alerta.»
+
+**P14.** *(modelado · reto)* Traduzca y demuestre: «Si el fallo está en el *backend*, hay que actualizar la API. Si el fallo está en la aplicación móvil, también hay que actualizar la API. El fallo está en el *backend* o en la aplicación móvil. Si hay que actualizar la API, se reinicia el servidor. Si se reinicia el servidor, se avisa a los usuarios. Por lo tanto, se avisa a los usuarios.»
+
+<details markdown="1">
+<summary>Solucionario de la Parte VII</summary>
+
+**P13.** $D$: el despliegue fue exitoso; $S$: el sitio está en línea; $R$: hubo *rollback*; $A$: se envió una alerta. $D \rightarrow S,\ \neg S,\ D \lor R,\ R \rightarrow A \vdash A$. (1) a (4), las premisas (a) a (d). (5) $\neg D$, Modus Tollens en (1) y (2). (6) $R$, Eliminación en (3) y (5). (7) $A$, Modus Ponens en (4) y (6).
+
+**P14.** $b$: el fallo está en el *backend*; $m$: el fallo está en la aplicación móvil; $u$: hay que actualizar la API; $i$: se reinicia el servidor; $q$: se avisa a los usuarios. $b \rightarrow u,\ m \rightarrow u,\ b \lor m,\ u \rightarrow i,\ i \rightarrow q \vdash q$. (1) a (5), las premisas (a) a (e). (6) $u$, Prueba de división por casos en (3), (1) y (2). (7) $i$, Modus Ponens en (4) y (6). (8) $q$, Modus Ponens en (5) y (7).
+
+</details>
+
+**Anote su duda para la clase:** ¿en qué fila de una demostración le costó más decidir qué regla aplicar, y por qué?
+
+## Referencias
+{: .no_toc }
+
+- Rosen, K. H. (2018). *Discrete Mathematics and Its Applications* (8.ª ed.). McGraw-Hill. §1.6, «Rules of Inference»: argumentos válidos, reglas de inferencia, Resolución y falacias.
+- MIT OpenCourseWare. *6.042J Mathematics for Computer Science*: [ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/). En inglés.
+- National Museum of American History (Smithsonian), la bitácora del Mark II (objeto nmah_334663): [americanhistory.si.edu/collections/object/nmah_334663](https://americanhistory.si.edu/collections/object/nmah_334663). Es el original de la Figura 1. En inglés.
+
+Si el acceso a internet es limitado, no necesita consultar estas fuentes: el contenido de este documento es suficiente.
+
+---
+
+*Declaración de uso de IA: este documento se elaboró con asistencia de modelos de IA (Claude y Gemini) a partir de las notas de clase del curso. La revisión del profesor está pendiente y se hará al completar los cuatro módulos. Los resultados matemáticos se verificaron con scripts de Python.*
+
+*Las referencias a obras y personajes de la cultura popular se usan con fines pedagógicos; sus derechos pertenecen a sus titulares.*

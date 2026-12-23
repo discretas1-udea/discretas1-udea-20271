@@ -153,3 +153,46 @@ summary {
     }
   }
 }
+// Tabla de reglas de inferencia (Nombre · Idea intuitiva · Regla): sin el ancho mínimo del tema y con la regla en
+// una sola línea; en pantallas angostas cada fila se apila: el nombre, la idea y debajo la regla.
+.main-content table.tabla-reglas {
+  th,
+  td {
+    min-width: 0;
+    padding: 0.25rem 0.5rem;
+  }
+
+  td:last-child {
+    white-space: nowrap;
+    min-width: 11.5rem; // la regla más ancha (Prueba de división por casos) mide unos 165 px
+  }
+
+  @media (max-width: 31.25rem) {
+    display: block;
+
+    thead {
+      display: none;
+    }
+
+    tbody,
+    tr,
+    td {
+      display: block;
+      width: 100%;
+    }
+
+    tr {
+      border-bottom: 1px solid $border-color;
+      padding: 0.25rem 0;
+    }
+
+    td {
+      border: 0;
+    }
+
+    td:last-child {
+      min-width: 0;
+      text-align: left;
+    }
+  }
+}

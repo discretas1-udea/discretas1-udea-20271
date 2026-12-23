@@ -27,7 +27,7 @@ En Clase 8 el ingeniero del gallinero cerró su expediente: aprendimos a traduci
 
 Ana, Beto, Carla y Diego — el mismo equipo de depuración de Clase 5 — mantienen ahora el backend de un sistema de pedidos. Beto acaba de escribir una función que valida un lote completo de pedidos antes de despacharlo, y la corrió contra los 15 lotes de prueba del equipo. Los 15 pasaron. Beto quiere subir el cambio a producción antes de salir.
 
-Carla lo detiene con una cita que ya usaron en Clase 5, de Edsger Dijkstra:
+Carla lo detiene con una cita de Edsger Dijkstra:
 
 > *"Las pruebas de programas pueden mostrar la presencia de errores, pero nunca su ausencia."*
 
@@ -126,7 +126,7 @@ Eso es todo lo que se necesita. Este documento no depende de conexión a interne
 
 ## II.2 Reglas de inferencia proposicionales (repaso rápido)
 
-Estas reglas ya fueron derivadas y verificadas con tablas de verdad en Clase 5 — aquí solo se listan como referencia constante, porque hoy se combinan con las nuevas reglas de cuantificadores.
+Estas reglas se verificaron en la [lección 1.5]({{ '/lessons/mod1/clase5/' | relative_url }}) — aquí solo se listan como referencia constante, porque hoy se combinan con las nuevas reglas de cuantificadores.
 
 | Nombre | Regla | Nombre | Regla |
 |:---|:---:|:---|:---:|
