@@ -241,11 +241,19 @@ Ya se sabe que $\forall x\ P(x)$ exige que $P$ se cumpla para todos, y $\exists 
 
 Enunciado *"Todos los estudiantes aprobaron"*:
 
-$$\forall x\ aprobo(x) \;\equiv\; aprobo(Martin) \land aprobo(Nelson) \land aprobo(Bart)$$
+$$\begin{aligned}
+\forall x\ aprobo(x) &\equiv aprobo(Martin) \\
+&\land aprobo(Nelson) \\
+&\land aprobo(Bart)
+\end{aligned}$$
 
 Enunciado *"Algunos estudiantes aprobaron"*:
 
-$$\exists x\ aprobo(x) \;\equiv\; aprobo(Martin) \lor aprobo(Nelson) \lor aprobo(Bart)$$
+$$\begin{aligned}
+\exists x\ aprobo(x) &\equiv aprobo(Martin) \\
+&\lor aprobo(Nelson) \\
+&\lor aprobo(Bart)
+\end{aligned}$$
 
 La primera dice que los tres aprobaron, todos a la vez: basta con que uno repruebe para que toda la conjunción sea falsa. La segunda dice que al menos uno aprobó: basta con que uno apruebe para que toda la disyunción sea verdadera. Es el mismo patrón de las tablas de verdad: $\forall$ se comporta como un $\land$ gigante, y $\exists$ como un $\lor$ gigante.
 
@@ -265,7 +273,10 @@ La primera dice que los tres aprobaron, todos a la vez: basta con que uno reprue
 
 **(b) Paso 1 — Escribir el existencial como disyunción.** Hay que revisar los cuatro elementos de $E$, porque una disyunción solo es falsa si **todos** sus términos lo son:
 
-$$5^2=25\neq 5 \qquad 6^2=36\neq 6 \qquad 7^2=49\neq 7 \qquad 8^2=64\neq 8$$
+$$\begin{aligned}
+5^2=25\neq 5 \qquad 6^2=36\neq 6 \\
+7^2=49\neq 7 \qquad 8^2=64\neq 8
+\end{aligned}$$
 
 **(b) Paso 2 — Concluir.** Los cuatro términos son falsos ($F \lor F \lor F \lor F = F$). Por lo tanto $\exists m\in E,\ m^2=m$ es **falso**.
 
@@ -274,7 +285,14 @@ $$5^2=25\neq 5 \qquad 6^2=36\neq 6 \qquad 7^2=49\neq 7 \qquad 8^2=64\neq 8$$
 <details markdown="1">
 <summary>Ver la respuesta</summary>
 
-*"Ningún estudiante aprobó"* dice que los tres reprobaron: $\neg aprobo(Martin) \land \neg aprobo(Nelson) \land \neg aprobo(Bart)$. Es $\forall x\ \neg aprobo(x)$ escrito como conjunción; la Parte IV muestra por qué es lo mismo que $\neg\ \exists x\ aprobo(x)$.
+*"Ningún estudiante aprobó"* dice que los tres reprobaron:
+
+$$\begin{array}{l}
+\neg aprobo(Martin) \land \neg aprobo(Nelson) \\
+\quad\land \neg aprobo(Bart)
+\end{array}$$
+
+Es $\forall x\ \neg aprobo(x)$ escrito como conjunción; la Parte IV muestra por qué es lo mismo que $\neg\ \exists x\ aprobo(x)$.
 
 </details>
 
@@ -361,7 +379,10 @@ En lenguaje natural: **"ningún político es honesto"**, una forma E.
 
 **Paso 5 — Negar:**
 
-$$\neg\ \forall x\ \bigl(F(x)\land M(x)\bigr) \;\equiv\; \exists x\ \neg\bigl(F(x)\land M(x)\bigr) \;\equiv\; \exists x\ \bigl(\neg F(x)\lor\neg M(x)\bigr)$$
+$$\begin{aligned}
+\neg\ \forall x\ \bigl(F(x)\land M(x)\bigr) &\equiv \exists x\ \neg\bigl(F(x)\land M(x)\bigr) \\
+&\equiv \exists x\ \bigl(\neg F(x)\lor\neg M(x)\bigr)
+\end{aligned}$$
 
 **"Existe al menos un colombiano que no come frijoles o no come mazamorra."** Fíjese en el $\lor$: De Morgan cambia la conjunción en disyunción. Escribir $\exists x\ (\neg F(x)\land\neg M(x))$ («alguno no come ninguno de los dos») diría más de lo que dice la negación.
 
@@ -379,11 +400,18 @@ $$\neg\ \forall x\ \bigl(F(x)\land M(x)\bigr) \;\equiv\; \exists x\ \neg\bigl(F(
 
 **(c)** Primero se cambia el cuantificador y se niega el interior; luego se niega el condicional con $\neg(p\rightarrow q)\equiv p\land\neg q$:
 
-$$\neg\Bigl(\forall x\ \bigl(P(x)\rightarrow Q(x)\bigr)\Bigr) \equiv \exists x\ \neg\bigl(P(x)\rightarrow Q(x)\bigr) \equiv \exists x\ \bigl(P(x)\land\neg Q(x)\bigr)$$
+$$\begin{aligned}
+\neg\Bigl(\forall x\ \bigl(P(x)\rightarrow Q(x)\bigr)\Bigr) &\equiv \exists x\ \neg\bigl(P(x)\rightarrow Q(x)\bigr) \\
+&\equiv \exists x\ \bigl(P(x)\land\neg Q(x)\bigr)
+\end{aligned}$$
 
 **(d)** El mismo procedimiento, en sentido contrario ($\neg p\lor q\equiv p\rightarrow q$):
 
-$$\neg\Bigl(\exists x\ \bigl(P(x)\land\neg Q(x)\bigr)\Bigr) \equiv \forall x\ \neg\bigl(P(x)\land\neg Q(x)\bigr) \equiv \forall x\ \bigl(\neg P(x)\lor Q(x)\bigr) \equiv \forall x\ \bigl(P(x)\rightarrow Q(x)\bigr)$$
+$$\begin{aligned}
+\neg\Bigl(\exists x\ \bigl(P(x)\land\neg Q(x)\bigr)\Bigr) &\equiv \forall x\ \neg\bigl(P(x)\land\neg Q(x)\bigr) \\
+&\equiv \forall x\ \bigl(\neg P(x)\lor Q(x)\bigr) \\
+&\equiv \forall x\ \bigl(P(x)\rightarrow Q(x)\bigr)
+\end{aligned}$$
 
 Fíjese en algo bonito: **(c) y (d) resultaron ser la negación exacta una de la otra**. La negación de una forma A es siempre una forma O, y viceversa; así funcionan las cuatro formas aristotélicas en pares: A con O, y E con I.
 
@@ -537,7 +565,10 @@ $$\begin{aligned}
 
 **Paso 4 — Negar la forma I:**
 
-$$\neg\ \exists x\ \bigl(S(x)\land J(x)\bigr) \equiv \forall x\ \neg\bigl(S(x)\land J(x)\bigr) \equiv \forall x\ \bigl(\neg S(x)\lor\neg J(x)\bigr)$$
+$$\begin{aligned}
+\neg\ \exists x\ \bigl(S(x)\land J(x)\bigr) &\equiv \forall x\ \neg\bigl(S(x)\land J(x)\bigr) \\
+&\equiv \forall x\ \bigl(\neg S(x)\lor\neg J(x)\bigr)
+\end{aligned}$$
 
 «Para toda persona, o no es estudiante de este grupo o no ha tomado un curso de Java»: ningún estudiante del grupo ha tomado Java. Piense en un diagrama de Venn del universo de las personas, con $S$ y $J$ como dos regiones que se cruzan: la negación de la forma A señala un punto de $S$ fuera de $J$; la de la forma I dice que la parte común de $S$ y $J$ está vacía.
 
@@ -615,7 +646,12 @@ $$\forall x\ \bigl((F(x)\land S(x)) \rightarrow T(x)\bigr)$$
 
 **Un vistazo adelante.** La conclusión realmente *se deduce* de las dos premisas: si existe un león que no toma café (premisa 2), y ese león en particular es feroz porque todo león lo es (premisa 1), entonces ese mismo individuo es una criatura feroz que no toma café, exactamente la conclusión. Encadenar cuantificadores de esta manera para demostrar argumentos es el tema de la [2.4]({{ '/lessons/mod2/clase9/' | relative_url }}), Parte V.
 
-**Su turno.** En el laboratorio de robótica de los Ejercicios propuestos de la 2.1 (los ocho pollos robot y otros dispositivos, como cámaras), con $robot(x)$: «$x$ es un pollo robot», $tieneVirus(x)$: «$x$ tiene el firmware infectado» y $aislado(x)$: «$x$ será aislado» (nuevo aquí), traduzca *"Todo pollo robot con virus será aislado"* y explique por qué no sirve $\exists x\ \bigl((robot(x)\land tieneVirus(x))\rightarrow aislado(x)\bigr)$.
+**Su turno.** En el laboratorio de robótica de los Ejercicios propuestos de la 2.1 (los ocho pollos robot y otros dispositivos, como cámaras), con $robot(x)$: «$x$ es un pollo robot», $tieneVirus(x)$: «$x$ tiene el firmware infectado» y $aislado(x)$: «$x$ será aislado» (nuevo aquí), traduzca *"Todo pollo robot con virus será aislado"* y explique por qué no sirve
+
+$$\begin{array}{l}
+\exists x\ \bigl((robot(x)\land tieneVirus(x)) \\
+\quad\rightarrow aislado(x)\bigr)
+\end{array}$$
 
 <details markdown="1">
 <summary>Ver la respuesta</summary>
@@ -770,7 +806,17 @@ Resuélvalos con lápiz y papel antes de abrir.
 <details markdown="1">
 <summary>Solucionario de la Parte III</summary>
 
-**P5.** $\forall x\ activo(x) \equiv activo(u1)\land activo(u2)\land activo(u3)$. $\exists x\ activo(x) \equiv activo(u1)\lor activo(u2)\lor activo(u3)$.
+**P5.**
+
+$$\begin{array}{l}
+\forall x\ activo(x) \equiv activo(u1)\land activo(u2) \\
+\quad\land activo(u3)
+\end{array}$$
+
+$$\begin{array}{l}
+\exists x\ activo(x) \equiv activo(u1)\lor activo(u2) \\
+\quad\lor activo(u3)
+\end{array}$$
 
 </details>
 

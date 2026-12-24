@@ -92,7 +92,12 @@ Depuración. Considere el enunciado «Exactamente un administrador tiene acceso 
 
 (A) $\exists x\ \bigl(admin(x)\land root(x)\bigr)$
 
-(B) $\exists x\Bigl(admin(x)\land root(x)\land\forall y\bigl((admin(y)\land root(y))\rightarrow y=x\bigr)\Bigr)$
+(B)
+
+$$\begin{array}{l}
+\exists x\Bigl(admin(x)\land root(x) \\
+\quad\land\forall y\bigl((admin(y)\land root(y))\rightarrow y=x\bigr)\Bigr)
+\end{array}$$
 
 (C) $\forall x\ \bigl(admin(x)\rightarrow root(x)\bigr)$
 
@@ -195,7 +200,19 @@ Depuración. Considere el enunciado «Exactamente un administrador tiene acceso 
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-(a) $\forall x\ disponible(x) \equiv disponible(S1)\land disponible(S2)\land disponible(S3)\land disponible(S4)$. $\exists x\ disponible(x) \equiv disponible(S1)\lor disponible(S2)\lor disponible(S3)\lor disponible(S4)$.
+(a)
+
+$$\begin{array}{l}
+\forall x\ disponible(x) \equiv \\
+\quad disponible(S1)\land disponible(S2) \\
+\quad\land disponible(S3)\land disponible(S4)
+\end{array}$$
+
+$$\begin{array}{l}
+\exists x\ disponible(x) \equiv \\
+\quad disponible(S1)\lor disponible(S2) \\
+\quad\lor disponible(S3)\lor disponible(S4)
+\end{array}$$
 
 (b) $\forall x\ R(x)\equiv R(a)\land R(b)$. Su negación es $\neg R(a)\lor\neg R(b)$. Por la Parte III aplicada al predicado $\neg R$, esa disyunción es exactamente $\exists x\ \neg R(x)$.
 
@@ -247,7 +264,14 @@ Con el dominio de los estudiantes de la facultad, $R(x)$: «x tomó Lógica y Re
 <details markdown="1">
 <summary>Ver respuesta final</summary>
 
-Traducción: $\exists x\ (R(x)\land F(x))$. Negación: $\forall x\ \neg(R(x)\land F(x)) \equiv \forall x\ (\neg R(x)\lor\neg F(x)) \equiv \forall x\ (R(x)\rightarrow\neg F(x))$: «ningún estudiante que tomó Lógica y Representación I reprobó el examen de admisión a prácticas».
+Traducción: $\exists x\ (R(x)\land F(x))$. Negación:
+
+$$\begin{array}{l}
+\forall x\ \neg(R(x)\land F(x)) \equiv \forall x\ (\neg R(x)\lor\neg F(x)) \\
+\quad\equiv \forall x\ (R(x)\rightarrow\neg F(x))
+\end{array}$$
+
+Es decir: «ningún estudiante que tomó Lógica y Representación I reprobó el examen de admisión a prácticas».
 
 *Si falló: 2.2, Parte IV (el ejemplo del político).*
 
