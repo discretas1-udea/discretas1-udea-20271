@@ -1,60 +1,77 @@
 ---
 layout: default
-title: Cuantificadores anidados
+title: 2.3 Cuantificadores anidados
 parent: Lógica Cuantificacional
-nav_order: 3       
-math: mathjax           
-has_children: true             
+nav_order: 3
+math: mathjax
+has_children: true
 ---
 
 ![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
 
-# 🐔 Expediente Gallinero — El Orden Importa
+# 2.3 Cuantificadores anidados
 {: .no_toc }
-### Cuantificadores anidados, alcance y precedencia, equivalencias cuantificacionales, y ambigüedad en lógica formal
+### Alcance y precedencia, cuantificadores anidados y su orden, traducción, equivalencias cuantificacionales y ambigüedad
 {: .no_toc }
 
-*Notas de clase — Matemáticas Discretas 1 · Módulo 2: Lógica Cuantificacional (Lógica de Predicados)*
-*Universidad de Antioquia · Ingeniería de Sistemas*
+*Matemáticas Discretas 1 · Módulo 2: Lógica Cuantificacional*
 
 ---
 
 ## Cerrando el caso anterior
 
-La sesión pasada, el ingeniero del gallinero le respondió a su jefe con precisión matemática sobre el líder de sincronización — pero el reporte quedó a medias. El jefe había preguntado, de pasada, algo más:
+La [2.2 Sobre los cuantificadores]({{ '/lessons/mod2/clase7/' | relative_url }}) dejó el reporte del ingeniero a medias. La pregunta del líder de sincronización quedó respondida, pero el jefe también había preguntado, de pasada:
 
-> *"El gallinero, ¿tiene un único técnico, o cada pollo tiene el suyo?"*
+> *"El gallinero, ¿tiene un técnico común para todos los pollos, o cada pollo tiene el suyo?"*
 
-Esa pregunta se quedó pendiente porque exige combinar **dos** cuantificadores en una misma fórmula — uno *dentro* del alcance del otro — y eso era, literalmente, el vacío que dejamos abierto. El ingeniero ya había escrito ambas fórmulas candidatas y sospechaba, por las advertencias del profesor, que no eran la misma afirmación:
+Y que ese técnico común fuera además uno solo pediría $\exists!$. El ingeniero ya tiene dos fórmulas candidatas y sospecha que no dicen lo mismo:
 
-$$\forall x\ \exists y\ tecnico(y,x) \qquad\text{vs.}\qquad \exists y\ \forall x\ tecnico(y,x)$$
+$$\forall x\ \exists y\ tecnico(y,x) \qquad\text{frente a}\qquad \exists y\ \forall x\ tecnico(y,x)$$
 
-Hoy cerramos esa pregunta con rigor. Pero antes, una historia que muestra por qué esto no es un simple tecnicismo de notación.
+Desde la [2.1 Introducción a la lógica cuantificacional]({{ '/lessons/mod2/clase6/' | relative_url }}) sigue pendiente, además, una frase: «Existe un pollo, un tornillo y una batería tales que el tornillo y la batería pertenecen al mismo pollo, y los tres fallan a la vez.» Las dos piden poner un cuantificador dentro de otro. Esta lección construye esa herramienta, y el Expediente del final cierra las dos.
 
 ## El caso — un malentendido en la fábrica de microchips
 
 Imagine que visita una fábrica de microchips y el guía le dice: *"Hay una persona que supervisa todos los detalles del proceso de producción."* Esa frase admite, honestamente, dos lecturas muy distintas:
 
-1. **Hay una sola persona** que supervisa, ella sola, cada detalle del proceso.
-2. **Para cada detalle** del proceso hay alguien que lo supervisa — pero podrían ser personas distintas para detalles distintos.
+1. **Hay una misma persona** que supervisa cada detalle del proceso.
+2. **Para cada detalle** del proceso hay alguien que lo supervisa, y podrían ser personas distintas para detalles distintos.
 
-Con lenguaje natural, el guía sabe cuál de las dos quiso decir; usted, escuchándolo, podría quedarse con la duda. Esa clase de ambigüedad — una especificación que admite más de una lectura razonable — no es un problema exclusivo del lenguaje cotidiano, y en ingeniería de software ha costado caro más de una vez: la sonda *Mars Climate Orbiter* (1999) se destruyó al entrar a la atmósfera de Marte porque dos equipos asumieron sistemas de unidades distintos sin que los requerimientos lo aclararan; el cohete *Ariane 5* (vuelo 501, 1996) explotó 37 segundos después del despegue por un desbordamiento numérico en software reutilizado sin revalidar sus supuestos; y el sistema de inventario de Hershey's (1999) falló en plena temporada alta por requerimientos ambiguos entre dos módulos que debían comunicarse. Ninguno de los tres fue, específicamente, un error de orden de cuantificadores — pero los tres comparten la misma raíz: alguien leyó una especificación de una manera cuando el sistema necesitaba la otra. El orden de "para todo" y "existe" es, precisamente, uno de los lugares donde esa clase de ambigüedad aparece en lógica formal — y hoy construimos las herramientas para que ahí, al menos, deje de ser posible.
+En una conversación, la salida es preguntar: el guía sabe cuál de las dos quiso decir. En una especificación de software no siempre hay a quién preguntar, y la ambigüedad ha costado caro más de una vez:
+
+- la sonda *Mars Climate Orbiter* (1999) se destruyó al entrar en la atmósfera de Marte: un equipo entregó los datos en unidades inglesas, aunque la especificación exigía unidades métricas, y el equipo que los recibió no verificó que cumplieran la especificación;
+- el cohete *Ariane 5* (vuelo 501, 1996) explotó 37 segundos después del lanzamiento: un componente de software del Ariane 4 se reutilizó sin validar sus supuestos, y una conversión de un número de 64 a 16 bits se desbordó;
+- el sistema de gestión de Hershey's (1999) falló en plena temporada de Halloween: el cronograma se comprimió de 48 a 30 meses y obligó a poner en marcha tres sistemas a la vez, con pruebas insuficientes.
+
+Ninguno de los tres fue un error de orden de cuantificadores, pero los tres comparten una raíz: un supuesto que nadie dejó explícito (las unidades, el contexto de un componente, lo que se podía entregar a tiempo). El orden de «para todo» y «existe» es uno de los lugares donde la lógica formal obliga a dejar explícito lo que una frase deja abierto, y en esta lección se construyen las herramientas para hacerlo.
 
 ---
 
 ## Antes de comenzar — lo que ya debería saber
 
-Este documento continúa directamente los dos anteriores. Antes de seguir, repase mentalmente (no hace falta abrir los otros documentos, aunque puede consultar [Clase 6]({{ '/lessons/mod2/clase6/' | relative_url }}) y [Clase 7]({{ '/lessons/mod2/clase7/' | relative_url }}) si quiere el detalle completo):
+Esta lección continúa directamente las dos anteriores. Antes de seguir, repase:
 
 | Concepto | En una frase | De dónde viene |
 |:---|:---|:---|
-| Universo / dominio, predicado | El conjunto de objetos sobre el que se razona; una propiedad que se vuelve V o F al aplicarse a un objeto | Clase 7 |
-| $\forall x\ P(x)$ / $\exists x\ P(x)$ | *"Para todo"* (falso con un contraejemplo) / *"Existe al menos uno"* (falso solo si ninguno cumple) | Clase 7 |
-| Formas aristotélicas | $\forall$ se empareja con $\rightarrow$ (A, E); $\exists$ se empareja con $\land$ (I, O) | Clase 7 |
-| Cuantificador de unicidad $\exists!\ x\ P(x)$ | *"Existe exactamente un x"* — combina $\exists$, $\forall$ e igualdad | Clase 8 |
-| Negación de cuantificadores | $\neg\forall x\ P(x)\equiv\exists x\ \neg P(x)$ ; $\neg\exists x\ P(x)\equiv\forall x\ \neg P(x)$ | Clase 8 |
+| Universo y predicado | El conjunto de objetos sobre el que se razona; una propiedad que se vuelve V o F al aplicarse a un objeto | [2.1]({{ '/lessons/mod2/clase6/' | relative_url }}), Parte II |
+| Variable libre y ligada | Ligada, si está dentro del alcance de un cuantificador que la introduce; libre, si no | [2.1]({{ '/lessons/mod2/clase6/' | relative_url }}), Parte IV |
+| Formas A, E, I, O | Al traducir estas formas, $\forall$ va con $\rightarrow$ y $\exists$ va con $\land$ | [2.1]({{ '/lessons/mod2/clase6/' | relative_url }}), Parte VI |
+| Cuantificador de unicidad | $\exists!$ pide existencia y unicidad: al menos uno, y no dos | [2.2]({{ '/lessons/mod2/clase7/' | relative_url }}), Parte I |
+| Dominio no vacío | En un dominio no vacío, un $\forall$ verdadero implica el $\exists$ | [2.2]({{ '/lessons/mod2/clase7/' | relative_url }}), Parte II |
+| Cuantificadores en un dominio finito | $\forall$ es una conjunción y $\exists$ una disyunción de todos los casos | [2.2]({{ '/lessons/mod2/clase7/' | relative_url }}), Parte III |
+| Negación de cuantificadores | Se cambia el cuantificador y se niega el interior completo | [2.2]({{ '/lessons/mod2/clase7/' | relative_url }}), Parte IV |
+| Jerarquía de los conectivos | Sin paréntesis, $\neg$ va primero, luego $\land$, $\lor$, $\rightarrow$ y $\leftrightarrow$ | [1.1]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte IV |
 
-Eso es todo lo que se necesita. Este documento no depende de conexión a internet para estudiarlo.
+**Al terminar esta lección, usted podrá:**
+
+- **Determinar** el alcance de cada cuantificador de una fórmula, con paréntesis o sin ellos, y **reconocer** las variables que una fórmula mal escrita deja libres.
+- **Decidir** el valor de verdad de una fórmula con dos o tres cuantificadores anidados, con un testigo que puede depender de la variable de afuera o con un contraejemplo, y **explicar** por qué cambiar el orden de $\forall$ y $\exists$ puede cambiar el resultado.
+- **Traducir** entre la frase y la fórmula con cuantificadores anidados, refinando el modelo con predicados de tipo y condiciones como $x\neq y$, y **distinguir** las ambigüedades sintáctica, de alcance y semántica.
+- **Aplicar y justificar** las equivalencias cuantificacionales (distributividad, conmutatividad de cuantificadores del mismo tipo, negación) y **refutar** con un contraejemplo las que no valen.
+
+Los ejemplos resueltos dicen entre paréntesis si piden **calcular**, **justificar** o **modelar** una situación.
+
+*Ruta corta para leer antes de la clase (unos 17 minutos): el caso anterior y el caso; en la Parte I, el ejemplo del estudiante y el libro y la definición; en la Parte II, la definición, el par de «ama», la tabla de quién sigue a quién, la Figura 1 y el Error común de invertir el orden; en la Parte III, la Estrategia y el ejemplo de refinar el modelo; en la Parte IV, Bart y Milhouse y la tabla de equivalencias; en la Parte V, las tres ambigüedades; en la Parte VI, el inverso; en el Expediente, las tres preguntas, la bitácora y las Preguntas 1 y 2; el Veredicto y el Resumen de bolsillo. Lo demás puede esperar a después de la clase.*
 
 ## Tabla de Contenidos
 {: .no_toc .text-delta }
@@ -64,68 +81,85 @@ Eso es todo lo que se necesita. Este documento no depende de conexión a interne
 
 ---
 
-# Parte I — Alcance y Precedencia
+# Parte I — Alcance y precedencia
 
-## I.1 Los cuantificadores se "pegan" a lo que sigue inmediatamente
+*Lectura: unos 6 minutos.*
 
-Al igual que $\neg$ tiene mayor precedencia que $\land$, $\lor$, $\rightarrow$ y $\leftrightarrow$, los cuantificadores $\forall$ y $\exists$ también tienen **mayor precedencia que todos los conectivos lógicos**: sin paréntesis, un cuantificador gobierna solo el predicado atómico que tiene inmediatamente al lado, no todo lo que sigue en la línea.
+## I.1 Hasta dónde llega un cuantificador
 
-> Esta es la convención que adoptamos en este curso, siguiendo a Rosen (nuestro libro de texto): sin paréntesis, $\forall x\ \phi$ toma como argumento **una única** subfórmula $\phi$ — el átomo más cercano — nunca una secuencia libre de símbolos sueltos. No es la única convención posible en lógica formal (otros textos tratan el alcance por defecto de forma distinta), pero es la que usaremos siempre aquí. Por eso $\forall x\ P(x)\lor Q(x)$ se lee en este curso como $(\forall x\ P(x))\lor Q(x)$ — y precisamente porque la convención no es universal entre textos, la regla de oro de abajo (paréntesis siempre que haya más de un predicado) importa todavía más: elimina la dependencia de cuál convención esté usando quien lee la fórmula.
-{: .note }
+**Ejemplo resuelto (cálculo) — el estudiante y el libro.** Traduzca *"Todos los estudiantes leen al menos un libro"* y diga sobre qué parte de la fórmula actúa cada cuantificador.
 
-> Considere la cadena de símbolos $\forall x\ P(x) \lor Q(x)$, sin paréntesis. Por precedencia, esto se lee como $\bigl(\forall x\ P(x)\bigr) \lor Q(x)$ — el $\forall x$ solo alcanza a $P(x)$. Pero fíjese en el problema: en esa lectura, la $x$ dentro de $Q(x)$ queda **fuera** del alcance de cualquier cuantificador — es una variable libre, sin dueño. Una fórmula con una variable libre no es una proposición cerrada (no tiene, por sí sola, un valor de verdad fijo). Esto no es un defecto del sistema: es la razón por la que, en la práctica, **nunca se escribe un cuantificador seguido de un conectivo sin paréntesis** — si la intención era que la $x$ de $Q(x)$ también estuviera ligada, la forma correcta es $\forall x\ \bigl(P(x) \lor Q(x)\bigr)$, una fórmula completamente distinta (y esta vez sí, correctamente formada).
+**Paso 1 — Análisis.** El universo mezcla personas y cosas, así que hacen falta predicados que digan de qué clase es cada elemento: $estudiante(x)$: *"x es un estudiante"*, $libro(y)$: *"y es un libro"* y $lee(x,y)$: *"x lee y"*.
+
+**Paso 2 — Paráfrasis.** *"Para cada estudiante existe al menos un libro que ese estudiante lee."*
+
+**Paso 3 — Fórmula.** Por fuera queda una forma A (todo estudiante…) y por dentro una forma I (existe un libro que…):
+
+$$\forall x\ \underbrace{\Bigl(estudiante(x) \rightarrow \exists y\ \bigl(libro(y)\land lee(x,y)\bigr)\Bigr)}_{\text{lo que cubre }\forall x}$$
+
+Dentro de ese paréntesis grande hay uno más pequeño:
+
+$$\exists y\ \underbrace{\bigl(libro(y)\land lee(x,y)\bigr)}_{\text{lo que cubre }\exists y}$$
+
+El $\forall x$ actúa sobre todo el paréntesis grande, incluido el $\exists y$ completo; el $\exists y$ actúa solo sobre la conjunción interna. Eso deja claro qué variable pertenece a qué cuantificador.
+
+> **Definición — alcance y precedencia.** El **alcance** de un cuantificador es la parte de la fórmula a la que se aplica. Con paréntesis, es exactamente lo que queda encerrado. Sin paréntesis, rige la **precedencia de los cuantificadores**: $\forall$ y $\exists$ se aplican antes que todos los conectivos, así que el alcance es solo la fórmula más pequeña que sigue al cuantificador (un predicado, una negación como $\neg P(x)$ u otro cuantificador con su alcance, como $\exists y\ P(x,y)$), no todo lo que sigue en la línea.
+{: .important }
+
+Es la misma idea de la jerarquía de los conectivos de la [1.1]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte IV, donde $\neg$ se aplica antes que $\land$: ahora $\forall$ y $\exists$ se ponen en el primer lugar de la fila. Con esa convención, $\forall x\ P(x)\lor Q(x)$ se lee $\bigl(\forall x\ P(x)\bigr)\lor Q(x)$, y $\forall x\ \exists y\ P(x,y)$ se lee $\forall x\ \bigl(\exists y\ P(x,y)\bigr)$.
+
+**Qué conviene observar.** Es la convención de este curso y del libro de Rosen, pero no la de todos los textos de lógica. Por eso conviene no depender de ella: la Regla de oro del Error común de abajo elimina la duda de quien lee.
+
+> **Error común — un cuantificador seguido de un conectivo, sin paréntesis.**
+>
+> - $\forall x\ P(x)\lor Q(x)$ se lee $\bigl(\forall x\ P(x)\bigr)\lor Q(x)$: el $\forall x$ solo alcanza a $P(x)$, y la $x$ de $Q(x)$ queda **libre**, sin cuantificador que la ligue. La fórmula está bien escrita, pero no es una proposición cerrada: no tiene un valor de verdad fijo. Si la intención era ligar también esa $x$, la fórmula es $\forall x\ \bigl(P(x)\lor Q(x)\bigr)$, una fórmula distinta (y esta vez sí, una proposición).
+> - $\forall x\ P(x)\rightarrow\exists y\ Q(y)$ se lee $\bigl(\forall x\ P(x)\bigr)\rightarrow\exists y\ Q(y)$: una implicación entre dos fórmulas independientes. Si se quería que toda la implicación quedara bajo el $\forall x$, se escribe $\forall x\ \bigl(P(x)\rightarrow\exists y\ Q(y)\bigr)$, que dice otra cosa.
+>
+> **Regla de oro.** Cuando un cuantificador va seguido de más de un predicado o de un conectivo, **use paréntesis siempre** para dejar explícito hasta dónde llega su alcance. No confíe en la precedencia salvo en el caso más simple: un cuantificador seguido de un solo predicado.
 {: .warning }
 
-> **Regla de oro.** Cuando un cuantificador va seguido de más de un predicado o de un conectivo lógico, **use paréntesis siempre** para dejar explícito hasta dónde llega su alcance. No confíe en la precedencia por defecto salvo para el caso más simple: un cuantificador seguido de un único predicado atómico.
-{: .important }
+## I.2 Ocurrencias libres y ligadas, otra vez
 
-## I.2 Alcance (scope)
+La [2.1]({{ '/lessons/mod2/clase6/' | relative_url }}), Parte IV, ya distinguió las variables libres de las ligadas; con el alcance definido, la distinción se puede decir con precisión. Una **ocurrencia** de una variable es **ligada** si está dentro del alcance de un cuantificador que la introduce, y **libre** si no. En la fórmula del estudiante y el libro todas las ocurrencias de $x$ y de $y$ son ligadas; en $\forall x\ P(x)\lor Q(x)$, la $x$ de $Q(x)$ es libre, y por eso esa fórmula no es una proposición cerrada.
 
-> El **alcance** de un cuantificador es la porción de la fórmula sobre la cual ese cuantificador —y la variable que introduce— tiene efecto. Sin paréntesis, el alcance se extiende hasta el final de la subfórmula; con paréntesis, el alcance es exactamente lo que queda encerrado.
-{: .important }
+Sustituir una variable por un objeto concreto solo tiene sentido en sus ocurrencias libres: una ocurrencia ligada ya está hablando «de todos» o «de alguno», no de un objeto en particular. Esa idea es la base de las reglas de inferencia con cuantificadores de la [2.4 Demostraciones en lógica cuantificacional]({{ '/lessons/mod2/clase9/' | relative_url }}); por ahora basta con reconocer a simple vista lo libre y lo ligado.
 
-Tome el enunciado *"todo estudiante lee al menos un libro"*, con $estudiante(x)$, $libro(y)$ y $lee(x,y)$:
+**Su turno.** *Compruebe su comprensión.* Con $robot(x)$: *"x es un pollo robot"*, $esBateria(y)$: *"y es una batería"* y $compatible(x,y)$: *"la batería y es compatible con el robot x"*, ¿cuál es el alcance de $\forall y$ en la fórmula de abajo? ¿Y el de $\exists x$?
 
-$$\forall x\ \underbrace{\Bigl(estudiante(x) \rightarrow \exists y\ \bigl(libro(y)\land lee(x,y)\bigr)\Bigr)}_{\text{alcance de }\forall x}$$
+$$\exists x\ \Bigl(robot(x) \land \forall y\ \bigl(esBateria(y)\rightarrow compatible(x,y)\bigr)\Bigr)$$
 
-Dentro de ese alcance más grande, hay uno más pequeño:
+<details markdown="1">
+<summary>Ver la respuesta</summary>
 
-$$\exists y\ \underbrace{\bigl(libro(y)\land lee(x,y)\bigr)}_{\text{alcance de }\exists y}$$
+El alcance de $\forall y$ es solo $esBateria(y)\rightarrow compatible(x,y)$: la implicación que encierra el paréntesis que se abre justo después de $\forall y$. El alcance de $\exists x$ es todo el paréntesis grande, desde $robot(x)$ hasta el final. No queda ninguna ocurrencia libre: la $x$ de $compatible(x,y)$ está dentro del alcance de $\exists x$.
 
-El alcance de $\forall x$ es *todo* el paréntesis grande (incluyendo el $\exists y$ completo); el alcance de $\exists y$ es solo la conjunción interna. Esto importa por tres razones prácticas: evita ambigüedad (queda claro qué variable pertenece a qué cuantificador), es requisito para que una deducción sea válida (usar una variable fuera de su alcance es un error lógico), y es la base de todo lo que sigue hoy — los cuantificadores anidados.
+</details>
 
-> **Compruebe su comprensión.** En $\exists x\ \bigl(robot(x) \land \forall y\ (bateria(y)\rightarrow compatible(x,y))\bigr)$, ¿cuál es el alcance de $\forall y$?
->
-> <details markdown="1"><summary>Ver respuesta</summary>
->
-> Solo $bateria(y)\rightarrow compatible(x,y)$ — la implicación que está entre el paréntesis que abre inmediatamente después de $\forall y$. El alcance de $\exists x$, en cambio, es la fórmula completa desde $robot(x)$ hasta el final.
->
-> </details>
-{: .tip }
-
-## I.3 Ocurrencias libres y ligadas — nombrando lo que ya vimos
-
-> Una **ocurrencia** de una variable es **ligada** si está dentro del alcance de un cuantificador que la introduce; si no, es **libre**. En $\forall x\ (estudiante(x)\rightarrow\exists y\ (libro(y)\land lee(x,y)))$, todas las ocurrencias de $x$ y de $y$ son ligadas — no queda ninguna suelta. En el ejemplo mal formado de la advertencia anterior, $\forall x\ P(x)\lor Q(x)$, la $x$ dentro de $Q(x)$ es exactamente una ocurrencia **libre**: por eso la fórmula no es una proposición cerrada.
-{: .important }
-
-Esta distinción importa para algo concreto: **sustituir una variable por un objeto específico solo tiene sentido en sus ocurrencias libres** — una ocurrencia ligada ya está "hablando de todos" o "de alguno", no de un objeto en particular, así que no hay nada que sustituir ahí. Esta idea de sustitución es la base formal de las reglas de inferencia cuantificacional (instanciación y generalización) que veremos más adelante en el curso; por ahora basta con reconocer libre vs. ligada a simple vista.
+**Para fijar:** con paréntesis, el alcance es lo encerrado; sin ellos, solo la fórmula más pequeña que sigue al cuantificador. Ante la duda, paréntesis.
 
 ---
 
-# Parte II — Cuantificadores Anidados: el Orden Importa
+# Parte II — Cuantificadores anidados: el orden importa
+
+*Lectura: unos 7 minutos.*
 
 ## II.1 Qué es un cuantificador anidado
 
-> Una fórmula tiene **cuantificadores anidados** cuando un cuantificador aparece dentro del alcance de otro — como el $\exists y$ dentro del $\forall x$ del ejemplo anterior. Muchos enunciados técnicamente importantes necesitan varios cuantificadores a la vez, y el orden en que se escriben **no es intercambiable en general**.
+En la fórmula del estudiante y el libro, el $\exists y$ quedó dentro del alcance del $\forall x$. Esa situación tiene nombre.
+
+> **Definición — cuantificadores anidados.** Una fórmula tiene **cuantificadores anidados** cuando un cuantificador aparece dentro del alcance de otro, como el $\exists y$ dentro del $\forall x$ del estudiante y el libro. Cuando se mezclan $\forall$ y $\exists$, el orden en que se escriben **no se puede cambiar** en general: cambiarlo puede cambiar el significado.
 {: .important }
 
-Compare estas dos fórmulas, con dominio de personas y $sigue(x,y)$: *"x sigue a y en redes sociales"*:
+**Ejemplo resuelto (modelado) — todos aman a alguien, alguien ama a todos.** Con el universo de las personas y $ama(x,y)$: *"x ama a y"*, traduzca las dos frases. Una paráfrasis ayuda a ver qué cuantificador va primero:
 
-$$\forall x\ \exists y\ sigue(x,y) \qquad\text{vs.}\qquad \exists y\ \forall x\ sigue(x,y)$$
+| Frase | Paráfrasis | Fórmula |
+|:---|:---|:---|
+| Todos aman a alguien | Todos **tienen a alguien** a quien aman | $\forall x\ \exists y\ ama(x,y)$ |
+| Alguien ama a todos | **Existe alguien** que ama a todos | $\exists x\ \forall y\ ama(x,y)$ |
 
-La primera dice *"cada persona sigue a alguien"* — el testigo puede **depender de quién sea $x$**: Ana podría seguir a Beto, y Beto a alguien completamente distinto; no hace falta que sea la misma cuenta para todos. La segunda dice *"hay (al menos) una cuenta a la que todos siguen"* — una cuenta común, la misma para cada persona del dominio; podría haber una sola, o incluso más de una, pero el enunciado solo exige que exista al menos esa. Son afirmaciones con contenido claramente distinto, y no es difícil construir una situación donde una es verdadera y la otra falsa.
+En la primera, cada $x$ tiene su propio $y$, que puede cambiar de una persona a otra. En la segunda, hay una misma persona $x$ que ama a todas las $y$. Y nada impide, en la primera, que el $y$ elegido sea el propio $x$: una persona que solo se ama a sí misma también la cumple. La Parte III muestra cómo excluir ese caso.
 
-**Ejemplo concreto.** Sea el dominio $U=\lbrace Ana, Beto, Carla\rbrace$ y la relación $sigue(x,y)$ dada por: Ana sigue a Beto, Beto sigue a Carla, Carla sigue a Ana (un ciclo, sin repeticiones).
+**Ejemplo resuelto (cálculo) — quién sigue a quién.** Sea el universo $U=\lbrace Ana, Beto, Carla\rbrace$ y $sigue(x,y)$: *"x sigue a y en redes sociales"*, con un ciclo: Ana sigue a Beto, Beto sigue a Carla y Carla sigue a Ana. Compare $\forall x\ \exists y\ sigue(x,y)$ con $\exists y\ \forall x\ sigue(x,y)$.
 
 | $x$ | ¿A quién sigue $x$? |
 |:---:|:---:|
@@ -133,338 +167,626 @@ La primera dice *"cada persona sigue a alguien"* — el testigo puede **depender
 | Beto | Carla |
 | Carla | Ana |
 
-**Verifique $\forall x\ \exists y\ sigue(x,y)$**: Ana → Beto ✓, Beto → Carla ✓, Carla → Ana ✓. Las tres personas siguen a alguien. **Verdadera.**
+**Paso 1 — $\forall x\ \exists y\ sigue(x,y)$, «cada persona sigue a alguien».** El testigo puede **depender de quién sea $x$**: Ana sigue a Beto, Beto a Carla y Carla a Ana. Las tres siguen a alguien. **Verdadera.**
 
-**Verifique $\exists y\ \forall x\ sigue(x,y)$**: ¿hay alguien seguido por las tres a la vez? Beto solo lo sigue Ana; Carla solo la sigue Beto; Ana solo la sigue Carla. Ningún nombre aparece en las tres filas de la tabla. **Falsa.**
+**Paso 2 — $\exists y\ \forall x\ sigue(x,y)$, «hay (al menos) una cuenta a la que todos siguen».** Haría falta un mismo $y$ para las tres. A Beto solo lo sigue Ana; a Carla, solo Beto; a Ana, solo Carla. Ningún nombre aparece en las tres filas de la tabla. **Falsa.**
 
-$$\forall x\ \exists y\ sigue(x,y) \text{ es verdadera, pero } \exists y\ \forall x\ sigue(x,y) \text{ es falsa — con la misma relación.}$$
+**Conclusión.** Con la misma relación, $\forall x\ \exists y\ sigue(x,y)$ es **verdadera** y $\exists y\ \forall x\ sigue(x,y)$ es **falsa**.
 
-> Cuando **ambos** cuantificadores son del mismo tipo ( $\forall\forall$ o $\exists\exists$ ), el orden sí se puede intercambiar sin cambiar el significado: $\forall x\forall y\ P(x,y) \equiv \forall y\forall x\ P(x,y)$, y lo mismo para $\exists\exists$. El problema aparece únicamente cuando se mezclan $\forall$ y $\exists$.
-{: .note }
+## II.2 Las seis combinaciones con dos variables
 
-## II.2 Cinco reglas para trabajar con cuantificadores anidados
+Con dos variables y el mismo predicado $ama(x,y)$ hay seis maneras de cuantificar que dicen cosas distintas:
 
-1. **El orden importa** cuando se mezclan $\forall$ y $\exists$ — cambiarlo puede cambiar el valor de verdad.
-2. **Cada cuantificador usa su propia variable.** Reutilizar el mismo nombre en dos cuantificadores anidados no deja la fórmula sin significado — el cuantificador más interno "sombrea" (captura) al externo, y el significado técnico queda perfectamente definido — pero es una fuente segura de errores de lectura. Evítelo siempre.
-3. **El alcance sigue siempre una de dos reglas, nunca "hasta donde parezca":** sin paréntesis, es solo el átomo inmediato (Parte I.1); con paréntesis, es exactamente la subfórmula que encierran (Parte I.2) — nunca algo intermedio o ambiguo.
-4. **Use paréntesis siempre que haya duda** sobre qué parte pertenece a qué cuantificador.
-5. **El dominio debe quedar explícito** — de qué conjunto provienen las variables cuantificadas.
+| # | Se lee | Fórmula |
+|:---:|:---|:---|
+| 1 | Todos aman a todos (mismo tipo: el orden se puede cambiar) | $\forall x\ \forall y\ ama(x,y)$ |
+| 2 | Alguien ama a alguien (mismo tipo: el orden se puede cambiar) | $\exists x\ \exists y\ ama(x,y)$ |
+| 3 | Todos tienen a alguien a quien aman | $\forall x\ \exists y\ ama(x,y)$ |
+| 4 | Hay alguien a quien todos aman | $\exists y\ \forall x\ ama(x,y)$ |
+| 5 | Alguien ama a todos | $\exists x\ \forall y\ ama(x,y)$ |
+| 6 | Todos tienen a alguien que los ama | $\forall y\ \exists x\ ama(x,y)$ |
 
-> **Error frecuente 1 — reutilizar la variable.** $\forall x\ \exists x\ marca(x,x)$ ( una persona $x$ que marca como favorita una página $x$ ) reutiliza $x$ en el segundo cuantificador: la $x$ del $\exists$ "sombrea" (captura) la del $\forall$ — dentro de su alcance, toda referencia a $x$ pertenece al $\exists$, no al $\forall$ externo. De hecho, el $\forall x$ externo queda *vacuo*: todo lo que sigue ( $\exists x\ marca(x,x)$ ) ya no contiene ninguna $x$ libre sobre la que ese $\forall x$ pueda actuar — todas quedaron capturadas por el $\exists$. La fórmula termina significando exactamente lo mismo que $\exists x\ marca(x,x)$ solo, con un $\forall x$ inútil al frente. El significado queda técnicamente definido, pero a simple vista no queda claro cuál es cuál. **Corrección**: $\forall x\ \exists y\ marca(x,y)$ — cada cuantificador con su propia variable, sin ese riesgo de lectura.
+Las filas 1 y 2 muestran la **conmutatividad de los cuantificadores del mismo tipo**: $\forall x\ \forall y\ P(x,y)\equiv\forall y\ \forall x\ P(x,y)$ y $\exists x\ \exists y\ P(x,y)\equiv\exists y\ \exists x\ P(x,y)$. Recorrer «primero todos los $x$ y luego todos los $y$» o al revés cubre los mismos pares. Las filas 3 y 4, y también la 5 y la 6, tienen los mismos cuantificadores en distinto orden, y no dicen lo mismo. La Figura 1 compara las filas 3 y 4.
+
+![Dos paneles con las mismas tres personas, Ana, Beto y Carla, en una columna x a la izquierda y otra vez en una columna y a la derecha; una flecha de x hacia y significa que x ama a y. Caso 3, para todo x existe y: Ana ama a Beto, Beto ama a Carla y Carla ama a Ana; de cada persona sale una flecha, y llegan a personas distintas. Caso 4, existe y para todo x: Ana, Beto y Carla aman a Carla; todas las flechas llegan a la misma persona, que está resaltada.]({{ '/assets/images/lessons/mod2/clase8/f1-casos-3-y-4.svg' | relative_url }})
+
+*Figura 1. Los casos 3 y 4 con tres personas. En el 3, de cada $x$ sale una flecha, y las flechas pueden llegar a personas distintas o a la misma; en el 4, todas llegan a la misma persona.*
+
+**Qué conviene observar.**
+
+- Con un universo no vacío, el caso 4 implica el 3 (si todos aman a una misma persona, cada uno tiene a alguien a quien ama) y el 5 implica el 6. Al revés no: el ciclo de Ana, Beto y Carla cumple el 3 y no el 4. Además, el 1 implica todos los demás, y todos implican el 2.
+- Las dos lecturas de la fábrica de microchips del caso son los casos 5 y 6: en la lectura 1, una misma persona $x$ supervisa todos los detalles $y$; en la 2, para cada detalle $y$ existe alguien $x$ que lo supervisa.
+
+> **Error común — invertir el orden sin darse cuenta.** Traducir *"cada persona tiene un plato favorito"* como $\exists y\ \forall x\ favorito(x,y)$ dice, en realidad, *"hay (al menos) un plato que es favorito de todos"*: una afirmación mucho más fuerte y probablemente falsa. La traducción correcta es $\forall x\ \exists y\ favorito(x,y)$: cada quien con el suyo, no necesariamente el mismo.
 {: .warning }
 
-> **Error frecuente 2 — invertir el orden sin darse cuenta.** Traducir *"cada persona tiene un plato favorito"* como $\exists y\ \forall x\ favorito(x,y)$ dice, en realidad, *"hay (al menos) un plato que es favorito de todos"* — una afirmación mucho más fuerte y probablemente falsa. La traducción correcta es $\forall x\ \exists y\ favorito(x,y)$: cada quien con el suyo, no necesariamente el mismo.
+> **Error común — reutilizar la variable.** En $\forall x\ \exists x\ marca(x,x)$ (una persona $x$ que marca como favorita una página $x$), el segundo cuantificador reutiliza la $x$. Dentro de su alcance, toda $x$ pertenece al $\exists$, no al $\forall$ de afuera: el $\exists$ «sombrea» al $\forall$. La fórmula no queda sin sentido, pero a simple vista no se sabe cuál es cuál. Con un universo no vacío, dice lo mismo que $\exists x\ marca(x,x)$. **Corrección:** $\forall x\ \exists y\ marca(x,y)$, cada cuantificador con su propia variable.
 {: .warning }
 
-## II.3 Traducción paso a paso: "cada persona sigue a alguien más"
+<details markdown="1">
+<summary>Por qué el $\forall x$ de afuera no hace nada</summary>
 
-Tomemos un enunciado con una condición adicional (que no es la misma persona) y traduzcámoslo con método — el mismo patrón que usaremos en la Parte III.
+Después del $\exists x$ ya no queda ninguna $x$ libre sobre la que pueda actuar el $\forall x$: todas quedaron ligadas por el $\exists$. Por eso, con un universo no vacío, $\forall x\ \exists x\ marca(x,x)$ dice exactamente lo mismo que $\exists x\ marca(x,x)$, «alguien marcó como favorita su propia página», con un $\forall x$ inútil al frente. Es la idea de la Parte IV.3 llevada al extremo: un cuantificador cuya variable no aparece **libre** en lo que sigue no cambia nada.
 
-**Paso 1 — Identificar sujeto y predicados.** $persona(x)$: *"x es una persona"*; $sigue(x,y)$: *"x sigue a y"*.
+</details>
 
-**Paso 2 — Reescribir en lenguaje natural más cercano a la lógica.** *"Cada persona x sigue a alguna otra persona"* → *"para cada persona x, existe una persona y, distinta de x, tal que x sigue a y"*.
+**Su turno.** Con el mismo universo $\lbrace Ana, Beto, Carla\rbrace$, cambie la relación: ahora Ana sigue a Carla, Beto sigue a Carla y Carla se sigue a sí misma. ¿Qué valor tienen $\forall x\ \exists y\ sigue(x,y)$ y $\exists y\ \forall x\ sigue(x,y)$?
 
-**Paso 3 — Formalizar, incluyendo la condición de distinción $x\neq y$.**
+<details markdown="1">
+<summary>Ver la respuesta</summary>
 
-$$\forall x\ \Bigl(persona(x) \rightarrow \exists y\ \bigl(persona(y) \land x\neq y \land sigue(x,y)\bigr)\Bigr)$$
+Las dos son **verdaderas**. Cada persona sigue a alguien (las tres, a Carla), así que $\forall x\ \exists y\ sigue(x,y)$ es verdadera. Y Carla es seguida por las tres, así que $\exists y\ \forall x\ sigue(x,y)$ también es verdadera, con testigo $y=Carla$. El orden no hace que $\exists\forall$ sea siempre falsa: la hace **más exigente**. Cuando se cumple, también se cumple $\forall\exists$.
 
-> **Anexo opcional — la misma idea en Python.** Si el dominio es una colección finita (una lista, por ejemplo), $\forall x\ \exists y\ P(x,y)$ y $\exists y\ \forall x\ P(x,y)$ se escriben de forma directa con `all()` y `any()` anidados — el orden de anidación en el código refleja exactamente el orden de los cuantificadores:
-> ```python
-> # ∀x∃y P(x,y) — "todos tienen su y"
-> all(any(P(x, y) for y in dominio) for x in dominio)
->
-> # ∃y∀x P(x,y) — "hay un y que sirve para todos"
-> any(all(P(x, y) for x in dominio) for y in dominio)
-> ```
-> Fíjese que invertir cuál `for` queda "afuera" y cuál "adentro" es exactamente invertir el orden de los cuantificadores — el mismo cambio de significado, ahora en código.
->
-> **Advertencia.** Esta analogía es literal solo cuando el dominio es finito y enumerable, como una lista de nombres o los ocho pollos del gallinero. Casi todos los ejercicios de hoy trabajan sobre $\mathbb{R}$, un dominio infinito — ahí no hay ningún `for` que termine de recorrerlo, y el valor de verdad se determina matemáticamente (con testigos y contraejemplos), no ejecutando código. La lógica de primer orden no es un algoritmo; `all()`/`any()` son una ayuda para la intuición, no una definición.
-{: .note }
+</details>
+
+**Para fijar:** con $\forall x\ \exists y$, el $y$ puede cambiar con cada $x$; con $\exists y\ \forall x$, tiene que ser el mismo para todos.
 
 ---
 
-# Parte III — Traducción Metódica: de Lenguaje Natural a Lógica de Predicados
+# Parte III — Traducir con varios cuantificadores
 
-Cuando una frase mezcla varios cuantificadores, conviene un método fijo en vez de traducir "a ojo". Estos son los pasos que usaremos en todos los ejercicios de hoy:
+*Lectura: unos 8 minutos.*
 
-1. **Identifique el dominio** de cada variable (¿personas, números, pollos, técnicos?).
-2. **Relacione palabras clave con cuantificadores**: *"todo", "cada", "cualquiera"* → $\forall$ ; *"existe", "algún", "hay al menos uno"* → $\exists$.
-3. **Descomponga la oración** en sujeto (quién) y relación (qué ocurre entre sujetos).
-4. **Nombre los predicados con claridad** — $lee(x,y)$, $supervisa(x,y)$ — y agregue condiciones si hacen falta ( $x\neq y$, tipos de dominio ).
-5. **Delimite el alcance con paréntesis** en cuanto haya más de un cuantificador.
+Cuando una frase mezcla varios cuantificadores, conviene un procedimiento fijo en vez de traducir «a ojo». Cinco recomendaciones lo resumen: (1) el orden importa; (2) cada cuantificador lleva su propia variable; (3) el alcance es lo que encierran los paréntesis o, sin ellos, la fórmula más pequeña que sigue al cuantificador; (4) ante la duda, paréntesis; (5) el dominio queda explícito. La Estrategia las pone en el orden en que se usan.
 
-**Ejemplo — "cada profesor supervisa al menos un estudiante".**
+> **Estrategia — traducir una frase con varios cuantificadores.** Es la de la [2.1]({{ '/lessons/mod2/clase6/' | relative_url }}), Parte VI, con sus seis pasos agrupados en tres (el 1, el 3 y el 5 de abajo) y dos pasos nuevos para anidar: la paráfrasis y las condiciones.
+>
+> 1. **Universo y diccionario.** Diga el universo, las constantes y cada predicado con su lectura: los pasos 1 a 3 de la 2.1 (recomendación 5).
+> 2. **Paráfrasis.** Reescriba la frase con «para cada… existe…» hasta que se vea qué cuantificador va primero (recomendación 1).
+> 3. **De afuera hacia adentro.** Escriba cada cuantificador con su propia variable y sus paréntesis; bajo un $\forall$ el predicado que filtra va con $\rightarrow$ (forma A) y bajo un $\exists$ va con $\land$ (forma I): los pasos 4 y 5 de la 2.1, una vez por cuantificador (recomendaciones 2 a 4).
+> 4. **Condiciones.** Agregue lo que la frase supone y la fórmula todavía no dice, como $x\neq y$.
+> 5. **Leer de vuelta.** Lea la fórmula en voz alta, sin mirar la frase, y compare: ¿dice lo mismo? Es el paso 6 de la 2.1. Si no dice lo mismo, vuelva al paso 2.
+{: .tip }
 
-Dominio: personas. Predicados: $profesor(p)$, $estudiante(e)$, $supervisa(p,e)$.
+**Ejemplo resuelto (modelado) — un profesor que supervisa.** Traduzca *"Cada profesor supervisa al menos un estudiante"*.
 
-$$\forall p\ \Bigl(profesor(p) \rightarrow \exists e\ \bigl(estudiante(e) \land supervisa(p,e)\bigr)\Bigr)$$
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $profesor(p)$, $estudiante(e)$, $supervisa(p,e)$ | Universo: las personas; tres predicados |
+| 2 | Para cada profesor existe un estudiante al que supervisa | Paráfrasis: primero «cada», después «existe» |
+| 3 | $\forall p\ \bigl(profesor(p)\rightarrow\exists e\ (estudiante(e)\land supervisa(p,e))\bigr)$ | Forma A por fuera y forma I por dentro |
+| 4 | Sin condiciones nuevas | Un profesor no es su propio estudiante: nada que excluir |
+| 5 | «Todo el que sea profesor supervisa a alguien que es estudiante» | Leída de vuelta, dice lo mismo que la frase |
+{: .tabla-razon }
 
-Fíjese en el patrón: el cuantificador universal exterior usa una **implicación** (forma A — "todo profesor..."), y el existencial interior usa una **conjunción** (forma I — "...existe un estudiante que..."), exactamente la misma regla de emparejamiento de Clase 7, aplicada ahora dos veces, una anidada en la otra.
+Es la regla de emparejamiento de la 2.1 aplicada dos veces, una dentro de la otra.
+
+**Ejemplo resuelto (modelado) — refinar el modelo.** Vuelva a *"Todos tienen a alguien a quien aman"* de la Parte II y vea qué cambia cuando el universo crece o la frase supone algo más.
+
+**Caso base.** Universo: las personas, con $ama(x,y)$. La fórmula es la del caso 3: $\forall x\ \exists y\ ama(x,y)$.
+
+**Restricción 1 — un universo más amplio.** Ahora el universo son los seres vivos (personas, animales, plantas). Para hablar solo de personas se agrega $persona(x)$: *"x es una persona"*. Por fuera queda una forma A y por dentro una forma I:
+
+$$\begin{aligned}
+&\forall x\ \Bigl(persona(x)\rightarrow\\
+&\qquad\exists y\ \bigl(persona(y)\land ama(x,y)\bigr)\Bigr)
+\end{aligned}$$
+
+**Restricción 2 — sin el amor propio.** La frase no se refiere a quien solo se ama a sí mismo, así que se agrega $x\neq y$:
+
+$$\begin{aligned}
+&\forall x\ \Bigl(persona(x)\rightarrow\\
+&\qquad\exists y\ \bigl(persona(y)\land x\neq y\land ama(x,y)\bigr)\Bigr)
+\end{aligned}$$
+
+Se lee: *"todas las personas tienen a alguien a quien aman, distinto de sí mismas"*. Cada condición hace la fórmula más precisa y deja menos lecturas posibles, aunque también más larga. La restricción 2 dice más que la 1: una persona que solo se ama a sí misma cumple la 1 y no la 2.
+
+> **Duda frecuente — ¿por qué $\rightarrow$ con $persona(x)$ y $\land$ con $persona(y)$?** Porque son formas distintas. Bajo el $\forall x$, ser persona es la **condición** para que se aplique lo que sigue (forma A): a un ser vivo que no es persona la fórmula no le exige nada, porque $persona(x)$ es falsa y la implicación es verdadera. Bajo el $\exists y$ se afirma que **existe** alguien que **es** persona **y** es amado (forma I). Con $\rightarrow$ dentro del $\exists$, bastaría un ser vivo que no fuera persona para hacer verdadera la parte interna, y la fórmula ya no diría nada sobre el amor.
+{: .note }
+
+**Ejemplo resuelto (modelado) — usuarios y enlaces.** La [2.2]({{ '/lessons/mod2/clase7/' | relative_url }}), Parte VII, tradujo *"Si el usuario está activo, al menos un enlace de red estará disponible"* con un solo usuario implícito. Ahora el universo tiene usuarios y enlaces, y la frase pasa a ser *"Si un usuario está activo, al menos un enlace de red estará disponible"*.
+
+**Paso 1 — Diccionario.** $A(x)$: *"el usuario x está activo"*; $D(y)$: *"el enlace y está disponible"*.
+
+**Paso 2 — Paráfrasis.** *"Si un usuario **cualquiera** está activo, al menos un enlace estará disponible."* Un «un usuario» dentro de un «si… entonces» habla de cualquier usuario: es una regla.
+
+**Paso 3 — Fórmula.** «Un usuario cualquiera» es un $\forall x$ que abarca toda la implicación, y «al menos un enlace» es un $\exists y$ en la conclusión:
+
+$$\forall x\ \bigl(A(x)\rightarrow\exists y\ D(y)\bigr)$$
+
+**Paso 4 — Condiciones.** No hace falta ninguna: «activo» y «disponible» ya son predicados.
+
+**Paso 5 — Leer de vuelta.** Es falsa exactamente cuando hay algún usuario activo y ningún enlace disponible, que es justo lo que la frase prohíbe.
+
+**Qué conviene observar.**
+
+- También es correcta $\bigl(\exists x\ A(x)\bigr)\rightarrow\exists y\ D(y)$, *"si hay algún usuario activo, hay algún enlace disponible"*, donde el $\exists x$ cubre solo el antecedente. Las dos son falsas en la misma situación, porque la conclusión no habla de $x$.
+- Lo incorrecto es poner el $\exists x$ por fuera de toda la implicación: $\exists x\ \bigl(A(x)\rightarrow\exists y\ D(y)\bigr)$ es verdadera apenas haya un elemento que no esté activo, aunque no haya ningún enlace. Es el error de los cachivaches de la 2.2.
+- Anotar al margen «$x$ es un usuario» ayuda a leer, pero no restringe nada: $\forall x$ recorre todo el universo. Lo que restringe es un predicado de tipo:
+
+  $$\begin{array}{l}
+  \forall x\ \bigl((usuario(x)\land A(x)) \\
+  \quad\rightarrow\exists y\ (enlace(y)\land D(y))\bigr)
+  \end{array}$$
+
+  Esa fórmula dice lo mismo si $A$ solo vale para usuarios y $D$ solo para enlaces. Un cuantificador con su universo escrito, como el $\forall x\in U_{pollo}$ del Expediente, sí restringe: es una forma abreviada de la forma A.
+
+**Su turno.** Con el universo de las personas, $persona(x)$ y $sigue(x,y)$: *"x sigue a y"*, traduzca *"cada persona sigue a alguien más"* con los pasos de la Estrategia.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+**Paso 1.** $persona(x)$ y $sigue(x,y)$. **Paso 2.** *"Para cada persona $x$ existe una persona $y$, distinta de $x$, tal que $x$ sigue a $y$."* **Pasos 3 y 4.** Forma A por fuera, forma I por dentro, y la condición $x\neq y$ que pide «alguien más»:
+
+$$\begin{aligned}
+&\forall x\ \Bigl(persona(x)\rightarrow\\
+&\qquad\exists y\ \bigl(persona(y)\land x\neq y\land sigue(x,y)\bigr)\Bigr)
+\end{aligned}$$
+
+**Paso 5.** Leída de vuelta: «toda persona sigue a otra persona». Sin $x\neq y$, alguien que solo se siguiera a sí mismo la cumpliría.
+
+</details>
+
+**Para fijar:** primero la paráfrasis, después la fórmula de afuera hacia adentro; $\rightarrow$ bajo el $\forall$, $\land$ bajo el $\exists$, y al final, leer de vuelta.
 
 ---
 
-# Parte IV — Equivalencias Cuantificacionales
+# Parte IV — Equivalencias cuantificacionales
+
+*Lectura: unos 5 minutos.*
 
 ## IV.1 Qué significa que dos fórmulas cuantificadas sean equivalentes
 
-> Dos fórmulas $S$ y $T$ con predicados y cuantificadores son **lógicamente equivalentes** ( $S\equiv T$ ) si tienen el **mismo valor de verdad** para cualquier predicado que se sustituya en ellas y para cualquier dominio del discurso que se elija. No basta con que coincidan en un solo ejemplo — deben coincidir siempre.
+En la Parte II, dos fórmulas con los mismos símbolos en otro orden resultaron decir cosas distintas. Para saber cuándo dos fórmulas dicen lo mismo hace falta una definición precisa.
+
+> **Definición — equivalencia de fórmulas cuantificadas.** Dos fórmulas $S$ y $T$ con predicados y cuantificadores son **lógicamente equivalentes** ($S\equiv T$) si tienen el **mismo valor de verdad** para cualquier predicado que se sustituya en ellas y para cualquier dominio que se elija. No basta con que coincidan en un ejemplo: deben coincidir siempre.
 {: .important }
 
-## IV.2 Negación (repaso — ya demostrado en Clase 8)
+Todas las equivalencias de la lógica proposicional ([1.4]({{ '/lessons/mod1/clase4/' | relative_url }}), Parte II) siguen valiendo **dentro del alcance** de un cuantificador, con predicados en lugar de letras. Por ejemplo, la doble negación da $\forall x\ \neg\neg S(x)\equiv\forall x\ S(x)$, y la definición del condicional da $\forall x\ \bigl(P(x)\rightarrow Q(x)\bigr)\equiv\forall x\ \bigl(\neg P(x)\lor Q(x)\bigr)$.
+
+## IV.2 Negación (repaso)
 
 $$\neg\ \forall x\ P(x) \equiv \exists x\ \neg P(x) \qquad\qquad \neg\ \exists x\ P(x) \equiv \forall x\ \neg P(x)$$
 
-No repetimos la demostración aquí; si necesita repasar por qué son válidas (no solo memorizarlas), vea la Parte IV de [Clase 8](clase8.md).
+La [2.2]({{ '/lessons/mod2/clase7/' | relative_url }}), Parte IV, muestra de dónde salen; aquí no se repite la demostración. Combinadas con la doble negación permiten decir lo mismo con el otro cuantificador: *"a todos les gusta volar"* es $\forall x\ P(x)\equiv\neg\exists x\ \neg P(x)$, *"no hay nadie a quien no le guste volar"*.
 
 ## IV.3 Distribución de cuantificadores — cuándo sí funciona
 
-> $$\forall x\ \bigl(P(x) \land Q(x)\bigr) \quad\equiv\quad \forall x\ P(x) \land \forall x\ Q(x)$$
-> $$\exists x\ \bigl(P(x) \lor Q(x)\bigr) \quad\equiv\quad \exists x\ P(x) \lor \exists x\ Q(x)$$
-> Y si una fórmula $Q$ **no contiene** la variable cuantificada $x$:
-> $$\forall x\ \bigl(P(x) \land Q\bigr) \quad\equiv\quad \forall x\ P(x) \land Q \qquad\qquad \exists x\ \bigl(P(x) \lor Q\bigr) \quad\equiv\quad \exists x\ P(x) \lor Q$$
+> **Distributividad de los cuantificadores.** El $\forall$ se distribuye sobre la conjunción y el $\exists$ sobre la disyunción:
+>
+> $$\forall x\ \bigl(P(x) \land Q(x)\bigr) \equiv \forall x\ P(x) \land \forall x\ Q(x)$$
+>
+> $$\exists x\ \bigl(P(x) \lor Q(x)\bigr) \equiv \exists x\ P(x) \lor \exists x\ Q(x)$$
+>
+> Y si una fórmula $Q$ **no contiene** la variable cuantificada $x$, con un dominio no vacío, como en la 2.2:
+>
+> $$\forall x\ \bigl(P(x) \land Q\bigr) \equiv \forall x\ P(x) \land Q$$
+>
+> $$\exists x\ \bigl(P(x) \lor Q\bigr) \equiv \exists x\ P(x) \lor Q$$
 {: .important }
 
-**Justificación en un dominio finito.** Igual que en Clase 8, no se memorizan sueltas — se derivan. Sea $U=\lbrace x_1,\dots,x_n\rbrace$. Por la equivalencia entre $\forall$ y una conjunción extendida (Clase 8, Parte III):
+**Ejemplo resuelto (justificación) — el parcial y el quiz.** Con los estudiantes del curso, $P(x)$: *"x aprobó el parcial"* y $Q(x)$: *"x aprobó el quiz"*. *"Todos aprobaron el parcial y el quiz"* dice exactamente lo mismo que *"todos aprobaron el parcial, y todos aprobaron el quiz"*. Y *"alguien aprobó el parcial o el quiz"* dice lo mismo que *"alguien aprobó el parcial, o alguien aprobó el quiz"*.
 
-$$\forall x\ (P(x)\land Q(x)) \equiv \bigl(P(x_1)\land Q(x_1)\bigr)\land\cdots\land\bigl(P(x_n)\land Q(x_n)\bigr)$$
+**Justificación en un dominio finito.** Las leyes no se memorizan sueltas: se derivan. Sea $U=\lbrace x_1,\dots,x_n\rbrace$. Como $\forall$ es una conjunción de todos los casos ([2.2]({{ '/lessons/mod2/clase7/' | relative_url }}), Parte III):
 
-Reagrupando por conmutatividad y asociatividad de $\land$ (Clase 6):
+$$\begin{aligned}
+&\forall x\ (P(x)\land Q(x))\\
+&\quad\equiv \bigl(P(x_1)\land Q(x_1)\bigr)\land\cdots\\
+&\qquad\quad\land\bigl(P(x_n)\land Q(x_n)\bigr)\\
+&\quad\equiv \bigl(P(x_1)\land\cdots\land P(x_n)\bigr)\\
+&\qquad\quad\land\bigl(Q(x_1)\land\cdots\land Q(x_n)\bigr)\\
+&\quad\equiv \forall x\ P(x)\land\forall x\ Q(x)
+\end{aligned}$$
 
-$$\equiv \bigl(P(x_1)\land\cdots\land P(x_n)\bigr)\land\bigl(Q(x_1)\land\cdots\land Q(x_n)\bigr) \equiv \forall x\ P(x)\land\forall x\ Q(x)$$
+El segundo paso solo reagrupa, por la conmutatividad y la asociatividad de $\land$ ([1.4]({{ '/lessons/mod1/clase4/' | relative_url }}), Parte II). La misma reagrupación, con $\lor$ en lugar de $\land$, prueba la versión de $\exists$.
 
-La misma reagrupación, cambiando $\land$ por $\lor$, prueba la versión de $\exists$.
+<details markdown="1">
+<summary>¿Y en un dominio infinito?</summary>
 
-**¿Y en un dominio infinito?** Ahí no hay una conjunción finita que expandir, pero la equivalencia se demuestra directamente por doble implicación, sin asumir nada sobre el tamaño del dominio:
+Ahí no hay una conjunción finita que expandir, pero la equivalencia se demuestra por doble implicación, sin suponer nada sobre el tamaño del dominio.
 
-**( $\Rightarrow$ )** Suponga que $\forall x\ (P(x)\land Q(x))$ es verdadera. Entonces, para *cualquier* elemento $a$ del dominio, $P(a)\land Q(a)$ es verdadera — es decir, $P(a)$ es verdadera **y** $Q(a)$ es verdadera. Como $a$ era arbitrario, $P(a)$ es verdadera para todo $a$ (así que $\forall x\ P(x)$ es verdadera), y por separado $Q(a)$ es verdadera para todo $a$ (así que $\forall x\ Q(x)$ es verdadera). Luego $\forall x\ P(x)\land\forall x\ Q(x)$ es verdadera.
+**($\Rightarrow$)** Suponga que $\forall x\ (P(x)\land Q(x))$ es verdadera. Para *cualquier* elemento $a$ del dominio, $P(a)\land Q(a)$ es verdadera: $P(a)$ es verdadera **y** $Q(a)$ es verdadera. Como $a$ era arbitrario, $\forall x\ P(x)$ es verdadera, y por separado $\forall x\ Q(x)$ también. Luego $\forall x\ P(x)\land\forall x\ Q(x)$ es verdadera.
 
-**( $\Leftarrow$ )** Suponga ahora que $\forall x\ P(x)\land\forall x\ Q(x)$ es verdadera. Entonces $\forall x\ P(x)$ es verdadera (así que $P(a)$ vale para todo $a$ ) y $\forall x\ Q(x)$ es verdadera (así que $Q(a)$ vale para todo $a$ ). Tome cualquier elemento $a$ del dominio: $P(a)$ es verdadera y $Q(a)$ es verdadera, así que $P(a)\land Q(a)$ es verdadera. Como $a$ era arbitrario, $\forall x\ (P(x)\land Q(x))$ es verdadera.
+**($\Leftarrow$)** Suponga que $\forall x\ P(x)\land\forall x\ Q(x)$ es verdadera. Entonces $P(a)$ vale para todo $a$ y $Q(a)$ vale para todo $a$. Tome cualquier $a$: $P(a)$ y $Q(a)$ son verdaderas, así que $P(a)\land Q(a)$ es verdadera. Como $a$ era arbitrario, $\forall x\ (P(x)\land Q(x))$ es verdadera.
 
-Como cada lado implica al otro, son equivalentes — y este argumento nunca usó que el dominio fuera finito, así que vale igual para $\mathbb{R}$, $\mathbb{Z}$, o cualquier otro dominio infinito.
+Cada lado implica al otro, así que son equivalentes, y el argumento nunca usó que el dominio fuera finito: vale igual en $\mathbb{R}$, en $\mathbb{Z}$ o en cualquier otro dominio infinito.
 
-Note el patrón: $\forall$ distribuye limpiamente sobre $\land$, y $\exists$ distribuye limpiamente sobre $\lor$ — cada cuantificador con el conectivo de su propia "familia" (recuerde de Clase 7 que $\forall$ ya venía emparejado con $\rightarrow$ y $\exists$ con $\land$ en las formas aristotélicas; aquí el emparejamiento es distinto — $\forall$ con $\land$, $\exists$ con $\lor$ — así que no lo confunda con aquel).
+</details>
+
+**Qué conviene observar.** Aquí $\forall$ va con $\land$ y $\exists$ con $\lor$. No lo confunda con el emparejamiento de las formas aristotélicas de la 2.1, donde $\forall$ va con $\rightarrow$ y $\exists$ con $\land$: son reglas distintas para cosas distintas.
 
 ## IV.4 Cuidado — cuándo NO se puede distribuir
 
-> $\forall$ **no** distribuye sobre $\lor$, ni $\exists$ **sobre** $\land$, en general:
-> $$\forall x\ \bigl(P(x) \lor Q(x)\bigr) \quad\not\equiv\quad \forall x\ P(x) \lor \forall x\ Q(x)$$
-> $$\exists x\ \bigl(P(x) \land Q(x)\bigr) \quad\not\equiv\quad \exists x\ P(x) \land \exists x\ Q(x)$$
-> Un solo contraejemplo alcanza para probar que dos fórmulas **no** son equivalentes — no hace falta revisar todos los dominios posibles, solo exhibir uno donde difieran.
+> **Error común — distribuir $\forall$ sobre $\lor$, o $\exists$ sobre $\land$.** En general no son equivalencias:
+>
+> $$\forall x\ \bigl(P(x) \lor Q(x)\bigr) \not\equiv \forall x\ P(x) \lor \forall x\ Q(x)$$
+>
+> $$\exists x\ \bigl(P(x) \land Q(x)\bigr) \not\equiv \exists x\ P(x) \land \exists x\ Q(x)$$
+>
+> Solo una dirección es válida: $\forall x\ P(x)\lor\forall x\ Q(x)\Rightarrow\forall x\ \bigl(P(x)\lor Q(x)\bigr)$ y $\exists x\ \bigl(P(x)\land Q(x)\bigr)\Rightarrow\exists x\ P(x)\land\exists x\ Q(x)$. Para la otra dirección basta **un** contraejemplo: un dominio y unos predicados donde los dos lados difieran.
 {: .warning }
 
-**Contraejemplo verificado.** Dominio $\lbrace 1,2\rbrace$, $par(x)$: *"x es par"*, $impar(x)$: *"x es impar"*.
+**Ejemplo resuelto (cálculo) — Bart y Milhouse.** Con $P(x)$: *"x aprobó el parcial"* y $Q(x)$: *"x aprobó el quiz"*, suponga un curso de **solo dos** estudiantes: Milhouse aprobó el parcial y no el quiz, y Bart aprobó el quiz y no el parcial.
 
-Para la primera fórmula: $par(1)\lor impar(1)$ es verdadero (impar), y $par(2)\lor impar(2)$ es verdadero (par) — así que $\forall x\ (par(x)\lor impar(x))$ es **verdadera** (todo entero es par o impar). Pero $\forall x\ par(x)$ es falsa ( $1$ no es par ), y $\forall x\ impar(x)$ es falsa ( $2$ no es impar ) — así que $\forall x\ par(x) \lor \forall x\ impar(x)$ es **falsa**. Verdadera $\neq$ falsa: no son equivalentes.
+| Frase | Valor | Fórmula |
+|:---|:---:|:---|
+| Todos aprobaron el parcial o el quiz | V: cada uno aprobó una de las dos | $\forall x\ \bigl(P(x)\lor Q(x)\bigr)$ |
+| Todos aprobaron el parcial, o todos aprobaron el quiz | F: Bart no aprobó el parcial y Milhouse no aprobó el quiz | $\forall x\ P(x)\lor\forall x\ Q(x)$ |
 
-Para la segunda fórmula, con el mismo dominio y predicados: $\exists x\ (par(x)\land impar(x))$ pregunta si *algún* entero es par y impar **a la vez** — nunca ocurre, así que es **falsa**. Pero $\exists x\ par(x)$ es verdadera ( $2$ ) y $\exists x\ impar(x)$ es verdadera ( $1$ ), así que $\exists x\ par(x) \land \exists x\ impar(x)$ es **verdadera**. Falsa $\neq$ verdadera: tampoco son equivalentes.
+Misma situación, valores distintos: el $\forall$ no se distribuye sobre el $\lor$.
 
-> **Para quien quiera ir más allá — Forma Normal Prenex.** Toda fórmula de lógica de predicados se puede reescribir en una forma equivalente donde *todos* los cuantificadores quedan al frente, seguidos de una fórmula sin cuantificadores — por ejemplo, $\forall x\ (P(x)\rightarrow\exists y\ Q(x,y))$ se puede reescribir como $\forall x\ \exists y\ (P(x)\rightarrow Q(x,y))$. Esa forma se llama **Forma Normal Prenex**, y es la que usan por dentro los demostradores automáticos de teoremas y los motores de resolución de restricciones (SAT/SMT solvers). No es necesaria para este curso — se menciona aquí solo como referencia, por si quiere profundizar (Rosen, ejercicios de la sección 1.4-1.5, o cualquier texto de lógica computacional).
-{: .note }
+**Ejemplo resuelto (cálculo) — con números, el $\exists$ sobre el $\land$.** Dominio $\lbrace 1,2\rbrace$, $par(x)$: *"x es par"*, $impar(x)$: *"x es impar"*. $\exists x\ (par(x)\land impar(x))$ pregunta si algún número del dominio es par e impar **a la vez**: ninguno lo es, así que es **falsa**. Pero $\exists x\ par(x)$ es verdadera ($2$) y $\exists x\ impar(x)$ es verdadera ($1$), así que $\exists x\ par(x)\land\exists x\ impar(x)$ es **verdadera**. Falsa frente a verdadera: no son equivalentes.
+
+<details markdown="1">
+<summary>Otro contraejemplo, con números: el $\forall$ sobre el $\lor$</summary>
+
+Con el mismo dominio $\lbrace 1,2\rbrace$ y los mismos predicados: $par(1)\lor impar(1)$ es verdadero (impar) y $par(2)\lor impar(2)$ es verdadero (par), así que $\forall x\ (par(x)\lor impar(x))$ es **verdadera**. Pero $\forall x\ par(x)$ es falsa ($1$ no es par) y $\forall x\ impar(x)$ es falsa ($2$ no es impar), así que $\forall x\ par(x)\lor\forall x\ impar(x)$ es **falsa**. Es el mismo fenómeno de Bart y Milhouse, con números.
+
+</details>
+
+**La tabla de equivalencias.** Lo visto en la Parte II y en esta Parte cabe en cinco filas:
+
+| Nombre | Equivalencia |
+|:---|:---|
+| Negación (De Morgan para cuantificadores) | $\neg\exists x\ P(x)\equiv\forall x\ \neg P(x)$ ; $\neg\forall x\ P(x)\equiv\exists x\ \neg P(x)$ |
+| Distribución del $\forall$ sobre la conjunción | $\forall x\ (P(x)\land Q(x))\equiv\forall x\ P(x)\land\forall x\ Q(x)$ |
+| Distribución del $\exists$ sobre la disyunción | $\exists x\ (P(x)\lor Q(x))\equiv\exists x\ P(x)\lor\exists x\ Q(x)$ |
+| Distribución con $Q$ sin la variable $x$ (dominio no vacío) | $\forall x\ (P(x)\land Q)\equiv\forall x\ P(x)\land Q$ ; $\exists x\ (P(x)\lor Q)\equiv\exists x\ P(x)\lor Q$ |
+| Conmutatividad del mismo tipo | $\forall x\ \forall y\ P(x,y)\equiv\forall y\ \forall x\ P(x,y)$ ; $\exists x\ \exists y\ P(x,y)\equiv\exists y\ \exists x\ P(x,y)$ |
+
+<details markdown="1">
+<summary>Para quien quiera ir más allá — la Forma Normal Prenex</summary>
+
+En un dominio no vacío, toda fórmula de la lógica de predicados se puede reescribir en una forma equivalente con *todos* los cuantificadores al frente, seguidos de una fórmula sin cuantificadores. Por ejemplo, $\forall x\ (P(x)\rightarrow\exists y\ Q(x,y))$ se puede reescribir como $\forall x\ \exists y\ (P(x)\rightarrow Q(x,y))$. Esa forma se llama **Forma Normal Prenex**, y la usan por dentro los demostradores automáticos de teoremas y los programas que resuelven restricciones lógicas. No hace falta para este curso; Rosen la trata en los ejercicios 50 y 51 de la §1.5.
+
+</details>
+
+**Su turno.** Con los mismos datos de Bart y Milhouse, compare $\exists x\ \bigl(P(x)\land Q(x)\bigr)$ con $\exists x\ P(x)\land\exists x\ Q(x)$. ¿Qué valor tiene cada una?
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+$\exists x\ (P(x)\land Q(x))$, *"alguien aprobó el parcial y el quiz"*, es **falsa**: Milhouse no aprobó el quiz y Bart no aprobó el parcial. $\exists x\ P(x)\land\exists x\ Q(x)$, *"alguien aprobó el parcial, y alguien aprobó el quiz"*, es **verdadera**: Milhouse y Bart. Es el mismo fenómeno de par e impar: el $\exists$ no se distribuye sobre el $\land$.
+
+</details>
+
+**Para fijar:** $\forall$ se distribuye sobre $\land$ y $\exists$ sobre $\lor$; al revés, solo una dirección vale, y un contraejemplo basta para refutar la otra.
 
 ---
 
-# Parte V — Ambigüedad en Lógica Formal
+# Parte V — Ambigüedad en lógica formal
 
-Volviendo al caso de apertura: la ambigüedad en lógica puede aparecer de tres formas distintas.
+*Lectura: unos 5 minutos.*
 
-> **Ambigüedad sintáctica.** Falta claridad en cómo se agrupan los operadores. Ejemplo: $p\lor q\land r$ — ¿es $(p\lor q)\land r$ o $p\lor(q\land r)$? (Se resuelve con la jerarquía de operadores de Clase 5, o con paréntesis.)
+Volviendo al caso de apertura: la frase del guía admite dos lecturas, y las dos son razonables. Eso tiene un nombre. Una expresión es **ambigua** cuando admite más de una interpretación válida, y para aclararla hace falta más contexto.
+
+En la vida diaria la ambigüedad es común y casi siempre se resuelve sola. La palabra *"perico"*, según la región, puede ser un ave, un café pequeño o unos huevos revueltos, y el contexto suele bastar para saber cuál. Con los requerimientos de un programa no es así. En la universidad, el enunciado de un ejercicio llega ya formalizado y un malentendido cuesta una nota; en la vida profesional, llega del cliente, en sus propias palabras, y un malentendido cuesta dinero, la reputación o el empleo. Por eso en matemáticas, en lógica y en computación se necesita que un enunciado se interprete **exactamente igual** cada vez que se lee.
+
+> **Tres tipos de ambigüedad.**
 >
-> **Ambigüedad de alcance.** No queda claro qué parte de la fórmula domina cada cuantificador — exactamente el problema de hoy: $\forall x\ \exists y\ P(x,y)$ y $\exists y\ \forall x\ P(x,y)$ tienen los mismos símbolos, pero no dicen lo mismo.
+> **Ambigüedad sintáctica.** Una fórmula sin paréntesis admite más de una forma de agrupar sus operadores. Ejemplo: $p\lor q\land r$, que puede leerse $(p\lor q)\land r$ o $p\lor(q\land r)$. Se resuelve con la jerarquía de los conectivos ([1.1]({{ '/lessons/mod1/clase1/' | relative_url }}), Parte IV), que pone $\land$ antes que $\lor$, o con paréntesis.
 >
-> **Ambigüedad semántica.** La misma estructura admite más de un significado según cómo se interprete el mundo. *"Todos los estudiantes leyeron un libro"* — ¿el mismo libro para todos, o cada quien el suyo? La estructura formal por sí sola no lo decide; hace falta el predicado exacto ( $\exists y\ \forall x\dots$ para "el mismo libro", $\forall x\ \exists y\dots$ para "cada quien el suyo" ).
+> **Ambigüedad de alcance.** Una oración con varios cuantificadores admite más de un orden entre ellos, y cada orden dice otra cosa. Ejemplo: *"Todos los estudiantes leyeron un libro"*: ¿el mismo libro para todos, $\exists y\ \forall x\ leyo(x,y)$, o cada quien el suyo, $\forall x\ \exists y\ leyo(x,y)$? Se resuelve fijando el orden de los cuantificadores: es el tema de la Parte II.
+>
+> **Ambigüedad semántica.** Un término admite más de un significado. Ejemplo: *"El banco está cerca del río"*: ¿la entidad financiera o el asiento? En símbolos, $banco(x)$ no tiene una interpretación fija hasta que se dice qué significa. Se resuelve fijando la interpretación (el dominio y el significado de cada predicado) antes de evaluar.
 {: .important }
 
-La lección de las tres es la misma: en matemáticas, lógica formal y ciencia de la computación necesitamos que un enunciado se interprete **exactamente igual** cada vez que se lee — precisamente lo que Mars Climate Orbiter, Ariane 5 y Hershey's no lograron garantizar.
+**Ejemplo resuelto (cálculo) — las dos lecturas de $p\lor q\land r$ no son equivalentes.** Basta una asignación en la que den valores distintos. Con $p=V$, $q=F$ y $r=F$:
+
+| Lectura | Evaluación | Resultado |
+|:---|:---|:---:|
+| $(p\lor q)\land r$ | $(V\lor F)\land F = V\land F$ | F |
+| $p\lor(q\land r)$ | $V\lor(F\land F) = V\lor F$ | V |
+
+Con la jerarquía de la 1.1, la fórmula sin paréntesis se lee de la segunda manera: $p\lor q\land r\equiv p\lor(q\land r)$.
+
+**Qué conviene observar.** En la ambigüedad de alcance, lo ambiguo es la **oración**, no las fórmulas: cada fórmula fija una sola lectura. Por eso traducir obliga a decidir, y la paráfrasis de la Parte III (*"todos tienen un libro que leyeron"*) es la forma de dejar escrita la decisión.
+
+> **Duda frecuente — ¿es fiel al enunciado la segunda lectura del guía?** Hay quien señala que la lectura 2 (un encargado distinto para cada detalle) no es del todo fiel a *"**hay una** persona que supervisa todo"*: para serlo, haría falta además una persona por encima de los encargados, que los supervise a ellos. Es una **tercera** interpretación, y en una fábrica real es la que más sentido tiene. La lección es la misma: una frase con *"hay una"* y *"todos"* no dice por sí sola cuál de las estructuras describe, y quien escribe la especificación tiene que decirlo.
+{: .note }
+
+Los tres casos del comienzo (la sonda, el cohete y el sistema de Hershey's) no fueron errores de lógica formal, sino supuestos que nadie dejó escritos. La lógica formal no evita esos errores por sí sola; lo que hace es obligar a escribir el supuesto, y un supuesto escrito se puede revisar.
+
+**Su turno.** Diga qué tipo de ambigüedad tiene cada expresión y cómo se resuelve.
+
+1. La fórmula $p\land q\lor r$.
+2. *"Todos los estudiantes tienen un tutor."*
+3. *"La planta está apagada."*
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+1. **Sintáctica**: puede agruparse $(p\land q)\lor r$ o $p\land(q\lor r)$. Con la jerarquía de la 1.1, $\land$ va primero: se lee $(p\land q)\lor r$. Con $p=F$, $q=F$ y $r=V$ las dos lecturas dan V y F, así que no son equivalentes.
+2. **De alcance**: ¿el mismo tutor para todos, $\exists y\ \forall x\ tutor(y,x)$, o cada estudiante el suyo, $\forall x\ \exists y\ tutor(y,x)$? Se resuelve fijando el orden de los cuantificadores.
+3. **Semántica**: *"planta"* puede ser una fábrica, un vegetal o un equipo eléctrico (una planta de energía). Se resuelve fijando qué significa el predicado antes de evaluar.
+
+</details>
+
+**Para fijar:** la ambigüedad sintáctica es de agrupación, la de alcance es de orden de los cuantificadores y la semántica es de significado de un término; cada una se resuelve dejando explícito lo que la frase deja abierto.
 
 ---
 
-# 📘 Ejercicios resueltos — Bloque 1: Verdad y falsedad con cuantificadores anidados
+# Parte VI — Decidir el valor de verdad con dos cuantificadores
 
-## Ejercicio 1 — Multiplicación, dominio $\mathbb{R}$
+*Lectura: unos 5 minutos.*
 
-Sea $U=\mathbb{R}$ y $P(x,y)$ el predicado $x\cdot y=0$. Determine el valor de verdad de las cuatro combinaciones.
+La [2.2]({{ '/lessons/mod2/clase7/' | relative_url }}), Parte V, enseñó a decidir el valor de una fórmula con un cuantificador: un testigo para el $\exists$, un contraejemplo para refutar el $\forall$. Con dos cuantificadores el método es el mismo, aplicado de afuera hacia adentro. Lo nuevo es que el testigo de adentro puede depender de la variable de afuera.
 
-**Paso 1 — $\forall x\ \forall y\ P(x,y)$.** Basta un contraejemplo: $x=1,y=1$ da $1\cdot 1=1\neq 0$. **Falsa.**
-
-**Paso 2 — $\forall x\ \exists y\ P(x,y)$.** Para cualquier $x$ fijo, elija $y=0$: $x\cdot 0=0$ siempre se cumple. **Verdadera** (el testigo $y=0$ funciona para todo $x$, aunque el cuantificador exterior sea $\forall$ ).
-
-**Paso 3 — $\exists x\ \forall y\ P(x,y)$.** Elija $x=0$: $0\cdot y=0$ para todo $y$. **Verdadera**, con testigo $x=0$.
-
-**Paso 4 — $\exists x\ \exists y\ P(x,y)$.** Basta un par: $(x,y)=(0,0)$. **Verdadera.**
-
-## Ejercicio 2 — Multiplicación, otra constante
-
-Sea $U=\mathbb{R}$ y $P(x,y)$ el predicado $x\cdot y=1$.
-
-**Paso 1 — $\forall x\ \forall y\ P(x,y)$.** Contraejemplo $x=1,y=2$: $2\neq 1$. **Falsa.**
-
-**Paso 2 — $\forall x\ \exists y\ P(x,y)$.** Para casi todo $x$ existe $y=1/x$. Pero para $x=0$: no hay ningún $y$ tal que $0\cdot y=1$ (siempre da $0$ ). Un solo $x$ sin testigo basta para refutar el $\forall$ exterior. **Falsa.**
-
-**Paso 3 — $\exists x\ \forall y\ P(x,y)$.** ¿Hay un $x$ que funcione con *todo* $y$? Con $y=0$, $x\cdot 0=0\neq 1$ sin importar $x$. Ningún $x$ pasa esa prueba. **Falsa.**
-
-**Paso 4 — $\exists x\ \exists y\ P(x,y)$.** Testigo $x=y=1$: $1\cdot 1=1$. **Verdadera.**
-
-## Ejercicio 3 — Cuando el orden no importa (mismo tipo de cuantificador)
-
-Sea $P(x,y)$ el predicado $x+y=y+x$ (conmutatividad), dominio $\mathbb{R}$. ¿Son equivalentes $\forall x\ \forall y\ P(x,y)$ y $\forall y\ \forall x\ P(x,y)$?
-
-**Paso único.** Ambas exigen que la igualdad se cumpla para **todas** las parejas del dominio, sin importar en qué orden se recorran — recorrer "primero todo x, luego todo y" o "primero todo y, luego todo x" cubre exactamente el mismo conjunto de parejas. Como vimos en la nota de la Parte II.1, cuando ambos cuantificadores son del mismo tipo, el orden es intercambiable. Ambas son **verdaderas** (la suma de reales siempre conmuta), y $\forall x\forall y\ P(x,y)\equiv\forall y\forall x\ P(x,y)$.
-
-## Ejercicio 4 — Inverso aditivo, el orden sí importa
-
-Sea $Q(x,y)$ el predicado $x+y=0$, dominio $\mathbb{R}$. Compare $\forall x\ \exists y\ Q(x,y)$ con $\exists y\ \forall x\ Q(x,y)$.
-
-**Paso 1 — $\forall x\ \exists y\ Q(x,y)$.** Para cada $x$, el testigo $y=-x$ siempre existe en $\mathbb{R}$ y cumple $x+(-x)=0$. **Verdadera.**
-
-**Paso 2 — $\exists y\ \forall x\ Q(x,y)$.** ¿Hay un único $y$ que sea el inverso de *todo* $x$ a la vez? Si $y$ sirviera para $x=6$, tendría que ser $y=-6$; pero ese mismo $y=-6$ no sirve para $x=1$ ( $1+(-6)=-5\neq0$ ). Ningún $y$ fijo funciona para todos los $x$. **Falsa.**
-
-**Conclusión.** $\forall x\ \exists y\ Q(x,y)\not\equiv\exists y\ \forall x\ Q(x,y)$ — el mismo predicado, verdadero con un orden y falso con el otro.
-
-## Ejercicio 5 — Tres variables, propiedad de clausura
-
-Sea $Q(x,y,z)$ el predicado $x+y=z$, dominio $\mathbb{R}$. Compare $\forall x\ \forall y\ \exists z\ Q(x,y,z)$ con $\exists z\ \forall x\ \forall y\ Q(x,y,z)$.
-
-**Paso 1 — $\forall x\ \forall y\ \exists z\ Q(x,y,z)$.** Para cualquier par $(x,y)$, el testigo $z=x+y$ existe en $\mathbb{R}$ (propiedad de clausura de la suma). **Verdadera.**
-
-**Paso 2 — $\exists z\ \forall x\ \forall y\ Q(x,y,z)$.** ¿Hay un único $z$ que sea la suma de *cualquier* par $(x,y)$? Con $x=2,y=3$ se necesitaría $z=5$; con $x=-2,y=3$ se necesitaría $z=1$. Ningún $z$ fijo sirve para ambos pares. **Falsa.**
-
----
-
-# 📘 Ejercicios resueltos — Bloque 2: Traducción con cuantificadores anidados
-
-## Ejercicio 6 — Computadores y amistad
-
-Dominio: estudiantes de una escuela. $C(x)$: *"x tiene un computador"*, $F(x,y)$: *"x y y son amigos"*. Traduzca a lenguaje natural: $\forall x\ \bigl(C(x)\lor\exists y\ (C(y)\land F(x,y))\bigr)$.
-
-**Paso 1 — Leer el cuantificador exterior.** Para cada estudiante $x$ de la escuela...
-
-**Paso 2 — Leer la disyunción.** ...$x$ tiene un computador, **o** existe un $y$ tal que $y$ tiene un computador y $x$ es amigo de $y$.
-
-**Paso 3 — Reescribir en lenguaje natural fluido.** *"Cada estudiante de la escuela tiene un computador, o tiene un amigo que tiene un computador."*
-
-## Ejercicio 7 — Amigos que no son amigos entre sí
-
-Mismo dominio y $F(x,y)$ del Ejercicio 6, agregando una tercera variable $z$. Traduzca: $\exists x\ \forall y\ \forall z\ \bigl(F(x,y)\land F(x,z)\land y\neq z \rightarrow \neg F(y,z)\bigr)$.
-
-**Paso 1 — Leer el cuantificador exterior.** Existe un estudiante $x$ tal que...
-
-**Paso 2 — Leer la implicación interna.** ...para cualesquiera estudiantes $y$ y $z$: si $x$ es amigo de $y$, $x$ es amigo de $z$, y $y\neq z$, entonces $y$ y $z$ **no** son amigos entre sí.
-
-**Paso 3 — Reescribir en lenguaje natural fluido.** *"Hay un estudiante cuyos amigos no son amigos entre sí."*
-
-> **Un caso límite que vale la pena notar.** Si $x$ no tiene ningún amigo, la fórmula $\forall y\ \forall z\ (\dots\rightarrow\dots)$ es **verdadera por vacuidad** — no hay ningún par de amigos de $x$ que pueda violar la condición, así que la implicación nunca se pone a prueba. Un estudiante sin amigos técnicamente satisface *"tiene amigos que no son amigos entre sí"*, aunque la lectura intuitiva de la frase sugiera lo contrario. Para excluir ese caso habría que agregar $\exists y\ \exists z\ (F(x,y)\land F(x,z)\land y\neq z)$ como condición adicional — exigir que existan al menos dos amigos distintos.
-{: .note }
-
-## Ejercicio 8 — De lenguaje natural a lógica, con condición implícita
-
-Traduzca: *"Si una persona es mujer y es madre, entonces esa persona es la madre de alguien."* Dominio: todas las personas.
-
-**Paso 1 — Definir predicados, con cuidado de no repetir la conclusión en la premisa.** $mujer(x)$: *"x es mujer"*; $esMadre(x)$: *"x tiene registrado el estado civil/parental de madre"* (aquí se trata como un dato atómico dado, sin descomponerlo todavía en "es madre de alguien en particular"); $madreDe(x,y)$: *"x es madre de y"*.
-
-> Si $esMadre(x)$ se hubiera definido directamente como "x es madre de alguien", la traducción sería casi tautológica: el antecedente ya contendría la conclusión, y la implicación no diría nada nuevo. Por eso aquí $esMadre(x)$ se trata como una etiqueta atómica independiente (un dato dado, no derivado) — así la implicación sí aporta algo real: pasa de una etiqueta general a la existencia concreta de al menos un hijo o hija.
-{: .note }
-
-**Paso 2 — Identificar la estructura: "si... entonces" es forma A, con un existencial en el consecuente.**
-
-$$\forall x\ \Bigl(mujer(x)\land esMadre(x) \rightarrow \exists y\ madreDe(x,y)\Bigr)$$
-
-## Ejercicio 9 — Unicidad anidada: "todos tienen un único mejor amigo"
-
-Dominio: todas las personas. $B(x,y)$: *"y es el mejor amigo de x"*. Traduzca *"todos tienen un único mejor amigo"*.
-
-**Paso 1 — Reconocer el patrón "para cada uno, exactamente uno".** Esto combina el $\forall$ de hoy con el $\exists!$ de Clase 8.
-
-**Solución 1 — con el cuantificador de unicidad directamente.**
-
-$$\forall x\ \exists!\ y\ B(x,y)$$
-
-**Solución 2 — expandiendo $\exists!$ con las herramientas de Clase 8, dentro del alcance del $\forall x$ de hoy.**
-
-$$\forall x\ \exists y\ \Bigl(B(x,y) \land \forall z\ \bigl(z\neq y \rightarrow \neg B(x,z)\bigr)\Bigr)$$
-
-> **Una tentación que no funciona.** Podría parecer que $\forall x\ \exists y\ \exists z\ \bigl(B(x,y)\land B(x,z)\land z=y\bigr)$ también expresa unicidad, por el aire de "dos variables que terminan siendo iguales". Pero no es así: basta con que $x$ tenga **un solo** mejor amigo (llamémoslo $y_0$ ) para satisfacer la fórmula tomando $y=z=y_0$ — la fórmula nunca llega a comparar $y_0$ contra un *segundo* candidato distinto, así que no descarta que existan más. La unicidad genuina exige, como en la Solución 2, cuantificar sobre un tercer nombre ( $z$ ) e **impedir explícitamente** que sea distinto de $y$ mientras también cumple $B(x,z)$ — no simplemente igualarlos por definición.
-{: .warning }
-
----
-
-# 📘 Ejercicios resueltos — Bloque 3: Repaso aplicado (los que usted ya resolvió)
-
-## Ejercicio 10 — El predicado de los correos electrónicos
-
-Sea $Q(x,y)$: *"x ha enviado un correo electrónico a y"*, con dominio los estudiantes de Discretas 1. Traduzca a lenguaje natural cada expresión.
-
-**(a) $\exists x\ \exists y\ Q(x,y)$.** Existe al menos un estudiante que le envió un correo a algún otro estudiante del curso (posiblemente a sí mismo, si nada lo impide).
-
-**(b) $\exists x\ \forall y\ Q(x,y)$.** Existe un estudiante que le envió un correo a **todos** los estudiantes del curso.
-
-**(c) $\forall x\ \exists y\ Q(x,y)$.** Todos los estudiantes del curso enviaron al menos un correo a algún estudiante del curso — no necesariamente al mismo.
-
-**(d) $\forall y\ \exists x\ Q(x,y)$.** Todo estudiante recibió al menos un correo de algún estudiante del curso.
-
-**(e) $\forall y\ \forall x\ Q(x,y)$.** Todos los estudiantes le enviaron un correo a todos los estudiantes del curso — sin excepción.
-
-> Compare (c) y (b): ambas usan $\exists$ y $\forall$, pero en orden distinto y con papeles distintos. (b) exige un **remitente universal** (uno solo, que le escribió a todos); (c) exige que **cada quien** haya escrito al menos un correo, sin exigir que sea el mismo destinatario. Son, otra vez, el mismo par de símbolos con distinto orden y distinto significado.
-{: .note }
-
-## Ejercicio 11 — El inverso aditivo, formalizado
-
-Exprese en lenguaje formal: *"cada número real tiene un inverso"* (aditivo).
-
-**Paso 1 — Definir el predicado con precisión.** $P(x,y)$ es el predicado $x+y=0$ — la definición misma de inverso aditivo.
-
-**Paso 2 — Formalizar.**
-
-$$\forall x\ \exists y\ \bigl(x+y=0\bigr)$$
-
-Ya verificamos en el Ejercicio 4 que esta afirmación es verdadera sobre $\mathbb{R}$, y que invertir el orden de los cuantificadores la vuelve falsa.
-
-## Ejercicio 12 — Interpretar una expresión ya formalizada
-
-Diga con palabras qué significa $\forall x\ \forall y\ \bigl((x>0)\land(y>0)\rightarrow xy>0\bigr)$.
-
-**Paso 1 — Leer los dos cuantificadores universales y la implicación.** Para todo número real $x$ y para todo número real $y$: si $x$ es positivo y $y$ es positivo, entonces el producto $xy$ es positivo.
-
-**Paso 2 — Reconocer la ley que describe.** Es la ley de los signos para la multiplicación: el producto de dos números positivos cualesquiera es siempre positivo.
-
-## Ejercicio 13 — Hay una mujer que ha volado en todas las aerolíneas del mundo
-
-Use cuantificadores para expresar: *"Hay una mujer que ha tomado un vuelo en todas las aerolíneas del mundo."*
-
-**Paso 1 — Identificar que hay dos tipos de objetos distintos.** Personas (para las que preguntamos si son mujeres) y aerolíneas (sobre las que se cuantifica "todas"). Dominio único = todas las entidades relevantes (personas y aerolíneas), restringido con predicados.
-
-**Paso 2 — Definir predicados.** $mujer(x)$: *"x es mujer"*; $aerolinea(y)$: *"y es una aerolínea"*; $volo(x,y)$: *"x ha tomado un vuelo en la aerolínea y"*.
-
-**Paso 3 — Reconocer la estructura: "hay una S que P" es forma I (existencial + conjunción); "todas las aerolíneas" dentro de eso es forma A (universal + implicación), anidada dentro del existencial.**
-
-$$\exists x\ \Bigl(mujer(x) \land \forall y\ \bigl(aerolinea(y) \rightarrow volo(x,y)\bigr)\Bigr)$$
-
-> **Antes de continuar, pregúntese.** ¿Por qué la parte de "aerolínea" usa $\rightarrow$ y no $\land$, mientras que la parte de "mujer" sí usa $\land$?
+> **Estrategia — decidir el valor de dos cuantificadores anidados.**
 >
-> <details markdown="1"><summary>Ver respuesta</summary>
->
-> Porque son formas aristotélicas distintas, ancladas en cuantificadores distintos. *"Mujer"* está bajo un $\exists$ ("existe **una** que..."), y $\exists$ se empareja con $\land$ (forma I). *"Aerolínea"* está bajo un $\forall$ anidado ("...voló en **todas** las..."), y $\forall$ se empareja con $\rightarrow$ (forma A): no decimos que $y$ sea aerolínea Y que $x$ voló en ella para **cada** $y$ del dominio entero (eso exigiría que absolutamente todo objeto del universo fuera aerolínea) — decimos que **si** $y$ es aerolínea, **entonces** $x$ voló en ella.
->
-> </details>
+> 1. **Lea de afuera hacia adentro.** El cuantificador de afuera dice qué se recorre primero.
+> 2. **Con $\forall x\ \exists y$:** para cada $x$, busque un testigo $y$. El testigo **puede depender de $x$**; si lo escribe en función de $x$ (por ejemplo, $y=x+1$), queda probado para todos los $x$ a la vez.
+> 3. **Con $\exists y\ \forall x$:** busque **un solo** $y$, fijo, y pruébelo contra todos los $x$. Si cada candidato falla con algún $x$, la fórmula es falsa.
+> 4. **Para refutar,** niegue la fórmula (2.2, Parte IV) y muestre un testigo de la negación. Por ejemplo, $\neg\ \forall x\ \exists y\ P(x,y)\equiv\exists x\ \forall y\ \neg P(x,y)$: basta **un** $x$ para el que ningún $y$ sirva.
+> 5. **Con $\forall\forall$ y con $\exists\exists$,** como con uno solo: un par que falle refuta el primero; un par que cumpla prueba el segundo.
 {: .tip }
 
+La tabla resume cuándo es verdadera y cuándo es falsa cada combinación. Las filas van en el orden de la tabla de las seis combinaciones de la Parte II; la columna «falsa» es siempre la negación de la fórmula.
+
+| Es verdadera cuando… | Es falsa cuando… | Fórmula |
+|:---|:---|:---|
+| todo par $(x,y)$ cumple | algún par no cumple | $\forall x\ \forall y\ P(x,y)$ |
+| algún par cumple | ningún par cumple | $\exists x\ \exists y\ P(x,y)$ |
+| para cada $x$ hay un $y$ que cumple | hay un $x$ para el que ningún $y$ cumple | $\forall x\ \exists y\ P(x,y)$ |
+| hay un $y$ que cumple con todos los $x$ | para cada $y$ hay un $x$ que no cumple | $\exists y\ \forall x\ P(x,y)$ |
+| hay un $x$ que cumple con todos los $y$ | para cada $x$ hay un $y$ que no cumple | $\exists x\ \forall y\ P(x,y)$ |
+| para cada $y$ hay un $x$ que cumple | hay un $y$ para el que ningún $x$ cumple | $\forall y\ \exists x\ P(x,y)$ |
+
+**Ejemplo resuelto (cálculo) — siempre hay un número mayor.** Dominio $\mathbb{N}$, $P(x,y)$: $y>x$.
+
+- $\forall x\ \exists y\ (y>x)$: para cada $x$, el testigo $y=x+1$ cumple $x+1>x$. El testigo depende de $x$, y eso está permitido. **Verdadera.**
+- $\exists y\ \forall x\ (y>x)$: pediría un número mayor que todos los naturales a la vez. Para cualquier candidato $y$, el propio $x=y$ falla, porque $y>y$ es falso. **Falsa.**
+
+Mismo predicado, mismos cuantificadores, otro orden y otro valor.
+
+**Ejemplo resuelto (justificación) — "cada número real tiene un inverso".** La frase no dice si el inverso es aditivo o multiplicativo, y el resultado cambia. En $\mathbb{R}$:
+
+| Paso | Afirmación | Razón |
+|:---:|:---|:---|
+| 1 | $\forall x\ \exists y\ (x+y=0)$ es verdadera | Para cada $x$, el testigo $y=-x$ cumple $x+(-x)=0$ |
+| 2 | $\forall x\ \exists y\ (x\cdot y=1)$ es falsa | Para $x=0$ no hay ningún $y$: $0\cdot y=0\neq 1$. Un solo $x$ sin testigo refuta el $\forall$ |
+| 3 | $\forall x\ \bigl(x\neq 0\rightarrow\exists y\ (x\cdot y=1)\bigr)$ es verdadera | Para cada $x\neq 0$, el testigo $y=1/x$ cumple; con $x=0$ el condicional es verdadero |
+| 4 | $\exists y\ \forall x\ (x+y=0)$ es falsa | Si $y$ sirviera para $x=6$, sería $y=-6$; pero $1+(-6)=-5\neq 0$. Ningún $y$ fijo sirve para todos los $x$ |
+{: .tabla-razon }
+
+Al traducir *"inverso"*, deje explícito cuál usa. El paso 4 es el error de invertir el orden de la Parte II, con números.
+
+**Ejemplo resuelto (cálculo) — las cuatro combinaciones de $x\cdot y=0$.** Dominio $\mathbb{R}$.
+
+- $\forall x\ \forall y\ (x\cdot y=0)$: el par $(1,1)$ da $1\neq 0$. **Falsa.**
+- $\forall x\ \exists y\ (x\cdot y=0)$: para cada $x$, el testigo $y=0$ cumple $x\cdot 0=0$. **Verdadera.**
+- $\exists x\ \forall y\ (x\cdot y=0)$: el testigo $x=0$ cumple $0\cdot y=0$ para todo $y$. **Verdadera.**
+- $\exists x\ \exists y\ (x\cdot y=0)$: basta el par $(0,0)$. **Verdadera.**
+
+Aquí $\exists x\ \forall y$ también es verdadera: el orden no siempre cambia el valor. Lo que no se puede es suponer que no lo cambia.
+
+<details markdown="1">
+<summary>Más ejemplos resueltos: otra constante, el mismo tipo y tres variables</summary>
+
+**$x\cdot y=1$ en $\mathbb{R}$.** $\forall x\ \forall y$ es falsa: el par $(1,2)$ da $2\neq 1$. $\forall x\ \exists y$ es falsa: para $x=0$ no hay testigo. $\exists x\ \forall y$ es falsa: con $y=0$, $x\cdot 0=0\neq 1$ para cualquier $x$. $\exists x\ \exists y$ es verdadera: el par $(1,1)$.
+
+**Cuando el orden no importa.** Con $P(x,y)$: $x+y=y+x$ en $\mathbb{R}$, $\forall x\ \forall y\ P(x,y)$ y $\forall y\ \forall x\ P(x,y)$ recorren exactamente los mismos pares, así que son equivalentes. Las dos son verdaderas, porque la suma de reales conmuta.
+
+**Tres variables.** Con $Q(x,y,z)$: $x+y=z$ en $\mathbb{R}$, $\forall x\ \forall y\ \exists z\ Q(x,y,z)$ es verdadera: para cada par, el testigo $z=x+y$ existe (la suma es cerrada en $\mathbb{R}$). En cambio, $\exists z\ \forall x\ \forall y\ Q(x,y,z)$ es falsa: el par $(2,3)$ pide $z=5$ y el par $(-2,3)$ pide $z=1$, y ningún $z$ fijo da las dos.
+
+</details>
+
+**Su turno.** Dominio $\mathbb{Z}$, $P(x,y)$: $y<x$. Decida el valor de $\forall x\ \exists y\ (y<x)$ y de $\exists y\ \forall x\ (y<x)$.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+$\forall x\ \exists y\ (y<x)$ es **verdadera**: para cada $x$, el testigo $y=x-1$ cumple $x-1<x$, y $x-1$ es un entero. $\exists y\ \forall x\ (y<x)$ es **falsa**: un $y$ así sería menor que todos los enteros, incluido él mismo, y $y<y$ es falso. Es el espejo del ejemplo de $y>x$ en $\mathbb{N}$.
+
+</details>
+
+**Para fijar:** con $\forall x\ \exists y$ el testigo puede cambiar con $x$; con $\exists y\ \forall x$ tiene que ser **el mismo** para todos; para refutar, se busca un testigo de la negación.
+
 ---
 
-# 🐔 Expediente Gallinero — El reporte, esta vez completo
+# Parte VII — De la fórmula a la frase
 
-*Este bloque aplica — no explica — los conceptos ya vistos. Toda la teoría quedó atrás; aquí solo se usa.*
+*Lectura: unos 5 minutos.*
 
-Volvamos al ingeniero y a la pregunta pendiente del jefe. Universo de pollos: $U_{pollo}=\lbrace P1,\dots,P8\rbrace$ (ya conocido). Se agrega ahora el universo de técnicos: $U_{tec}=\lbrace T1,T2,T3\rbrace$, y el predicado $tecnico(y,x)$: *"el técnico y da mantenimiento al pollo x"*.
+Leer una fórmula con varios cuantificadores es el camino inverso de la Parte III: de afuera hacia adentro, un cuantificador a la vez, y al final una frase fluida que diga lo mismo. Leer de vuelta es también el último paso de la Estrategia de la Parte III: así se comprueba una traducción.
 
-El ingeniero se da cuenta de que la pregunta del jefe en realidad son **tres** preguntas distintas, no una:
+**Ejemplo resuelto (modelado) — los correos del curso.** Sea $Q(x,y)$: *"x le ha enviado un correo electrónico a y"*, con dominio los estudiantes del curso de Discretas 1. Diga con palabras qué afirma cada fórmula.
+
+- **(a) $\exists x\ \exists y\ Q(x,y)$.** Al menos un estudiante le envió un correo a algún estudiante del curso (posiblemente a sí mismo, si nada lo impide).
+- **(b) $\exists x\ \forall y\ Q(x,y)$.** Hay un estudiante que les envió un correo a **todos** los estudiantes del curso.
+- **(c) $\forall x\ \exists y\ Q(x,y)$.** Cada estudiante le envió un correo a por lo menos un estudiante del curso, no necesariamente al mismo.
+- **(d) $\forall y\ \exists x\ Q(x,y)$.** Cada estudiante recibió por lo menos un correo de algún estudiante del curso.
+- **(e) $\forall y\ \forall x\ Q(x,y)$.** Todos les enviaron un correo a todos, sin excepción.
+
+**Qué conviene observar.** (b) y (c) usan los mismos dos cuantificadores en orden distinto. (b) pide un **remitente universal**: al menos uno, el mismo para todos los destinatarios; (c) pide que cada quien haya escrito al menos un correo, a quien sea. En (d), la variable del $\forall$ es la del destinatario: por eso la frase habla de quien **recibe**.
+
+**Ejemplo resuelto (modelado) — una ley de los signos.** Diga con palabras qué afirma $\forall x\ \forall y\ \bigl((x>0)\land(y>0)\rightarrow xy>0\bigr)$, en $\mathbb{R}$.
+
+- **Paso 1 — Leer los cuantificadores y el condicional.** Para todo real $x$ y todo real $y$: si $x$ es positivo y $y$ es positivo, entonces $xy$ es positivo.
+- **Paso 2 — Decirlo en una frase.** *"El producto de dos números positivos es positivo."* Es una de las leyes de los signos de la multiplicación.
+
+**Ejemplo resuelto (modelado) — computadores y amistad.** Dominio: los estudiantes de una escuela; $C(x)$: *"x tiene un computador"*; $F(x,y)$: *"x y y son amigos"*. Diga con palabras qué afirma $\forall x\ \bigl(C(x)\lor\exists y\ (C(y)\land F(x,y))\bigr)$.
+
+- **Paso 1 — El cuantificador de afuera.** Para cada estudiante $x$…
+- **Paso 2 — La disyunción.** …$x$ tiene un computador, **o** existe un $y$ que tiene un computador y es amigo de $x$.
+- **Paso 3 — Decirlo en una frase.** *"Cada estudiante de la escuela tiene un computador o tiene un amigo que lo tiene."*
+
+> **Duda frecuente — si la frase habla de más de dos individuos, ¿hacen falta más variables?** Sí: una variable por cada individuo que haya que nombrar por separado. Y dos variables distintas no nombran, por sí solas, objetos distintos: $y$ y $z$ pueden tomar el mismo valor. Si la frase exige que sean distintos, la fórmula lo dice con $y\neq z$, como en el ejemplo siguiente.
+{: .note }
+
+**Ejemplo resuelto (modelado) — amigos que no son amigos entre sí.** Con el mismo dominio y $F(x,y)$, diga con palabras qué afirma
+
+$$\exists x\ \forall y\ \forall z\ \bigl(F(x,y)\land F(x,z)\land y\neq z\rightarrow\neg F(y,z)\bigr)$$
+
+- **Paso 1 — El cuantificador de afuera.** Existe un estudiante $x$ tal que…
+- **Paso 2 — El condicional de adentro.** …para cualesquiera estudiantes $y$ y $z$: si $x$ es amigo de los dos y $y\neq z$, entonces $y$ y $z$ **no** son amigos entre sí.
+- **Paso 3 — Decirlo en una frase.** *"Hay un estudiante cuyos amigos no son amigos entre sí."*
+
+> **Error común — leer *"cuyos amigos…"* como si exigiera que tenga amigos. Un caso límite que vale la pena notar.** Si $x$ tiene menos de dos amigos (ninguno o uno solo), no hay ningún par $y\neq z$ de amigos suyos, así que el antecedente del condicional nunca se cumple y $\forall y\ \forall z\ (\dots\rightarrow\dots)$ es **verdadera por vacuidad**. Un estudiante con menos de dos amigos satisface la fórmula, aunque la lectura intuitiva de la frase sugiera otra cosa. Para excluir ese caso hay que agregar la condición $\exists y\ \exists z\ \bigl(F(x,y)\land F(x,z)\land y\neq z\bigr)$: que existan al menos dos amigos distintos.
+{: .warning }
+
+**Su turno.** Con los correos del curso, diga con palabras qué afirma $\exists y\ \forall x\ Q(x,y)$, el caso que no estaba en la lista.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+*"Hay un estudiante que recibió un correo de todos los estudiantes del curso."* El $\exists$ de afuera fija un destinatario $y$, el mismo para todos, y el $\forall x$ recorre a los remitentes. Compare con (d): allí cada estudiante recibió algún correo, cada quien de alguien; aquí hay un **destinatario universal**.
+
+</details>
+
+**Para fijar:** se lee de afuera hacia adentro y se termina con una frase fluida; un $\forall$ sobre un condicional que nunca se dispara es verdadero por vacuidad.
+
+---
+
+# Parte VIII — De la frase a la fórmula
+
+*Lectura: unos 6 minutos.*
+
+Esta Parte aplica la Estrategia de la Parte III a frases más largas, con dos tipos de objetos, con funciones y con unicidad.
+
+**Ejemplo resuelto (modelado) — Ricardo Corazón de León y el rey Juan.** Ricardo Corazón de León fue rey de Inglaterra de 1189 a 1199; su hermano menor, Juan, reinó de 1199 a 1216. Suponga que un juglar dice ciertas cosas sobre los reyes, y que hay que escribirlas en lógica de predicados. El ejemplo está adaptado de Russell y Norvig, *Artificial Intelligence: A Modern Approach*.
+
+**Paso 1 — El diccionario.**
+
+- **Universo:** dos tipos de objetos, las personas (Ricardo, Juan, Robin Hood…) y las cosas (la corona, las piernas…).
+- **Constantes:** $Ricardo$, $Juan$, $Corona$.
+- **Predicados:** $King(x)$: *"x es rey"*; $Person(x)$: *"x es una persona"*; $Brother(x,y)$: *"x es hermano de y"*; $Wears(x,y)$: *"x lleva puesto y"*; $OnHead(x,y)$: *"x tiene y sobre su cabeza"*; $IsCrown(y)$: *"y es una corona"*; y otros como $Broken(x)$: *"x está roto"*.
+- **Función:** $LeftLeg(x)$: *"la pierna izquierda de x"*.
+
+Una función no es un predicado: $LeftLeg(Ricardo)$ es un **objeto** (una pierna), no algo verdadero o falso; $Broken(LeftLeg(Ricardo))$ sí es una proposición. Es la tabla de tipos de la [2.1]({{ '/lessons/mod2/clase6/' | relative_url }}), Parte V.
+
+**Paso 2 — Las frases con cuantificadores.** Los enunciados 1 a 7, sin cuantificadores, van plegados al final del ejemplo.
+
+| # | Lo que dice el juglar | Fórmula |
+|:---:|:---|:---|
+| 8 | Todo rey es una persona | $\forall x\ \bigl(King(x)\rightarrow Person(x)\bigr)$ |
+| 9 | El hermano de un rey es un rey | $\forall x\ \forall y\ \bigl(Brother(x,y)\land King(y)\rightarrow King(x)\bigr)$ |
+| 10 | Si alguien lleva puesta la corona, entonces es rey | $\forall x\ \bigl(Wears(x,Corona)\rightarrow King(x)\bigr)$ |
+| 11 | Todo el que tiene la corona sobre su cabeza es rey | $\forall x\ \bigl(OnHead(x,Corona)\rightarrow King(x)\bigr)$ |
+
+**Paso 3 — Leer de vuelta.**
+
+- **El 9** tiene dos cuantificadores del mismo tipo: $\forall x\ \forall y$ se puede escribir $\forall y\ \forall x$ sin cambiar nada (Parte II).
+- **El 10** dice *"alguien"*, pero se traduce con $\forall$. Dentro de un *"si…, entonces…"*, *"alguien"* significa *"cualquiera que"*: la frase pone una condición que se aplica a todos. Con $\exists$, $\exists x\ \bigl(Wears(x,Corona)\rightarrow King(x)\bigr)$ sería verdadera apenas hubiera **una** persona sin la corona, porque para ella el condicional es verdadero. Es el mismo error de los cachivaches de la [2.2]({{ '/lessons/mod2/clase7/' | relative_url }}), Parte VII.
+- **El 11** se puede escribir también así:
+
+  $$\begin{array}{l}
+  \forall x\ \forall y\ \bigl(IsCrown(y)\land OnHead(x,y) \\
+  \quad\rightarrow King(x)\bigr)
+  \end{array}$$
+
+  Pero esa fórmula dice otra cosa: *"todo el que tiene **una** corona sobre su cabeza es rey"*. Las dos versiones no son equivalentes en general. Si $IsCrown(Corona)$ es verdadera, la segunda implica la primera; al revés no, porque podría haber otra corona sobre la cabeza de alguien que no es rey.
+
+<details markdown="1">
+<summary>Los enunciados 1 a 7 del juglar, sin cuantificadores</summary>
+
+| # | Lo que dice el juglar | Fórmula |
+|:---:|:---|:---|
+| 1 | Ricardo es un rey | $King(Ricardo)$ |
+| 2 | Juan es una persona | $Person(Juan)$ |
+| 3 | Juan es hermano de Ricardo | $Brother(Juan,Ricardo)$ |
+| 4 | Juan traicionó a Ricardo | $Betrayed(Juan,Ricardo)$ |
+| 5 | Ricardo lleva puesta la corona | $Wears(Ricardo,Corona)$ |
+| 6 | Juan es malvado y codicioso | $Evil(Juan)\land Greedy(Juan)$ |
+| 7 | La pierna izquierda de Ricardo está rota | $Broken(LeftLeg(Ricardo))$ |
+
+</details>
+
+**Ejemplo resuelto (modelado) — "todos tienen un único mejor amigo".** Dominio: las personas; $B(x,y)$: *"y es el mejor amigo de x"*.
+
+- **Paso 1 — Reconocer el patrón.** *"Para cada uno, exactamente uno"*: un $\forall$ con un $\exists!$ dentro de su alcance.
+- **Paso 2 — Con el cuantificador de unicidad.** $\forall x\ \exists!\ y\ B(x,y)$.
+- **Paso 3 — Sin el atajo**, expandiendo $\exists!$ como en la [2.2]({{ '/lessons/mod2/clase7/' | relative_url }}), Parte I, dentro del alcance del $\forall x$:
+
+$$\forall x\ \exists y\ \Bigl(B(x,y)\land\forall z\ \bigl(z\neq y\rightarrow\neg B(x,z)\bigr)\Bigr)$$
+
+> **Error común — una tentación que no funciona.** Podría parecer que $\forall x\ \exists y\ \exists z\ \bigl(B(x,y)\land B(x,z)\land z=y\bigr)$ también expresa unicidad, por el aire de "dos variables que terminan siendo iguales". No es así: basta que $x$ tenga un mejor amigo $y_0$ para cumplirla con $y=z=y_0$, y la fórmula nunca compara a $y_0$ con un **segundo** candidato distinto, así que no descarta que existan más. La unicidad exige, como en el Paso 3, un tercer nombre $z$ y la condición explícita de que todo $z$ distinto de $y$ **no** cumpla $B(x,z)$.
+{: .warning }
+
+**Ejemplo resuelto (modelado) — una mujer que ha volado en todas las aerolíneas.** Escriba *"Hay una mujer que ha tomado un vuelo en todas las aerolíneas del mundo."*
+
+- **Paso 1 — Universo y diccionario.** Hay dos tipos de objetos, personas y aerolíneas, en un solo universo que se filtra con predicados: $mujer(x)$: *"x es mujer"*; $aerolinea(y)$: *"y es una aerolínea"*; $volo(x,y)$: *"x ha tomado un vuelo en la aerolínea y"*.
+- **Paso 2 — Paráfrasis.** *"Existe un x que es mujer y tal que, para cada y, si y es una aerolínea, entonces x voló en y."*
+- **Paso 3 — De afuera hacia adentro.** *"Hay una que…"* es forma I ($\exists$ con $\land$); *"todas las aerolíneas"*, dentro de ella, es forma A ($\forall$ con $\rightarrow$):
+
+$$\exists x\ \Bigl(mujer(x)\land\forall y\ \bigl(aerolinea(y)\rightarrow volo(x,y)\bigr)\Bigr)$$
+
+**Antes de continuar, pregúntese:** ¿por qué la parte de *"aerolínea"* usa $\rightarrow$ y la de *"mujer"* usa $\land$?
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+Porque están bajo cuantificadores distintos. *"Mujer"* está bajo un $\exists$ (*"existe **una** que…"*), y el $\exists$ va con $\land$ (forma I). *"Aerolínea"* está bajo un $\forall$ (*"…en **todas** las…"*), y el $\forall$ va con $\rightarrow$ (forma A). Con $\land$ en lugar de $\rightarrow$, la fórmula diría que **todo** objeto del universo es una aerolínea en la que $x$ voló, incluidas las personas.
+
+</details>
+
+<details markdown="1">
+<summary>Otro ejemplo resuelto: una condición que lleva un cuantificador adentro</summary>
+
+**Ejemplo resuelto (modelado) — "si una persona es mujer y es madre o padre de alguien, entonces es la madre de alguien"** (Rosen, §1.5). Dominio: las personas; $mujer(x)$: *"x es mujer"*; $progenitor(x)$: *"x es madre o padre de alguien"*; $madreDe(x,y)$: *"x es la madre de y"*.
+
+$$\begin{array}{l}
+\forall x\ \Bigl(\bigl(mujer(x)\land progenitor(x)\bigr) \\
+\quad\rightarrow\exists y\ madreDe(x,y)\Bigr)
+\end{array}$$
+
+El $\exists y$ está dentro del consecuente, pero como $y$ no aparece en el antecedente, también se puede escribir al frente:
+
+$$\begin{array}{l}
+\forall x\ \exists y\ \bigl((mujer(x)\land progenitor(x)) \\
+\quad\rightarrow madreDe(x,y)\bigr)
+\end{array}$$
+
+Es la idea de la Forma Normal Prenex de la Parte IV.
+
+</details>
+
+<details markdown="1">
+<summary>La (d) de la 2.1, en fórmula: «alguien conoce a más de otras dos personas»</summary>
+
+Con $co(x,y)$: *"x conoce a y"*, en un universo de personas. *"Más de otras dos"* es *"al menos tres personas distintas, y distintas de $x$"*: hacen falta tres variables más, y todas las condiciones de distinción.
+
+$$\begin{aligned}
+\exists x\ \exists y\ \exists z\ \exists w\ \bigl(&y\neq z\land y\neq w\land z\neq w\\
+&\land x\neq y\land x\neq z\land x\neq w\\
+&\land co(x,y)\land co(x,z)\land co(x,w)\bigr)
+\end{aligned}$$
+
+Con menos de cuatro personas en el universo, es **falsa**: no hay cuatro objetos distintos. Sin las condiciones $x\neq y$, $x\neq z$ y $x\neq w$ se colaría *"se conoce a sí mismo"*, y la fórmula podría ser verdadera con solo tres personas.
+
+</details>
+
+**Su turno.** La (c) de la [2.1]({{ '/lessons/mod2/clase6/' | relative_url }}), Parte VIII, quedó sin fórmula: *"Cada dos personas tienen el mismo nombre."* Escríbala con $mismoNombre(x,y)$: *"x y y tienen el mismo nombre"*, y diga su valor con el universo $\lbrace$Homero$\rbrace$ y con la familia Simpson.
+
+<details markdown="1">
+<summary>Ver la respuesta</summary>
+
+*"Cada dos personas"* son dos personas **distintas**, así que la condición va en el antecedente:
+
+$$\forall x\ \forall y\ \bigl(x\neq y\rightarrow mismoNombre(x,y)\bigr)$$
+
+Con $\lbrace$Homero$\rbrace$ es **verdadera**: el único par es $x=y=$ Homero, y con él el antecedente $x\neq y$ es falso. Con la familia Simpson es **falsa**: Homero y Marge son distintos y no tienen el mismo nombre.
+
+</details>
+
+**Para fijar:** *"alguien"* dentro de un *"si…, entonces…"* se traduce con $\forall$; la unicidad pide comparar con un segundo candidato; personas distintas se dicen con $\neq$.
+
+---
+
+# 🗂️ Expediente Gallinero — El orden importa: el reporte, esta vez completo
+
+*Este bloque aplica —no explica— los conceptos ya vistos.*
+
+**La frase pendiente de la 2.1.** Con un solo universo para el laboratorio (pollos y piezas), $robot(x)$, $tornillo(y)$, $esBateria(z)$: *"z es una batería"*, $pertenece(y,x)$: *"y pertenece a x"* y $funciona(x)$, la frase *"existe un pollo, un tornillo y una batería tales que el tornillo y la batería pertenecen al mismo pollo, y los tres fallan a la vez"* queda así:
+
+$$\begin{aligned}
+&\exists x\ \exists y\ \exists z\ \bigl(robot(x)\land tornillo(y)\\
+&\quad\land esBateria(z)\land pertenece(y,x)\\
+&\quad\land pertenece(z,x)\land\neg funciona(x)\\
+&\quad\land\neg funciona(y)\land\neg funciona(z)\bigr)
+\end{aligned}$$
+
+Los tres cuantificadores son del mismo tipo, así que su orden se puede cambiar (Parte II). Lo que no se puede quitar es que las tres variables estén en el mismo alcance: *"pertenecen al **mismo** pollo"* exige que $y$ y $z$ se refieran al $x$ que ya se nombró.
+
+**El técnico.** El universo de pollos es el de siempre, $U_{pollo}=\lbrace P1,\dots,P8\rbrace$, y se agrega el de técnicos, $U_{tec}=\lbrace T1,T2,T3\rbrace$, con $tecnico(y,x)$: *"el técnico y le da mantenimiento al pollo x"*. El ingeniero se da cuenta de que la pregunta del jefe son, en realidad, **tres** preguntas:
 
 | Pregunta | Fórmula |
 |:---|:---|
-| ¿Cada pollo tiene su técnico? | $\forall x\in U_{pollo}\ \exists y\in U_{tec}\ tecnico(y,x)$ |
-| ¿Hay (al menos) un técnico común a los ocho? | $\exists y\in U_{tec}\ \forall x\in U_{pollo}\ tecnico(y,x)$ |
-| ¿Hay **exactamente un** técnico común a los ocho? | $\exists!\ y\in U_{tec}\ \forall x\in U_{pollo}\ tecnico(y,x)$ |
+| 1. ¿Cada pollo tiene su técnico? | $\forall x\in U_{pollo}\ \exists y\in U_{tec}\ tecnico(y,x)$ |
+| 2. ¿Hay al menos un técnico común a los ocho? | $\exists y\in U_{tec}\ \forall x\in U_{pollo}\ tecnico(y,x)$ |
+| 3. ¿Hay **exactamente un** técnico común a los ocho? | $\exists!\ y\in U_{tec}\ \forall x\in U_{pollo}\ tecnico(y,x)$ |
 
-> **Dos formas de escribir lo mismo.** Aquí se usa $\forall x\in U_{pollo}$ porque el ingeniero ya tiene dos universos separados y con nombre. Cuando en cambio se trabaja con un solo dominio grande y se filtra con un predicado (como en el Ejercicio 13 o en P3/P8, donde se usa $\forall x\ (robot(x)\rightarrow\dots)$ ), ambas notaciones dicen exactamente lo mismo: $\forall x\in U_{pollo}\ \phi(x)$ es solo una forma abreviada de escribir $\forall x\ (pollo(x)\rightarrow\phi(x))$ sobre un dominio único que incluya a los pollos. Se usa una u otra según si conviene más nombrar los universos por separado o filtrarlos con un predicado — no son reglas distintas.
-{: .note }
+**Dos formas de escribir lo mismo.** Aquí se escribe $\forall x\in U_{pollo}$ porque el ingeniero tiene dos universos separados y con nombre. Con un solo universo filtrado por un predicado, como en la aerolínea de la Parte VIII, se escribiría $\forall x\ \bigl(pollo(x)\rightarrow\dots\bigr)$, y para el $\exists$, $\exists y\ \bigl(tec(y)\land\dots\bigr)$. Las dos notaciones dicen lo mismo; se elige la que se lea mejor.
 
 El ingeniero revisa la bitácora de asignaciones:
 
@@ -479,147 +801,242 @@ El ingeniero revisa la bitácora de asignaciones:
 | `P7` | `T1` |
 | `P8` | `T2` |
 
-**Pregunta 1 — $\forall x\in U_{pollo}\ \exists y\in U_{tec}\ tecnico(y,x)$**: recorriendo la tabla, cada uno de los ocho pollos tiene exactamente una fila con un técnico asignado — el testigo $y$ depende de $x$ (a `P1` le sirve `T1`; a `P3` le sirve `T2`). **Verdadera.**
+**Pregunta 1.** Cada uno de los ocho pollos tiene una fila con su técnico, y el testigo $y$ depende de $x$: a `P1` le sirve `T1`; a `P3`, `T2`. **Verdadera.**
 
-**Pregunta 2 — $\exists y\in U_{tec}\ \forall x\in U_{pollo}\ tecnico(y,x)$**: `T1` solo cubre a `P1`, `P2`, `P7`; `T2` solo cubre a `P3`, `P4`, `P8`; `T3` solo cubre a `P5`, `P6`. Ningún técnico aparece en las ocho filas. **Falsa.**
+**Pregunta 2.** `T1` cubre solo a `P1`, `P2` y `P7`; `T2`, solo a `P3`, `P4` y `P8`; `T3`, solo a `P5` y `P6`. Ningún técnico aparece en las ocho filas. **Falsa.**
 
-**Pregunta 3 — $\exists!\ y\in U_{tec}\ \forall x\in U_{pollo}\ tecnico(y,x)$**: como la Pregunta 2 ya es falsa —no existe *ningún* técnico común, ni uno solo— la unicidad no tiene nada que evaluar: si no hay ni un testigo, mucho menos hay exactamente un testigo. **Falsa**, por la misma razón que la Pregunta 2, un paso más exigente.
+**Pregunta 3.** Si no hay ningún técnico común, mucho menos hay exactamente uno. **Falsa**, por la misma razón que la Pregunta 2.
 
-> **Para ver la Pregunta 2 y la Pregunta 3 divergir de verdad**, imagine una bitácora distinta: que tanto `T1` como `T2` estuvieran *cada uno*, por separado, certificados para los ocho pollos (en vez de que `T2` cubra solo a `P3`, `P4`, `P8`). En ese escenario hipotético, $\exists y\ \forall x\ tecnico(y,x)$ sería **verdadera** (`T1` es testigo), pero $\exists!\ y\ \forall x\ tecnico(y,x)$ seguiría siendo **falsa** — porque `T2` es un *segundo* testigo que también cumple, y la unicidad exige descartarlo. Existencia solo pide encontrar uno; unicidad pide, además, comprobar que no hay un segundo.
-{: .note }
+Para ver divergir las Preguntas 2 y 3, imagine otra bitácora: que `T1` y `T2` estuvieran **cada uno**, por separado, certificados para los ocho pollos (en vez de que cada uno cubra solo a tres pollos). Entonces la Pregunta 2 sería **verdadera** (`T1` es testigo), pero la 3 seguiría siendo **falsa**: `T2` es un segundo testigo, y la unicidad exige descartarlo. La existencia pide encontrar uno; la unicidad pide, además, comprobar que no hay un segundo.
 
-$$\forall x\in U_{pollo}\ \exists y\in U_{tec}\ tecnico(y,x) \text{ es verdadera}, \qquad \exists y\in U_{tec}\ \forall x\in U_{pollo}\ tecnico(y,x) \text{ es falsa.}$$
-
-El ingeniero ya puede responder con total precisión — y sin ambigüedad de fábrica de microchips.
-
----
-
-## Ejercicios propuestos
-
-Resuelva los siguientes ejercicios. Las respuestas finales están en el **Solucionario** al final del documento; intente cada uno antes de mirarlas.
-
-**Definiciones para varios ejercicios.** Universo: el laboratorio de robótica ampliado (los ocho pollos robot $P1,\dots,P8$ junto con otros dispositivos y sus componentes). Predicados ya conocidos: $robot(x)$, $funciona(x)$, $tieneVirus(x)$, $bateria(x)$.
-
-**P1.** Sea el dominio $\mathbb{R}$ y $P(x,y)$ el predicado $x-y=0$. Determine el valor de verdad de $\forall x\ \exists y\ P(x,y)$ y de $\exists y\ \forall x\ P(x,y)$. Justifique cada una.
-
-**P2.** Traduzca a lenguaje natural: $\exists x\ \bigl(robot(x)\land\forall y\ (bateria(y)\rightarrow compatible(x,y))\bigr)$, con $compatible(x,y)$: *"la batería y es compatible con el robot x"*.
-
-**P3.** Traduzca: *"Todo pollo tiene al menos un tornillo que le pertenece"*, con $tornillo(y)$ y $pertenece(y,x)$. Luego escriba la versión (probablemente falsa en la práctica) que diría que *"hay un único tornillo compartido por todos los pollos"*, e indique cuál de las dos cuantificaciones corresponde a cada frase.
-
-**P4.** Sea $D=\lbrace 1,2,3\rbrace$ y $P(x,y)$ el predicado $x<y$. Calcule el valor de verdad de las cuatro combinaciones ( $\forall\forall$, $\forall\exists$, $\exists\forall$, $\exists\exists$ ).
-
-**P5.** Dé un contraejemplo (con dominio y predicados propios, distintos a los ya usados en el documento) que muestre que $\exists x\ (P(x)\land Q(x)) \not\equiv \exists x\ P(x)\land\exists x\ Q(x)$.
-
-**P6.** Sea $S(x,y)$: *"x supervisa a y"*, dominio los pollos robot. Traduzca *"hay un pollo que se supervisa a sí mismo, pero ningún otro pollo lo supervisa"* usando cuantificadores anidados y la condición $x\neq y$ donde corresponda.
-
-**P7.** Simplifique la negación de $\forall x\ \exists y\ P(x,y)$ hasta dejarla con el símbolo $\neg$ pegado directamente al predicado. (Ayuda: aplique la ley de De Morgan cuantificacional de Clase 8 dos veces, una por cada cuantificador.)
-
-**P8.** Traduzca: *"Ningún pollo sin batería tiene un técnico asignado"*, e identifique si la estructura general (antes de agregar el cuantificador anidado del técnico) corresponde a alguna forma aristotélica.
-
-**P9.** Sea el predicado $Q(x,y,z)$ dado por $x\cdot y=z$, dominio $\mathbb{R}$. Determine el valor de verdad de $\forall x\ \forall y\ \exists z\ Q(x,y,z)$ y de $\exists z\ \forall x\ \forall y\ Q(x,y,z)$.
-
-**P10.** El jefe hace una última pregunta: *"¿existe una configuración del gallinero en la que un solo técnico sí baste para los ocho pollos?"* Sin usar números concretos, explique con sus propias palabras qué tendría que cambiar en la bitácora de asignaciones para que $\exists y\ \forall x\ tecnico(y,x)$ pasara de falsa a verdadera.
-
----
+> **Conexión con computación — el orden de los cuantificadores es el orden de los recorridos.** En un universo finito, $\forall$ es `all` y $\exists$ es `any`, y anidar cuantificadores es anidar recorridos: el de afuera en la fórmula es el de afuera en el código. El programa comprueba las tres preguntas, la bitácora imaginada y, por fuerza bruta sobre las $2^6=64$ bitácoras posibles con 2 técnicos y 3 pollos, que $\exists y\ \forall x$ implica $\forall x\ \exists y$ y que al revés no vale:
+>
+> ```python
+> from itertools import product
+>
+> POLLOS = ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"]
+> TECNICOS = ["T1", "T2", "T3"]
+> BITACORA = {"P1": "T1", "P2": "T1", "P3": "T2", "P4": "T2",
+>             "P5": "T3", "P6": "T3", "P7": "T1", "P8": "T2"}
+>
+> def tecnico(y, x):                   # el tecnico y atiende al pollo x
+>     return BITACORA[x] == y
+>
+> # Pregunta 1: para todo x existe y (el recorrido de afuera es el de x)
+> assert all(any(tecnico(y, x) for y in TECNICOS) for x in POLLOS)
+> # Pregunta 2: existe y para todo x (el recorrido de afuera es el de y)
+> assert not any(all(tecnico(y, x) for x in POLLOS) for y in TECNICOS)
+>
+> # La bitacora hipotetica: T1 y T2 certificados, cada uno, para los ocho
+> CERT = {("T1", x) for x in POLLOS} | {("T2", x) for x in POLLOS}
+> comunes = [y for y in TECNICOS if all((y, x) in CERT for x in POLLOS)]
+> assert len(comunes) >= 1             # existe un tecnico comun: verdadera
+> assert len(comunes) != 1             # existe uno solo: falsa (son dos)
+>
+> # Fuerza bruta: 2 tecnicos y 3 pollos, las 2^6 = 64 bitacoras posibles
+> TS, PS = ["A", "B"], [1, 2, 3]
+> pares = [(y, x) for y in TS for x in PS]
+> al_reves_falla = False
+> for fila in product([False, True], repeat=len(pares)):
+>     R = {p for p, marcado in zip(pares, fila) if marcado}
+>     ey_ax = any(all((y, x) in R for x in PS) for y in TS)
+>     ax_ey = all(any((y, x) in R for y in TS) for x in PS)
+>     assert (not ey_ax) or ax_ey      # existe-para todo implica para todo-existe
+>     if ax_ey and not ey_ax:
+>         al_reves_falla = True        # la otra direccion no vale
+> assert al_reves_falla
+> print("todo PASA")
+> ```
+>
+> La analogía es literal solo cuando el universo es finito y se puede recorrer, como los ocho pollos. Varios ejemplos de esta lección trabajan sobre $\mathbb{R}$ o $\mathbb{N}$, donde ningún recorrido termina: ahí el valor de verdad se decide con testigos y contraejemplos, no ejecutando código. La lógica de primer orden no es un algoritmo; `all` y `any` son una ayuda para la intuición, no una definición.
+{: .tip }
 
 ## Veredicto — El reporte queda cerrado
 
 El ingeniero completa su respuesta al jefe:
 
-> **Sobre el líder de sincronización** (respondido en Clase 8): hay uno y solo uno, `P1`.
+> **Sobre el líder de sincronización** (respondido en la 2.2): hay uno y solo uno, `P1`.
 >
-> **Sobre el técnico:** *"El gallinero no tiene un técnico común a los ocho pollos — el mantenimiento está distribuido entre tres personas. Lo que sí es cierto es que cada pollo, individualmente, tiene su técnico asignado; ninguno queda sin responsable."* En símbolos: $\forall x\in U_{pollo}\ \exists y\in U_{tec}\ tecnico(y,x)$ es verdadera; $\exists y\in U_{tec}\ \forall x\in U_{pollo}\ tecnico(y,x)$ es falsa.
+> **Sobre el técnico:** *"El gallinero no tiene un técnico común a los ocho pollos: el mantenimiento está repartido entre tres personas. Lo que sí es cierto es que cada pollo tiene su técnico asignado; ninguno queda sin responsable."* En símbolos: $\forall x\in U_{pollo}\ \exists y\in U_{tec}\ tecnico(y,x)$ es verdadera, y $\exists y\in U_{tec}\ \forall x\in U_{pollo}\ tecnico(y,x)$ es falsa.
 
-Con esto, el gallinero queda completamente formalizado: sabemos hablar de todos, de algunos, de exactamente uno, y ahora también de cómo se relacionan varios objetos entre sí incluso cuando un cuantificador depende de otro. Lo que sigue en el curso es usar estas mismas herramientas — universo, predicados, cuantificadores, anidamiento — no solo para *traducir* argumentos, sino para **demostrar** su validez con reglas de inferencia formales, extendiendo a la lógica de predicados el mismo trabajo que ya hicimos con lógica proposicional en el Bug de la Polilla (Clase 6).
+Con esto el gallinero queda formalizado: se puede hablar de todos, de algunos, de exactamente uno y de cómo se relacionan varios objetos entre sí, aunque un cuantificador dependa de otro. Lo que sigue es usar estas herramientas no solo para traducir, sino para **demostrar**: la [2.4 Demostraciones en lógica cuantificacional]({{ '/lessons/mod2/clase9/' | relative_url }}) extiende a la lógica de predicados las reglas de inferencia que la [1.5]({{ '/lessons/mod1/clase5/' | relative_url }}) usó con proposiciones en el caso de la polilla.
 
 ---
 
 ## Errores frecuentes — repaso rápido
 
-| Error | Por qué está mal | Dónde se explica |
+| Error | Dónde se explica | Por qué está mal |
 |:---|:---|:---|
-| Escribir un cuantificador seguido de un conectivo sin paréntesis | Deja variables libres fuera del alcance pretendido | Parte I |
-| Asumir que $\forall x\exists y\ P(x,y)$ y $\exists y\forall x\ P(x,y)$ dicen lo mismo | El orden cambia el significado cuando se mezclan $\forall$ y $\exists$ | Parte II |
-| Reutilizar el mismo nombre de variable en dos cuantificadores anidados | El cuantificador más interno sombrea al externo — significado definido, pero imposible de leer con claridad | Parte II |
-| Distribuir $\forall$ sobre $\lor$ (o $\exists$ sobre $\land$ ) como si fuera $\land$/$\lor$ respectivamente | No es una equivalencia válida en general — existen contraejemplos | Parte IV |
-| Confundir "existen y y z que cumplen P, y además y=z" con unicidad genuina | No descarta un tercer candidato distinto; solo repite el mismo nombre | Ejercicio 9 |
-| Asumir que "x tiene [amigos, hijos, técnicos] que cumplen tal condición" excluye el caso de que $x$ no tenga ninguno | Un $\forall y\ \forall z\ (\dots\rightarrow\dots)$ es verdadero por vacuidad si nunca hay un $y$ que dispare la condición | Ejercicio 7 |
+| Escribir un cuantificador seguido de un conectivo, sin paréntesis | Parte I | Sin paréntesis, el cuantificador alcanza solo la fórmula más pequeña que lo sigue: lo de después queda fuera |
+| Suponer que $\forall x\ \exists y\ P(x,y)$ y $\exists y\ \forall x\ P(x,y)$ dicen lo mismo | Parte II | Con $\forall$ y $\exists$ mezclados, el orden cambia el significado |
+| Reutilizar el nombre de una variable en dos cuantificadores anidados | Parte II | El cuantificador de adentro tapa al de afuera, y la fórmula dice otra cosa |
+| Distribuir $\forall$ sobre $\lor$, o $\exists$ sobre $\land$ | Parte IV | Solo vale una dirección; un contraejemplo refuta la otra |
+| Leer *"x tiene amigos que…"* como si exigiera que $x$ tenga al menos dos | Parte VII | $\forall y\ \forall z\ (\dots\rightarrow\dots)$ es verdadera por vacuidad si $x$ no tiene dos amigos distintos |
+| Traducir *"si alguien…, entonces…"* con $\exists$ | Parte VIII | Dentro de un condicional, *"alguien"* significa *"cualquiera que"*: va $\forall$ |
+| Igualar dos variables y llamarlo unicidad | Parte VIII | No descarta un segundo candidato distinto |
+
+## Resumen de bolsillo
+
+| Concepto | Cuándo se usa | Criterio o fórmula |
+|:---|:---|:---|
+| Alcance | Para saber hasta dónde llega un cuantificador | Lo encerrado por el paréntesis o, sin paréntesis, la fórmula más pequeña que sigue al cuantificador |
+| Libre y ligada | Para saber qué variable se puede sustituir | Ligada, dentro del alcance de un cuantificador de su misma variable; libre, si no lo está |
+| El orden importa (tipos mezclados) | Con $\forall$ y $\exists$ juntos | $\forall x\ \exists y\ P(x,y)\not\equiv\exists y\ \forall x\ P(x,y)$ |
+| El orden no importa (mismo tipo) | Con dos $\forall$ o dos $\exists$ | $\forall x\ \forall y\ P\equiv\forall y\ \forall x\ P$ ; $\exists x\ \exists y\ P\equiv\exists y\ \exists x\ P$ |
+| Distribución válida | $\forall$ con $\land$, $\exists$ con $\lor$ | $\forall x\ \bigl(P(x)\land Q(x)\bigr)\equiv\forall x\ P(x)\land\forall x\ Q(x)$ ; $\exists x\ \bigl(P(x)\lor Q(x)\bigr)\equiv\exists x\ P(x)\lor\exists x\ Q(x)$ |
+| Distribución inválida | $\forall$ con $\lor$, $\exists$ con $\land$: se refuta con un contraejemplo | $\forall x\ \bigl(P(x)\lor Q(x)\bigr)\not\equiv\forall x\ P(x)\lor\forall x\ Q(x)$ ; $\exists x\ \bigl(P(x)\land Q(x)\bigr)\not\equiv\exists x\ P(x)\land\exists x\ Q(x)$ |
+| La dirección que sí vale | Un solo sentido | $\forall x\ P(x)\lor\forall x\ Q(x)\Rightarrow\forall x\ \bigl(P(x)\lor Q(x)\bigr)$ ; $\exists x\ \bigl(P(x)\land Q(x)\bigr)\Rightarrow\exists x\ P(x)\land\exists x\ Q(x)$ ; $\exists y\ \forall x\ P(x,y)\Rightarrow\forall x\ \exists y\ P(x,y)$ |
+| Negación anidada | Para refutar una fórmula con dos cuantificadores | Se niega cada cuantificador, de afuera hacia adentro: $\neg\forall x\ \exists y\ P(x,y)\equiv\exists x\ \forall y\ \neg P(x,y)$ |
+| Tres ambigüedades | Al leer una frase o una fórmula | Sintáctica (agrupación), de alcance (orden de los cuantificadores), semántica (significado de un término) |
+
+## Ejercicios propuestos
+
+Van por Partes. La autoevaluación de esta lección está en [Autoevaluación 8 - 2.3 Cuantificadores anidados]({{ '/lessons/mod2/clase8_autoevaluacion/' | relative_url }}).
+
+**Definiciones para varios ejercicios.** Universo: el laboratorio de robótica ampliado, con los ocho pollos robot $P1,\dots,P8$, otros dispositivos, sus componentes y los técnicos $T1,T2,T3$. Predicados ya conocidos: $robot(x)$, $funciona(x)$, $tieneVirus(x)$, $bateria(x)$: *"x tiene batería"* (como en la 2.2), y $tecnico(y,x)$ del Expediente.
+
+**Parte I — Alcance y precedencia.** Esta Parte no tiene ejercicios propuestos: su práctica es el Su turno de la Parte I y los ítems 1 y 2 de la autoevaluación.
+
+**Parte II — Cuantificadores anidados: el orden importa**
+
+**P4.** *(cálculo)* Sea $D=\lbrace 1,2,3\rbrace$ y $P(x,y)$: $x<y$. Calcule el valor de verdad de $\forall x\ \forall y\ P(x,y)$, $\forall x\ \exists y\ P(x,y)$, $\exists x\ \forall y\ P(x,y)$ y $\exists x\ \exists y\ P(x,y)$.
+
+Resuélvalos con lápiz y papel antes de abrir.
+
+<details markdown="1">
+<summary>Solucionario de la Parte II</summary>
+
+**P4.** $\forall x\ \forall y$ es **falsa**: $1<1$ es falso. $\forall x\ \exists y$ es **falsa**: para $x=3$ no hay ningún $y\in D$ con $3<y$. $\exists x\ \forall y$ es **falsa** por otra razón: ningún $x$ es menor que sí mismo, así que con $y=x$ falla para cada $x$. $\exists x\ \exists y$ es **verdadera**: $1<2$.
+
+</details>
+
+**Parte III — Traducir con varios cuantificadores**
+
+**P6.** *(modelado)* Sea $S(x,y)$: *"x supervisa a y"*, con dominio los pollos robot. Traduzca *"hay un pollo que se supervisa a sí mismo, pero ningún otro pollo lo supervisa"*, con la condición $x\neq y$ donde corresponda.
+
+<details markdown="1">
+<summary>Solucionario de la Parte III</summary>
+
+**P6.** $\exists x\ \bigl(S(x,x)\land\forall y\ (y\neq x\rightarrow\neg S(y,x))\bigr)$: existe un pollo que se supervisa a sí mismo, y ningún pollo distinto de él lo supervisa.
+
+</details>
+
+**Parte IV — Equivalencias cuantificacionales**
+
+**P5.** *(justificación)* Dé un contraejemplo propio, con un dominio y unos predicados distintos de los de la lección, que muestre que $\exists x\ (P(x)\land Q(x))\not\equiv\exists x\ P(x)\land\exists x\ Q(x)$.
+
+**P7.** *(cálculo)* Simplifique la negación de $\forall x\ \exists y\ P(x,y)$ hasta que el $\neg$ quede pegado al predicado. (Aplique la negación de cuantificadores de la 2.2, Parte IV, una vez por cuantificador.)
+
+<details markdown="1">
+<summary>Solucionario de la Parte IV</summary>
+
+**P5.** Un ejemplo: dominio $\lbrace gato, perro\rbrace$, $P(x)$: *"x maúlla"*, $Q(x)$: *"x ladra"*. $\exists x\ (P(x)\land Q(x))$ es falsa: ningún animal del dominio hace las dos cosas. $\exists x\ P(x)\land\exists x\ Q(x)$ es verdadera: el gato maúlla y el perro ladra.
+
+**P7.** Se cambia cada cuantificador, de afuera hacia adentro:
+
+$$\neg\ \forall x\ \exists y\ P(x,y)\equiv\exists x\ \neg\ \exists y\ P(x,y)\equiv\exists x\ \forall y\ \neg P(x,y)$$
+
+</details>
+
+**Parte V — Ambigüedad en lógica formal**
+
+**P3.** *(modelado)* Traduzca *"todo pollo tiene al menos un tornillo que le pertenece"*, con $tornillo(y)$ y $pertenece(y,x)$: *"y pertenece a x"*. Luego escriba la lectura que diría *"hay un único tornillo, compartido por todos los pollos"*, y diga qué tipo de ambigüedad separa las dos lecturas.
+
+<details markdown="1">
+<summary>Solucionario de la Parte V</summary>
+
+**P3.** La primera, *"cada uno el suyo"*:
+
+$$\begin{array}{l}
+\forall x\ \bigl(robot(x) \\
+\quad\rightarrow\exists y\ (tornillo(y)\land pertenece(y,x))\bigr)
+\end{array}$$
+
+La segunda, con el $\exists!$ afuera:
+
+$$\begin{array}{l}
+\exists!\ y\ \bigl(tornillo(y) \\
+\quad\land\forall x\ (robot(x)\rightarrow pertenece(y,x))\bigr)
+\end{array}$$
+
+El $\exists!$ es necesario: sin él, la fórmula diría que existe *al menos* un tornillo así, no que sea el único. Las separa una ambigüedad **de alcance** (cuál cuantificador va afuera); el $\exists!$ agrega, además, la unicidad que pide «único».
+
+</details>
+
+**Parte VI — Decidir el valor de verdad con dos cuantificadores**
+
+**P1.** *(cálculo)* Dominio $\mathbb{R}$, $P(x,y)$: $x-y=0$. Decida el valor de $\forall x\ \exists y\ P(x,y)$ y de $\exists y\ \forall x\ P(x,y)$, y justifique cada uno.
+
+**P9.** *(cálculo)* Dominio $\mathbb{R}$, $Q(x,y,z)$: $x\cdot y=z$. Decida el valor de $\forall x\ \forall y\ \exists z\ Q(x,y,z)$ y de $\exists z\ \forall x\ \forall y\ Q(x,y,z)$.
+
+<details markdown="1">
+<summary>Solucionario de la Parte VI</summary>
+
+**P1.** $\forall x\ \exists y\ (x-y=0)$ es **verdadera**: para cada $x$, el testigo $y=x$ cumple $x-x=0$. $\exists y\ \forall x\ (x-y=0)$ es **falsa**: pediría un $y$ igual a todos los reales a la vez; si $y$ sirve para $x=0$, es $y=0$, y entonces falla con $x=1$.
+
+**P9.** $\forall x\ \forall y\ \exists z\ (x\cdot y=z)$ es **verdadera**: para cada par, el testigo $z=x\cdot y$ existe en $\mathbb{R}$. $\exists z\ \forall x\ \forall y\ (x\cdot y=z)$ es **falsa**: $2\cdot 3=6$ y $2\cdot 4=8$, y ningún $z$ fijo es las dos cosas.
+
+</details>
+
+**Parte VII — De la fórmula a la frase**
+
+**P2.** *(modelado)* Con $esBateria(y)$: *"y es una batería"* y $compatible(x,y)$: *"la batería y es compatible con el robot x"*, diga con palabras qué afirma esta fórmula:
+
+$$\begin{array}{l}
+\exists x\ \bigl(robot(x) \\
+\quad\land\forall y\ (esBateria(y)\rightarrow compatible(x,y))\bigr)
+\end{array}$$
+
+<details markdown="1">
+<summary>Solucionario de la Parte VII</summary>
+
+**P2.** *"Hay un robot con el que todas las baterías son compatibles"*: un robot universalmente compatible.
+
+</details>
+
+**Parte VIII — De la frase a la fórmula**
+
+**P8.** *(modelado)* Traduzca *"ningún pollo sin batería tiene un técnico asignado"* y diga a qué forma aristotélica corresponde su estructura general, antes de agregar el cuantificador del técnico.
+
+<details markdown="1">
+<summary>Solucionario de la Parte VIII</summary>
+
+**P8.**
+
+$$\begin{array}{l}
+\forall x\ \bigl((robot(x)\land\neg bateria(x)) \\
+\quad\rightarrow\neg\exists y\ tecnico(y,x)\bigr)
+\end{array}$$
+
+Antes del cuantificador del técnico, la estructura es *"ningún S es P"*, con un sujeto compuesto: la forma **E**.
+
+</details>
+
+**Integración**
+
+**P10.** *(justificación)* El jefe hace una última pregunta: *"¿existe una configuración del gallinero en la que un solo técnico baste para todos los pollos?"* Sin usar números ni nombres concretos, explique qué tendría que cambiar en la bitácora para que $\exists y\ \forall x\ tecnico(y,x)$ pasara de falsa a verdadera.
+
+<details markdown="1">
+<summary>Solucionario de Integración</summary>
+
+**P10.** Tendría que haber un técnico que aparezca en **todas** las filas de la bitácora. Como la bitácora tiene una fila por pollo, con un técnico cada una, eso significa que todas las filas digan el mismo técnico; y entonces ese técnico es además el único que cubre a todos, porque ningún otro aparece en ninguna fila. Basta que una sola fila tenga un técnico distinto para que la fórmula vuelva a ser falsa: es el método del contraejemplo de la 2.2.
+
+</details>
+
+**Anote su duda para la clase:** ¿en qué ejemplo le costó más decidir si el testigo podía cambiar con la variable de afuera?
+
+## Referencias
+{: .no_toc }
+
+- Rosen, K. H. (2018). *Discrete Mathematics and Its Applications* (8.ª ed.). McGraw-Hill. §1.4, «Predicates and Quantifiers»: la precedencia de los cuantificadores, las equivalencias y la distribución (ejercicios 48 y 49). §1.5, «Nested Quantifiers»: el orden de los cuantificadores, la traducción con varios cuantificadores (su Ejemplo 11 es el de la madre) y la Forma Normal Prenex (ejercicios 50 y 51).
+- Russell, S. y Norvig, P. *Artificial Intelligence: A Modern Approach*. Pearson. En inglés. El capítulo de lógica de primer orden: de él está adaptado el ejemplo de Ricardo Corazón de León y el rey Juan.
+- Lehman, E., Leighton, F. T. y Meyer, A. R. *Mathematics for Computer Science* (MIT). En inglés. La sección 3.6, «Predicate Formulas», trata los cuantificadores y su orden.
+- Stanford CS103 — *Guide to Logic Translation*: [web.stanford.edu/class/cs103/guide_to_translation](https://web.stanford.edu/class/cs103/guide_to_translation). En inglés. Una lista práctica para traducir a lógica de primer orden.
+
+Si el acceso a internet es limitado, no necesita consultar estas fuentes: el contenido de este documento es suficiente.
 
 ---
 
-## Resultados de aprendizaje
+*Declaración de uso de IA: este documento se elaboró con asistencia de modelos de IA (Claude y Gemini) a partir de las notas de clase del curso. La revisión del profesor está pendiente y se hará al completar los cuatro módulos. Los resultados matemáticos se verificaron con scripts de Python.*
 
-Al finalizar este documento, usted debería ser capaz de:
-
-- **Determinar** el alcance de un cuantificador en una fórmula con o sin paréntesis, y **explicar** por qué un cuantificador seguido de un conectivo sin paréntesis puede dejar variables libres.
-- **Reconocer** una ocurrencia libre de una ligada, y explicar por qué la sustitución solo tiene sentido en las libres.
-- **Traducir y evaluar** cuantificadores anidados, **reconociendo** que el orden de $\forall$ y $\exists$ cambia el significado (y a menudo el valor de verdad) de la expresión, salvo cuando ambos cuantificadores son del mismo tipo.
-- **Aplicar** un método sistemático de cinco pasos para traducir enunciados de lenguaje natural con dos o más cuantificadores a lógica de predicados.
-- **Aplicar y refutar** las leyes de distribución de cuantificadores sobre $\land$ y $\lor$, construyendo contraejemplos concretos cuando la distribución no es válida.
-- **Distinguir** los tres tipos de ambigüedad en lógica formal (sintáctica, de alcance, semántica) y **relacionarlos** con fallas reales de especificación en ingeniería de software.
-
-## Ficha de bolsillo
-
-| Concepto | Símbolo / fórmula | Lectura |
-|:---|:---|:---|
-| Alcance | La subfórmula que sigue al cuantificador, delimitada por paréntesis (o el átomo inmediato si no hay) | "Hasta dónde llega" el cuantificador |
-| Libre vs. ligada | Ligada: dentro del alcance de su cuantificador. Libre: fuera de cualquier alcance | Solo se sustituye lo libre |
-| Orden importa (tipos mixtos) | $\forall x\exists y\ P(x,y) \not\equiv \exists y\forall x\ P(x,y)$ | "Cada uno el suyo" vs. "al menos uno, común a todos" |
-| Orden no importa (mismo tipo) | $\forall x\forall y\ P \equiv \forall y\forall x\ P$ ; $\exists x\exists y\ P\equiv\exists y\exists x\ P$ | Se puede reordenar libremente |
-| Distribución válida | $\forall x(P\land Q)\equiv\forall xP\land\forall xQ$ ; $\exists x(P\lor Q)\equiv\exists xP\lor\exists xQ$ | $\forall$ con $\land$, $\exists$ con $\lor$ |
-| Distribución inválida | $\forall x(P\lor Q)\not\equiv\forall xP\lor\forall xQ$ ; $\exists x(P\land Q)\not\equiv\exists xP\land\exists xQ$ | Requiere contraejemplo, no demostración |
-| Tres ambigüedades | Sintáctica / de alcance / semántica | Agrupación / orden de cuantificadores / interpretación del mundo |
-
-## Referencias y material para profundizar
-
-### Notas del curso
-{: .no_toc }
-
-- **Sitio de notas de clase de Matemáticas Discretas 1**: [discretas1-udea.github.io/discretas1-udea-20271](https://discretas1-udea.github.io/discretas1-udea-20271/). Sitio oficial del curso, actualmente **en construcción**. La página de esta sesión puede aún no estar actualizada allí.
-- **[Clase 7](clase7.md)**: universo, predicado, variable, cuantificadores básicos y formas aristotélicas.
-- **[Clase 8](clase8.md)**: cuantificador de unicidad, método del contraejemplo, y la negación de cuantificadores demostrada.
-
-### Libros de texto del curso
-{: .no_toc }
-
-- **Rosen, K. H.** *Discrete Mathematics and Its Applications* (8ª ed.). McGraw-Hill. Capítulo 1, sección 1.5: *"Nested Quantifiers"* — corresponde exactamente al contenido de hoy.
-- **Liben-Nowell, D.** *Connecting Discrete Mathematics and Computer Science*. Cambridge University Press.
-
-### Material web
-{: .no_toc }
-
-- **MIT — *Mathematics for Computer Science* (Lehman, Leighton, Meyer)**: [people.csail.mit.edu/meyer/mcs.pdf](https://people.csail.mit.edu/meyer/mcs.pdf). En inglés. Sección 3.6, *"Predicate Formulas"*.
-- **Stanford CS103 — *Guide to Logic Translations***: [web.stanford.edu/class/cs103/guide_to_translation](https://web.stanford.edu/class/cs103/guide_to_translation). En inglés. Checklist práctico para traducir a lógica de primer orden.
-
-> Si el acceso a internet es limitado, no es necesario consultar estas fuentes para completar el curso — el contenido de este documento es suficiente.
-{: .note }
-
-## Solucionario — Ejercicios propuestos
-
-<details markdown="1">
-<summary><b>Presione aquí para ver las respuestas</b></summary>
-<br>
-
-**P1.** $\forall x\ \exists y\ (x-y=0)$: para cualquier $x$, el testigo $y=x$ siempre cumple $x-x=0$. **Verdadera.** $\exists y\ \forall x\ (x-y=0)$: exigiría un único $y$ tal que $x=y$ para *todo* $x$ — imposible salvo que el dominio tuviera un solo elemento. **Falsa.**
-
-**P2.** *"Existe un robot tal que toda batería es compatible con él"* — un robot universalmente compatible con cualquier batería del inventario.
-
-**P3.** *"Todo pollo tiene al menos un tornillo que le pertenece"*: $\forall x\ (robot(x)\rightarrow\exists y\ (tornillo(y)\land pertenece(y,x)))$ — corresponde a $\forall\exists$ (cada uno el suyo). *"Hay un único tornillo compartido por todos"*: $\exists!\ y\ \forall x\ (robot(x)\rightarrow(tornillo(y)\land pertenece(y,x)))$ — el $\exists!$ es imprescindible aquí: sin él, la fórmula solo diría que existe *al menos* un tornillo así, no que sea el único. Es una lectura todavía más fuerte que $\exists\forall$ solo, y en la práctica poco plausible.
-
-**P4.** Con $D=\lbrace 1,2,3\rbrace$ y $P(x,y)$: $x<y$: $\forall x\forall y\ P(x,y)$ es **falsa** (por ejemplo $1<1$ es falso). $\forall x\exists y\ P(x,y)$ es **falsa**: para $x=3$ no existe ningún $y\in D$ con $3<y$. $\exists x\forall y\ P(x,y)$ es **falsa** por la misma razón que la anterior (ningún $x$ es menor que todos, incluyéndose a sí mismo). $\exists x\exists y\ P(x,y)$ es **verdadera**: por ejemplo $1<2$.
-
-**P5.** Ejemplo: dominio $\lbrace gato, perro\rbrace$, $P(x)$: *"x maúlla"*, $Q(x)$: *"x ladra"*. $\exists x\ (P(x)\land Q(x))$ es falsa (ningún animal del dominio hace ambas cosas), pero $\exists x\ P(x)\land\exists x\ Q(x)$ es verdadera (el gato maúlla, el perro ladra). Mismo patrón que el contraejemplo de la Parte IV.4.
-
-**P6.** $\exists x\ \bigl(S(x,x)\land\forall y\ (y\neq x\rightarrow\neg S(y,x))\bigr)$ — existe un pollo que se supervisa a sí mismo, y ningún otro pollo lo supervisa a él.
-
-**P7.** Se cambia cada cuantificador por su contrario, de afuera hacia adentro, hasta que el $\neg$ queda pegado al predicado:
-
-$$\neg\bigl(\forall x\ \exists y\ P(x,y)\bigr) \equiv \exists x\ \neg\bigl(\exists y\ P(x,y)\bigr) \equiv \exists x\ \forall y\ \neg P(x,y)$$
-
-**P8.** *"Ningún pollo sin batería tiene un técnico asignado"*: $\forall x\ \bigl((robot(x)\land\neg bateria(x))\rightarrow\neg\exists y\ tecnico(y,x)\bigr)$. Antes de agregar el cuantificador anidado del técnico, la estructura general ("todo S es no-P", con sujeto compuesto) corresponde a la forma **E** (universal negativa).
-
-**P9.** $\forall x\forall y\exists z\ (x\cdot y=z)$: para cualquier par $(x,y)$, el testigo $z=x\cdot y$ existe en $\mathbb{R}$ (clausura del producto). **Verdadera.** $\exists z\forall x\forall y\ (x\cdot y=z)$: ningún $z$ fijo es el producto de *todo* par — por ejemplo $2\cdot3=6$ pero $2\cdot4=8$. **Falsa.**
-
-**P10.** Tendría que existir (al menos) un técnico, digamos `T1`, que apareciera asignado a los ocho pollos a la vez en la bitácora — es decir, que la columna "Técnico asignado" mostrara `T1` en las ocho filas, sin excepción. (Note que esto solo haría verdadera la Pregunta 2 del Gallinero, $\exists y\ \forall x\ tecnico(y,x)$ — no dice nada todavía sobre si sería el *único* que cumple; para eso haría falta además que ningún otro técnico cubriera también los ocho.) Basta con que **un solo** pollo tenga un técnico distinto para que $\exists y\ \forall x\ tecnico(y,x)$ vuelva a ser falsa — la misma fragilidad que ya vimos en el método del contraejemplo de Clase 8.
-
-</details>
+*Las referencias a obras y personajes de la cultura popular se usan con fines pedagógicos; sus derechos pertenecen a sus titulares.*
