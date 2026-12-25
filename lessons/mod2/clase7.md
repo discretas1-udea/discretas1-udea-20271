@@ -578,7 +578,7 @@ $$\begin{aligned}
 <details markdown="1">
 <summary>Otro ejemplo resuelto: Sócrates, con una constante</summary>
 
-Las premisas «Todos los hombres son mortales» y «Sócrates es un hombre», y la conclusión «Sócrates es mortal». Dominio: las personas. Predicados: $H(x)$: «$x$ es un hombre», $M(x)$: «$x$ es mortal». Constante: $s$, Sócrates. Premisas: $\forall x\ \bigl(H(x)\rightarrow M(x)\bigr)$ y $H(s)$. Conclusión: $M(s)$. Aquí solo se traduce; la [2.4]({{ '/lessons/mod2/clase9/' | relative_url }}) demuestra la conclusión en su Ejemplo 1, con las reglas de su Parte V.
+Las premisas «Todos los hombres son mortales» y «Sócrates es un hombre», y la conclusión «Sócrates es mortal». Dominio: las personas. Predicados: $H(x)$: «$x$ es un hombre», $M(x)$: «$x$ es mortal». Constante: $s$, Sócrates. Premisas: $\forall x\ \bigl(H(x)\rightarrow M(x)\bigr)$ y $H(s)$. Conclusión: $M(s)$. Aquí solo se traduce; la [2.4]({{ '/lessons/mod2/clase9/' | relative_url }}) demuestra la conclusión en su Parte III, con la instanciación universal.
 
 </details>
 
@@ -644,7 +644,7 @@ $$\forall x\ \bigl((F(x)\land S(x)) \rightarrow T(x)\bigr)$$
 
 **Paso 4 — La tercera, la conclusión, también es forma O**, pero sobre «criaturas feroces» en vez de «leones»: $\exists x\ (F(x)\land\neg C(x))$.
 
-**Un vistazo adelante.** La conclusión realmente *se deduce* de las dos premisas: si existe un león que no toma café (premisa 2), y ese león en particular es feroz porque todo león lo es (premisa 1), entonces ese mismo individuo es una criatura feroz que no toma café, exactamente la conclusión. Encadenar cuantificadores de esta manera para demostrar argumentos es el tema de la [2.4]({{ '/lessons/mod2/clase9/' | relative_url }}), Parte V.
+**Un vistazo adelante.** La conclusión realmente *se deduce* de las dos premisas: si existe un león que no toma café (premisa 2), y ese león en particular es feroz porque todo león lo es (premisa 1), entonces ese mismo individuo es una criatura feroz que no toma café, exactamente la conclusión. Encadenar cuantificadores de esta manera para demostrar argumentos es el tema de la [2.4]({{ '/lessons/mod2/clase9/' | relative_url }}), Parte IV.
 
 **Su turno.** En el laboratorio de robótica de los Ejercicios propuestos de la 2.1 (los ocho pollos robot y otros dispositivos, como cámaras), con $robot(x)$: «$x$ es un pollo robot», $tieneVirus(x)$: «$x$ tiene el firmware infectado» y $aislado(x)$: «$x$ será aislado» (nuevo aquí), traduzca *"Todo pollo robot con virus será aislado"* y explique por qué no sirve
 
