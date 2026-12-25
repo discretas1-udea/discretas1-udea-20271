@@ -14,4 +14,4 @@ Este módulo introduce estructuras algebraicas que permiten modelar y simplifica
 - Simplificar expresiones booleanas aplicando leyes algebraicas.
 - Reconocer aplicaciones del álgebra de Boole en sistemas computacionales.
 
-Este módulo todavía no tiene clases publicadas. Las diapositivas de las clases están en [Diapositivas]({{ '/resources/slides/' | relative_url }}).
+Las clases del módulo aparecen al final de esta página y en el menú lateral. Las diapositivas de las clases están en [Diapositivas]({{ '/resources/slides/' | relative_url }}).
