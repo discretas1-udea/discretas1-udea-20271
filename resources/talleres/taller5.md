@@ -220,7 +220,7 @@ Al finalizar este taller, usted podrá traducir entre lenguaje natural y fórmul
 | :--- | :--- | :--- |
 | **Conmutativa** | $p \land q \equiv q \land p$ | $p \lor q \equiv q \lor p$ |
 | **Asociativa** | $(p \land q) \land r \equiv p \land (q \land r)$ | $(p \lor q) \lor r \equiv p \lor (q \lor r)$ |
-| **Distributiva** | $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$ | $p \lor (q \land r) \equiv (p \land q) \land (p \land r)$ |
+| **Distributiva** | $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$ | $p \lor (q \land r) \equiv (p \lor q) \land (p \lor r)$ |
 | **Idempotencia** | $p \land p \equiv p$ | $p \lor p \equiv p$ |
 | **De Morgan** | $\neg(p \land q) \equiv \neg p \lor \neg q$ | $\neg(p \lor q) \equiv \neg p \land \neg q$ |
 | **Identidad** | $p \land V \equiv p$ | $p \lor F \equiv p$ |

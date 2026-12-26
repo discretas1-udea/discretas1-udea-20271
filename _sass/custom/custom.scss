@@ -153,6 +153,50 @@ summary {
     }
   }
 }
+// Tabla de leyes del álgebra booleana (Nombre · Producto (·) · Suma (+)), ADR-017 Q11: igual que .tabla-leyes, con las
+// etiquetas de la suma y el producto al apilar.
+.main-content table.tabla-leyes-boole {
+  th,
+  td {
+    min-width: 0;
+    padding: 0.25rem 0.5rem;
+  }
+
+  @media (max-width: 31.25rem) {
+    display: block;
+
+    thead {
+      display: none;
+    }
+
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    td:first-child {
+      font-weight: bold;
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    td:nth-child(2) {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    td:nth-child(2)::before {
+      content: "Producto (\00B7): ";
+      font-size: 0.875em;
+    }
+
+    td:nth-child(3)::before {
+      content: "Suma (+): ";
+      font-size: 0.875em;
+    }
+  }
+}
 // Tabla de reglas de inferencia (Nombre · Idea intuitiva · Regla): sin el ancho mínimo del tema y con la regla en
 // una sola línea; en pantallas angostas cada fila se apila: el nombre, la idea y debajo la regla.
 .main-content table.tabla-reglas {
