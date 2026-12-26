@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 45 590 290" font-family="Helvetica, Arial, sans-serif">
+<rect x="30" y="45" width="590" height="290" fill="#ffffff"/>
+<g id="nand" transform="translate(0 0)">
+<line x1="100" y1="80" x2="150" y2="80" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100" y1="120" x2="150" y2="120" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="210" y1="100" x2="260" y2="100" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="82" y="71" width="18" height="18" rx="2" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="74" y="89" font-size="26" font-weight="bold" text-anchor="end" fill="#222">A</text>
+<rect x="82" y="111" width="18" height="18" rx="2" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="74" y="129" font-size="26" font-weight="bold" text-anchor="end" fill="#222">B</text>
+<line x1="150" y1="80" x2="174" y2="80" stroke="#1f5fa8" stroke-width="2.2"/>
+<line x1="150" y1="120" x2="174" y2="120" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M 150 75 L 175 75 A 25 25 0 0 1 175 125 L 150 125 Z" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<circle cx="205" cy="100" r="5" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<circle cx="269" cy="100" r="9" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="284" y="109" font-size="26" font-weight="bold" fill="#222">X</text>
+<text x="180" y="168" font-size="22" font-weight="bold" text-anchor="middle" fill="#222">NAND</text>
+</g>
+<g id="nor" transform="translate(280 0)">
+<line x1="100" y1="80" x2="150" y2="80" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100" y1="120" x2="150" y2="120" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="210" y1="100" x2="260" y2="100" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="82" y="71" width="18" height="18" rx="2" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="74" y="89" font-size="26" font-weight="bold" text-anchor="end" fill="#222">A</text>
+<rect x="82" y="111" width="18" height="18" rx="2" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="74" y="129" font-size="26" font-weight="bold" text-anchor="end" fill="#222">B</text>
+<line x1="150" y1="80" x2="174" y2="80" stroke="#1f5fa8" stroke-width="2.2"/>
+<line x1="150" y1="120" x2="174" y2="120" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M 148 75 Q 180 75 200 100 Q 180 125 148 125 Q 162 100 148 75 Z" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<circle cx="205" cy="100" r="5" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<circle cx="269" cy="100" r="9" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="284" y="109" font-size="26" font-weight="bold" fill="#222">X</text>
+<text x="180" y="168" font-size="22" font-weight="bold" text-anchor="middle" fill="#222">NOR</text>
+</g>
+<g id="xor" transform="translate(0 150)">
+<line x1="100" y1="80" x2="150" y2="80" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100" y1="120" x2="150" y2="120" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="210" y1="100" x2="260" y2="100" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="82" y="71" width="18" height="18" rx="2" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="74" y="89" font-size="26" font-weight="bold" text-anchor="end" fill="#222">A</text>
+<rect x="82" y="111" width="18" height="18" rx="2" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="74" y="129" font-size="26" font-weight="bold" text-anchor="end" fill="#222">B</text>
+<line x1="150" y1="80" x2="174" y2="80" stroke="#1f5fa8" stroke-width="2.2"/>
+<line x1="150" y1="120" x2="174" y2="120" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M 158 75 Q 190 75 210 100 Q 190 125 158 125 Q 172 100 158 75 Z" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<path d="M 148 75 Q 162 100 148 125" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="269" cy="100" r="9" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="284" y="109" font-size="26" font-weight="bold" fill="#222">X</text>
+<text x="180" y="168" font-size="22" font-weight="bold" text-anchor="middle" fill="#222">XOR</text>
+</g>
+<g id="xnor" transform="translate(280 150)">
+<line x1="100" y1="80" x2="150" y2="80" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100" y1="120" x2="150" y2="120" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="220" y1="100" x2="270" y2="100" stroke="#1f5fa8" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="82" y="71" width="18" height="18" rx="2" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="74" y="89" font-size="26" font-weight="bold" text-anchor="end" fill="#222">A</text>
+<rect x="82" y="111" width="18" height="18" rx="2" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="74" y="129" font-size="26" font-weight="bold" text-anchor="end" fill="#222">B</text>
+<line x1="150" y1="80" x2="174" y2="80" stroke="#1f5fa8" stroke-width="2.2"/>
+<line x1="150" y1="120" x2="174" y2="120" stroke="#1f5fa8" stroke-width="2.2"/>
+<path d="M 158 75 Q 190 75 210 100 Q 190 125 158 125 Q 172 100 158 75 Z" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<path d="M 148 75 Q 162 100 148 125" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="215" cy="100" r="5" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<circle cx="279" cy="100" r="9" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+<text x="294" y="109" font-size="26" font-weight="bold" fill="#222">X</text>
+<text x="185" y="168" font-size="22" font-weight="bold" text-anchor="middle" fill="#222">XNOR</text>
+</g>
+</svg>

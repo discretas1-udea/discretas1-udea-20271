@@ -565,7 +565,7 @@ A binario, dígito por dígito: $\mathrm{2D} _{16} = 0010\,1101 _{2} = 101101 _{
 
 *Este bloque no se evalúa.*
 
-**La suma binaria.** Las operaciones en base 2 siguen las reglas de la base 10, con el 2 en el papel del 10: $1 _{2} + 1 _{2} = 10 _{2}$, porque uno más uno es dos, que en binario se escribe con un 1 que se lleva a la posición siguiente. Por ejemplo, $1001 _{2} + 111 _{2} = 10000 _{2}$ ($9 + 7 = 16$). La aritmética binaria se estudia en Arquitectura de Computadores. En la 4.3 Álgebra booleana aparecerá otro signo $+$, el del álgebra booleana, con el que $1 + 1 = 1$: no es esta suma.
+**La suma binaria.** Las operaciones en base 2 siguen las reglas de la base 10, con el 2 en el papel del 10: $1 _{2} + 1 _{2} = 10 _{2}$, porque uno más uno es dos, que en binario se escribe con un 1 que se lleva a la posición siguiente. Por ejemplo, $1001 _{2} + 111 _{2} = 10000 _{2}$ ($9 + 7 = 16$). La aritmética binaria se estudia en Arquitectura de Computadores. En la [4.2 Circuitos lógicos]({{ '/lessons/mod4/clase23/' | relative_url }}), Parte III, aparece otro signo $+$, el del álgebra booleana, con el que $1 + 1 = 1$: no es esta suma.
 
 **La parte fraccionaria desde base 10.** Existe un procedimiento para llevar a otra base la parte fraccionaria de un número en base 10; no es parte de este curso.
 
@@ -648,7 +648,7 @@ El equipo escribe en el canal de la planta:
 
 > *"Los tres códigos son el mismo estado: 9B en hexadecimal, 233 en octal y 155 en decimal son los ocho bits 10011011. Están activos los sensores 7, 4, 3, 1 y 0. Para no repetir la confusión, el tablero de la plataforma mostrará el código con su base, $\mathrm{9B} _{16}$, y al lado la lista de sensores activos."*
 
-La planta responde con un pedido nuevo: quiere que una alarma se encienda sola según la combinación de sensores que esté activa, sin que nadie mire la pantalla. Los bits ya tienen nombre; falta saber cómo el hardware los combina para tomar una decisión. Eso es lo que hace un circuito lógico, el tema de la 4.2 Circuitos lógicos.
+La planta responde con un pedido nuevo: quiere que una alarma se encienda sola según la combinación de sensores que esté activa, sin que nadie mire la pantalla. Los bits ya tienen nombre; falta saber cómo el hardware los combina para tomar una decisión. Eso es lo que hace un circuito lógico, el tema de la [4.2 Circuitos lógicos]({{ '/lessons/mod4/clase23/' | relative_url }}).
 
 ---
 
